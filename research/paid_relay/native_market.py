@@ -133,6 +133,17 @@ class Ledger:
     def _service_period(self, target, scheduled):
         return self.now // PERIOD
 
+    def _hold(self, slot):
+        require(self.reserve, "unfunded or duplicate")
+        if self.planned_day != self.now // DAY:
+            self.envelopes = windows(self.reserve)
+            self.planned_day = self.now // DAY
+        budget = self.envelopes[slot % 6]
+        require(0 < budget <= self.reserve, "no budget")
+        self.locked += budget
+        self.reserve -= budget
+        return budget
+
     def open(self, target, until, bid_end, *, scheduled):
         """Only native state selects the exact eligible target, not a bidder."""
         require(type(scheduled) is bool and self.job is None and target.route == self.route and target.statement not in self.paid, "route")
@@ -144,15 +155,9 @@ class Ledger:
         require(self.now < bid_end < until <= end and target.source <= self.now
                 and until <= target.source + PERIOD, "freshness")
         if scheduled:
-            require(slot >= self.next_period and self.reserve, "unfunded or duplicate")
-            if self.planned_day != self.now // DAY:
-                self.envelopes = windows(self.reserve)
-                self.planned_day = self.now // DAY
-            budget = self.envelopes[slot % 6]
-            require(0 < budget <= self.reserve, "no budget")
+            require(slot >= self.next_period, "unfunded or duplicate")
+            budget = self._hold(slot)
             self.next_period = slot + 1
-            self.locked += budget
-            self.reserve -= budget
             selected = []
         else:
             # An accelerated job must finish before the next regular window.

@@ -123,6 +123,7 @@ These [epoch tests](../../test/r19/native/NativeFfg.t.sol) cover the native fina
 | FFG-4 | Use the target day's weight for late votes, even across a missed boundary. | `NativeFfgTest.testMissedDayBoundaryUsesPriorRosterForLateVote` |
 | FFG-5 | Rotate weights across skipped epochs and retain the actual parent checkpoint. | `NativeFfgTest.testSkippedEpochsRotateWeightsAndUseParentCheckpoint` |
 | FFG-6 | An announced roster and valid opening alone cannot authorize the next roster. | `TurnRefusalTest.testAnnouncedAndOpenedRosterStillRequiresFinality` |
+| FFG-7 | Compare all 21 recorded authorizations with activation and account for late votes separately. | `research/r20_native/test_boundaries.py::BoundaryTests.test_all_old_observations` |
 
 ## Native checkpoint rewards
 
@@ -186,6 +187,15 @@ PAY-30 checks the [cost of proving](../../research/paid_relay/proving_cost.py). 
 | PAY-85 | Require timely delivery and distinguish missing evidence. | `research/paid_relay/test_earlier21.py::EarlierTests.test_strict_delivery_and_missing_evidence` |
 | PAY-86 | Count the 64 reused jobs once and check both delivery clocks. | `research/paid_relay/test_repeat21.py::RepeatTests.test_cache_and_lanes` |
 | PAY-87 | Check each gas result against the input cap and publication. | `research/paid_relay/test_repeat21.py::RepeatTests.test_same_statement_per_installation` |
+| PAY-88 | Compare lifetime gas across installations with measured cold and returning receipts. | `research/paid_relay/test_lifetime.py::LifetimeTests.test_all_cold_capable_installations` |
+| PAY-89 | Check the gas ceiling and first-year affordability under both proposals. | `research/paid_relay/test_lifetime.py::LifetimeTests.test_ceiling_and_service` |
+| PAY-90 | Test both measured durations at every opening on both bid clocks. | `research/paid_relay/test_rolling.py::RollingTests.test_every_window_and_bid_clock` |
+| PAY-91 | Exclude missed slots and refuse duplicate reservations. | `research/paid_relay/test_rolling.py::RollingTests.test_startup_gaps_and_no_bid` |
+| PAY-92 | Carry a funded award across midnight and reuse a proved refund once. | `research/paid_relay/test_rolling.py::RollingTests.test_midnight_restart_pending_and_refund` |
+| PAY-93 | Protect earlier liabilities and refuse an award after its issuance day. | `research/paid_relay/test_rolling.py::RollingTests.test_supply_backlog_and_late_award` |
+| PAY-94 | Cap free, locked and reserved amounts together. | `research/paid_relay/test_rolling.py::RollingTests.test_cap_and_earnings` |
+| PAY-95 | Check the last feasible cold award after skipped blocks. | `research/paid_relay/test_rolling.py::RollingTests.test_last_feasible_award_after_skips` |
+| PAY-96 | Settle all six modeled awards and reconcile the validator share. | `research/paid_relay/test_rolling.py::RollingTests.test_six_awards_and_payment` |
 
 ## Applications and transactions
 
@@ -200,6 +210,7 @@ See the [state readers](../../test/r19/state/StateFacts.t.sol) and [transaction 
 | APP-5 | A historical read needs the finalized field and the earlier proof. | `EarlierFactsTest.testEarlierRequiresFinalizedFieldAndItsOwnProof` |
 | APP-6 | Distinguish transaction inclusion from a paired execution result. | `NativeTransactionTest.testNativeInclusionOnly` `NativeTransactionTest.testNativePairedExecutionResult` |
 | APP-7 | Reject changed result fields and handle a genuine nonzero code. | `NativeTransactionTest.testRejectChangedResultFields` `NativeTransactionTest.testNonzeroExecutionCodeAtSecondIndex` |
+| APP-8 | Check both realization slots and the charged repeat in the signed action summary. | `research/r20_native/test_boundaries.py::BoundaryTests.test_signed_clock_summary` |
 
 ## Stateful contract models
 

@@ -150,6 +150,10 @@ jobs:
           research.paid_relay.test_native_market
           research.paid_relay.test_bonded
           research.paid_relay.test_settled
+          research.paid_relay.test_earlier21
+          research.paid_relay.test_rolling
+          research.paid_relay.test_lifetime
+          research.r20_native.test_boundaries
           tools.r19.prover_economics_test
 
   witnesses:

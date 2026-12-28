@@ -28,6 +28,11 @@ class Admission:
 
 
 class BondedLedger(Ledger):
+    def price_hold(self, limit, price):
+        release = limit - price
+        self.locked -= release
+        self.reserve += release
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.retired = set()
@@ -105,9 +110,7 @@ class Auction:
         require(self.leader is not None, "no offer")
         if self.scheduled:
             # Keep the winning price locked. The allowance is only an upper bound.
-            release = self.limit - self.leader.total
-            ledger.locked -= release
-            ledger.reserve += release
+            ledger.price_hold(self.limit, self.leader.total)
             ledger.job = (*ledger.job[:4], self.leader.total)
         self.phase = "selected"
         ledger.audit()
@@ -119,8 +122,7 @@ class Auction:
         if self.leader:
             self._transfer(self.escrow, self.leader.worker, BOND)
         if self.scheduled:
-            ledger.reserve += self.limit
-            ledger.locked -= self.limit
+            ledger.price_hold(self.limit, 0)
         ledger.job = None
         self.phase = "closed"
         ledger.audit()

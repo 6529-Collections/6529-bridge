@@ -6,6 +6,8 @@ The [funding model](native_market.py) prices a delivery in two Ethereum transact
 
 ## Six regular windows
 
+The original model funds all six windows at settlement. The [rolling proposal](ROLLING.md) reserves a share at each occupied block and issues only the shortfall at an award. It also tests the midnight deadline against both measured proving times.
+
 1. At daily settlement, find the smaller of scheduled issuance and unused supply. Call that amount D. Measure the day from the currency's own issuance start. Count both free and locked reserves against the cap.
 2. Allocate the smaller of `floor(D * bps / 10000)` and remaining room. Call that B. The trial uses a **maximum 0.10%** and a **60,000 coin** reserve cap. Both numbers are test choices. At launch D is 8,975,396 and an empty reserve receives 8,975.396. When full it receives zero.
 3. Apply the native proposer share to D minus B. The trial floors half for proposers and gives the remainder to voters. Preserve eligibility, incidents, vesting, fees and the separate forfeit release. Increase issued supply by B plus the shares validators earned. Missed shares stay unissued. A settled day with no validator earnings still allocates B in this version. The share reduces what validators can earn.

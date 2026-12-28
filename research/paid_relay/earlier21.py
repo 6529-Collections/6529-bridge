@@ -38,6 +38,8 @@ def occupied(when, skipped):
 
 
 class ServiceLedger(BondedLedger):
+    rolling = False
+
     def _service_period(self, target, scheduled):
         if not scheduled:
             return super()._service_period(target, scheduled)
@@ -48,12 +50,13 @@ class ServiceLedger(BondedLedger):
         return boundary // PERIOD
 
 
-def opening(target, available_at, *, earlier=True, skipped=()):
+def opening(target, available_at, *, earlier=True, skipped=(), rolling=False):
     boundary = service(target)
     require(type(available_at) is int and available_at >= target.source + SUPPORT,
             "missing or premature evidence")
-    # The midnight window cannot borrow tomorrow's balance.
-    start = boundary // DAY * DAY if earlier else boundary
+    start = boundary if not earlier else boundary // DAY * DAY
+    if earlier and rolling:
+        start = available_at
     return occupied(max(start, available_at), skipped)
 
 
@@ -66,7 +69,8 @@ class Scheduled(Auction):
         require(all(type(t) is int and t % SLOT == 0 for t in self.skipped), "invalid slot")
         require(target.source not in self.skipped and target.source + SUPPORT not in self.skipped,
                 "missing source or support")
-        earliest = opening(target, available_at, earlier=earlier, skipped=self.skipped)
+        earliest = opening(target, available_at, earlier=earlier, skipped=self.skipped,
+                           rolling=ledger.rolling)
         self.opened = ledger.now
         require(self.opened >= earliest and occupied(self.opened, self.skipped) == self.opened,
                 "no opening block")
