@@ -1,0 +1,210 @@
+"""Controlled timing on signed-input durations. No proof generation or payment authority."""
+from copy import deepcopy
+from dataclasses import replace
+import unittest
+
+from research.indexed.state_machine import SLOT
+from .bond_run import TARGET
+from .bonded import Admission, BOND
+from .earlier21 import DELIVERY, SERVICE, SUPPORT, Reactive, Scheduled, ServiceLedger, opening
+from .emissions import SUPPLY_CAP, UNIT, day_issuance
+from .lifetime import measured, price
+from .native_market import DAY, PERIOD, Fact
+from .rolling import RollingLedger
+from .settled import Offer
+
+
+START = (TARGET.source + SERVICE) // DAY * DAY
+WORKER = "0x" + "11" * 20
+
+
+def target(i):
+    return replace(TARGET, height=256 + 48 * i, source=START + i * PERIOD - SERVICE,
+                   statement=bytes([i + 1]) * 32)
+
+
+def offer(t, total=380 * UNIT):
+    return Offer(WORKER, total // 2, total - total // 2, t.source + PERIOD)
+
+
+def blocks(ledger, until, *, skip=()):
+    first = ledger.days[ledger._day()].last + 1
+    base = ledger.now // DAY * DAY
+    start = max(base + first * SLOT, (ledger.now + SLOT - 1) // SLOT * SLOT)
+    for at in range(start, min(base + DAY, until), SLOT):
+        if at not in skip:
+            ledger.at(at).record_block()
+    ledger.at(until)
+
+
+def rolling(**kw):
+    ledger = RollingLedger(TARGET.route, {WORKER: BOND * 10}, start=START, **kw)
+    ledger.at(START).begin(0)
+    return ledger
+
+
+def open_sale(ledger, i, cls=Reactive):
+    t = target(i)
+    ready = t.source + SUPPORT
+    if ledger.rolling:
+        blocks(ledger, ready)
+    else:
+        ledger.at(opening(t, ready))
+    return cls(ledger, t, ready)
+
+
+def award(a, amount=380 * UNIT):
+    a.bid(offer(a.target, amount))
+    if a.ledger.rolling:
+        blocks(a.ledger, a.awarded_at)
+    else:
+        a.ledger.at(a.awarded_at)
+    a.select()
+
+
+class RollingTests(unittest.TestCase):
+    def test_every_window_and_bid_clock(self):
+        _, times = measured()
+        self.assertEqual(times, dict(cold=4770136046, returning=4616276240))
+        for cls, wait in ((Scheduled, 300), (Reactive, 600)):
+            for i in range(6):
+                old = ServiceLedger(TARGET.route, {WORKER: BOND}, start=START - DAY)
+                old.at(START).settle_day(0)
+                for ledger, index in ((old, i), (rolling(), i or 6)):
+                    a = open_sale(ledger, index, cls)
+                    award(a)
+                    late = i == 0 and not ledger.rolling
+                    start = 9600 if late else 7200
+                    self.assertEqual(a.opened - a.target.source, start)
+                    self.assertEqual(a.awarded_at - a.opened, wait)
+                    bound = 13800 - start - wait
+                    self.assertTrue(a.fits(bound, DELIVERY))
+                    self.assertFalse(a.fits(bound + 1, DELIVERY))
+                    for us in times.values():
+                        self.assertEqual(a.fits((us + 999999) // 1000000, DELIVERY), not late)
+
+    def test_startup_gaps_and_no_bid(self):
+        l = rolling()
+        t = target(0)
+        with self.assertRaises(ValueError):
+            Scheduled(l, t, t.source + SUPPORT)
+        blocks(l, START + 12000, skip=(START,))
+        d = l.days[0]
+        cap = day_issuance(0) // 1000
+        self.assertEqual(d.reserved, cap * 40 // 288 - cap // 288)
+        a = Reactive(l, target(1), l.now)
+        l.record_block()
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            l.record_block()
+        self.assertLess(a.limit, d.reserved)
+        l.at(a.awarded_at + SLOT)
+        a.missed_selection()
+        self.assertEqual((l.earned, l.issued, l.locked), (0, 0, 0))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            Reactive(l, replace(target(1), statement=b"x" * 32), a.opened)
+
+    def test_midnight_restart_pending_and_refund(self):
+        l = rolling(bps=40)
+        a = open_sale(l, 6)
+        a.bid(offer(a.target))
+        a = deepcopy(a)
+        l = a.ledger.at(a.awarded_at)
+        a.select()
+        self.assertEqual((l.earned, l.issued, l.locked), (380 * UNIT,) * 3)
+        l.at(START + DAY).begin(1)
+        self.assertEqual(l.settle_day(0)["bridge"], 380 * UNIT)
+        self.assertEqual(l.issued, day_issuance(0))
+        l.at(a.binding_time(4771))
+        a.submit(WORKER, b"x" * 32)
+        l.at(a.deadline + 720)
+        a.park()
+        a.observe(Admission(b"h" * 32, "account", None, 0))
+        a.observe(Admission(b"h" * 32, "storage", None, 0),
+                  Fact(TARGET.route, a.target.statement, a.deadline))
+        self.assertEqual(a.settle(), 0)
+        with self.assertRaises(ValueError):
+            a.settle()
+        self.assertEqual(l.reserve, 380 * UNIT)
+        # Reuse the refund first, mint only the shortfall.
+        next_sale = open_sale(l, 7)
+        award(next_sale, 400 * UNIT)
+        self.assertEqual((l.reserve, l.locked, l.days[1].minted), (0, 400 * UNIT, 20 * UNIT))
+        l.audit()
+
+    def test_supply_backlog_and_late_award(self):
+        l = rolling(issued=SUPPLY_CAP - 10000 * UNIT)
+        a = open_sale(l, 6)
+        award(a, 5 * UNIT)
+        l.at(START + DAY).begin(1)
+        self.assertEqual(l.days[1].gross, 0)
+        row = l.settle_day(0)
+        self.assertEqual(row["proposer"] + row["voter"], 9995 * UNIT)
+        self.assertEqual(l.issued, SUPPLY_CAP)
+        l = rolling()
+        t = target(6)
+        blocks(l, START + DAY - 600)
+        a = Reactive(l, t, t.source + SUPPORT)
+        a.bid(offer(t))
+        l.at(a.awarded_at).begin(1)
+        with self.assertRaisesRegex(ValueError, "award day closed"):
+            a.select()
+        with self.assertRaisesRegex(ValueError, "close bidding"):
+            l.settle_day(0)
+        l.at(a.awarded_at + SLOT)
+        a.missed_selection()
+        self.assertEqual(l.settle_day(0)["bridge"], 0)
+        self.assertEqual(l.balances[WORKER], BOND * 10)
+
+    def test_cap_and_earnings(self):
+        l = rolling(limit=400 * UNIT, bps=100)
+        a = open_sale(l, 1)
+        self.assertEqual(a.limit, 400 * UNIT)
+        with self.assertRaisesRegex(ValueError, "terms"):
+            a.bid(offer(a.target, a.limit + 1))
+        award(a)
+        blocks(l, a.bind_at)
+        self.assertEqual((l.locked, l.days[0].reserved), (380 * UNIT, 20 * UNIT))
+        a.expire()
+        self.assertEqual(l.reserve, 380 * UNIT)
+        b = open_sale(l, 2)
+        award(b)
+        self.assertEqual((l.issued, l.reserve, l.locked), (380 * UNIT, 0, 380 * UNIT))
+        b.ledger.at(b.bind_at)
+        b.expire()
+        l.at(START + DAY).settle_day(0, proposer_paid=0, voter_paid=0)
+        self.assertEqual(l.issued, 380 * UNIT)
+
+    def test_last_feasible_award_after_skips(self):
+        t = target(6)
+        ready = t.source + SUPPORT
+        for offset in (9000, 9300):
+            l = rolling()
+            blocks(l, ready)
+            skipped = range(ready + 600, t.source + offset, SLOT)
+            a = Reactive(l, t, ready, skipped=skipped)
+            a.bid(offer(t))
+            l.at(a.awarded_at)
+            a.select()
+            self.assertEqual(a.awarded_at - t.source, offset)
+            self.assertEqual(a.fits(4771, DELIVERY), offset == 9000)
+
+    def test_six_awards_and_payment(self):
+        due = price(4956290, 4617, 20)
+        l = rolling(bps=35)
+        for i in range(1, 7):
+            a = open_sale(l, i)
+            award(a, due)
+            blocks(l, a.binding_time(4617))
+            if i == 6:
+                l.begin(1)
+            a.submit(WORKER, b"x" * 32)
+            delivered = l.now + DELIVERY
+            blocks(l, delivered + 720)
+            header = bytes([i]) * 32
+            a.observe(Admission(header, "account", None, 0))
+            a.observe(Admission(header, "receipt", None, 0),
+                      Fact(TARGET.route, a.target.statement, delivered, b"x" * 32, b"c" * 20, delivered))
+            self.assertEqual(a.settle(), due)
+        self.assertEqual(l.issued, 6 * due)
+        self.assertEqual(l.settle_day(0)["bridge"], 6 * due)
+        self.assertEqual(l.issued, day_issuance(0))

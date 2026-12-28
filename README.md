@@ -89,9 +89,9 @@ A change of validator set requires a finalized commitment to the new keys and we
 
 ### Funding
 
-The proposed schedule funds **one checkpoint every four hours**. At daily settlement, Validator limits issuance to the remaining supply allowance. It allocates up to **0.10%** of that amount to a checkpoint reserve capped at **60,000 $6529**. This reduces the issuance available to validators. Paying workers spends tokens already in the reserve.
+The proposed schedule funds **one checkpoint every four hours**. Every $6529 issued for a checkpoint reduces the issuance available to validators. The [rolling proposal](research/paid_relay/ROLLING.md) reserves a share of the issuance allowance with each block. At each auction the protocol uses available funds first and issues only the shortfall when it selects a winner. An auction without a winner issues nothing.
 
-Each UTC day has six four-hour windows. The protocol divides settled, uncommitted funds into six budgets. Each budget sets the maximum price for one checkpoint. Unspent funds carry forward. The [funding model](research/paid_relay/NETWORK.md) treats the issuance share and reserve cap as proposed parameters.
+The [original model](research/paid_relay/NETWORK.md) allocates up to **0.10%** of daily issuance to a reserve capped at **60,000 $6529**. It divides settled funds into six budgets at midnight UTC. Waiting until midnight leaves too little time to prove the midnight checkpoint in the measured trial. Block reservations let bidding start 40 minutes earlier. Both the issuance share and the reserve cap remain open for review.
 
 Users who need an **earlier checkpoint** can submit a minimum block height, a deadline and a deposit on 6529chain. Compatible requests pool their deposits and fund the entire job. A scheduled checkpoint that satisfies a request before its deposit enters an auction releases the full deposit. Every application can use the resulting checkpoint regardless of who paid for it.
 

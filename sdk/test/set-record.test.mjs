@@ -25,6 +25,27 @@ function check(example, seconds) {
   return verifySetRecord(example.pins, example.evidence, example.row.proposalId, example.row.payload, seconds);
 }
 
+test("SetRecord projection on a shared source and destination clock", () => {
+  const remaining = examples.map(example => {
+    const { row: r } = example;
+    const ready = BigInt(r.selected.nativeTimeMs)
+      + (BigInt(r.supportedThrough) - BigInt(r.selected.slot)) * 300000n;
+    assert.equal(ready % 1000n, 0n);
+    const seconds = ready / 1000n;
+    if (example === first) {
+      assert.equal(check(example, seconds).record, r.value);
+      assert.equal(check(example, seconds + 599n).record, r.value);
+      assert.throws(() => check(example, seconds + 600n), /validity window/);
+    } else {
+      assert.throws(() => check(example, seconds), /validity window/);
+    }
+    return BigInt(r.validUntilMs) - ready;
+  });
+  assert.deepEqual(remaining, [600000n, -1799999n, -1800000n]);
+  assert.equal(first.row.value, again.row.value);
+  assert.notEqual(first.row.selected.blockRoot, again.row.selected.blockRoot);
+});
+
 test("SetRecord matches all three Python records, observations and simulated Ethereum inputs", () => {
   for (const { row: r, evidence: e, calls: c, fixture: f } of examples) {
     const a = encodeSetRecord(r.selected.network, r.proposalId, r.payload,
