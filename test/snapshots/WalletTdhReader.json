@@ -1,0 +1,453 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "checkpoints_",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "network_",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "checkpoints",
+      "outputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "height",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "cycle",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "tdhRuleId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "wallet",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct WalletTdhReader.Query",
+          "name": "q",
+          "type": "tuple"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes",
+              "name": "meta",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "day",
+              "type": "bytes"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "bytes32",
+                  "name": "cid",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "identityTDH",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "walletTDH",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "walletCount",
+                  "type": "uint8"
+                }
+              ],
+              "internalType": "struct WalletTdhReader.Standing",
+              "name": "standing",
+              "type": "tuple"
+            },
+            {
+              "internalType": "uint32",
+              "name": "index",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            }
+          ],
+          "internalType": "struct WalletTdhReader.Proofs",
+          "name": "proofs",
+          "type": "tuple"
+        },
+        {
+          "internalType": "uint64",
+          "name": "maxAge",
+          "type": "uint64"
+        }
+      ],
+      "name": "current",
+      "outputs": [
+        {
+          "components": [
+            {
+              "components": [
+                {
+                  "internalType": "bytes32",
+                  "name": "blockRoot",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "height",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint32",
+                  "name": "cycle",
+                  "type": "uint32"
+                },
+                {
+                  "internalType": "bytes32",
+                  "name": "tdhRuleId",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "address",
+                  "name": "wallet",
+                  "type": "address"
+                }
+              ],
+              "internalType": "struct WalletTdhReader.Query",
+              "name": "query",
+              "type": "tuple"
+            },
+            {
+              "internalType": "uint64",
+              "name": "sourceTime",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "boundary",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "tdhExportHash",
+              "type": "bytes32"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "bytes32",
+                  "name": "cid",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "identityTDH",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "walletTDH",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "walletCount",
+                  "type": "uint8"
+                }
+              ],
+              "internalType": "struct WalletTdhReader.Standing",
+              "name": "standing",
+              "type": "tuple"
+            }
+          ],
+          "internalType": "struct WalletTdhReader.Result",
+          "name": "result",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "height",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "cycle",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "tdhRuleId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "wallet",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct WalletTdhReader.Query",
+          "name": "q",
+          "type": "tuple"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes",
+              "name": "meta",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "day",
+              "type": "bytes"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "bytes32",
+                  "name": "cid",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "identityTDH",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "walletTDH",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "walletCount",
+                  "type": "uint8"
+                }
+              ],
+              "internalType": "struct WalletTdhReader.Standing",
+              "name": "standing",
+              "type": "tuple"
+            },
+            {
+              "internalType": "uint32",
+              "name": "index",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            }
+          ],
+          "internalType": "struct WalletTdhReader.Proofs",
+          "name": "proofs",
+          "type": "tuple"
+        }
+      ],
+      "name": "historical",
+      "outputs": [
+        {
+          "components": [
+            {
+              "components": [
+                {
+                  "internalType": "bytes32",
+                  "name": "blockRoot",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "height",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint32",
+                  "name": "cycle",
+                  "type": "uint32"
+                },
+                {
+                  "internalType": "bytes32",
+                  "name": "tdhRuleId",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "address",
+                  "name": "wallet",
+                  "type": "address"
+                }
+              ],
+              "internalType": "struct WalletTdhReader.Query",
+              "name": "query",
+              "type": "tuple"
+            },
+            {
+              "internalType": "uint64",
+              "name": "sourceTime",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "boundary",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "tdhExportHash",
+              "type": "bytes32"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "bytes32",
+                  "name": "cid",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "identityTDH",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint64",
+                  "name": "walletTDH",
+                  "type": "uint64"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "walletCount",
+                  "type": "uint8"
+                }
+              ],
+              "internalType": "struct WalletTdhReader.Standing",
+              "name": "standing",
+              "type": "tuple"
+            }
+          ],
+          "internalType": "struct WalletTdhReader.Result",
+          "name": "result",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "network",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "StaleSnapshot",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongBlock",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongCycle",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongExport",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongKey",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongSnapshot",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongWallet",
+      "type": "error"
+    }
+  ],
+  "bytecode": {
+    "bytes": 6026,
+    "sha256": "0797e819d6eb286132cbf18f59d8bd5379ca8f3b75e3889317db0999d4c10a34"
+  },
+  "deployedBytecode": {
+    "bytes": 5851,
+    "sha256": "20ca2ecaae0ab064824617863914383d40280f71c8a6277692b1315f248dc9b7"
+  },
+  "storage": [],
+  "structs": {}
+}

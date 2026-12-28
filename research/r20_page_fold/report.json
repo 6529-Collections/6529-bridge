@@ -1,0 +1,170 @@
+{
+  "runtimeBytes": {
+    "Checks": [
+      9200,
+      9200
+    ],
+    "PairPermit": [
+      6238,
+      6238
+    ],
+    "R20Body": [
+      6655,
+      6655
+    ],
+    "R20Evidence": [
+      9223,
+      9223
+    ],
+    "R20Medium": [
+      4894,
+      4894
+    ],
+    "R20Proofs": [
+      9434,
+      9434
+    ],
+    "Registry": [
+      8524,
+      8524
+    ],
+    "Resume": [
+      9565,
+      9565
+    ],
+    "Route": [
+      5104,
+      5104
+    ],
+    "SigGate": [
+      2826,
+      2826
+    ],
+    "Sign": [
+      9394,
+      9394
+    ],
+    "Tables": [
+      6819,
+      6612
+    ],
+    "TxGate": [
+      6310,
+      6310
+    ],
+    "Window": [
+      10022,
+      10022
+    ]
+  },
+  "tablesKeccak": [
+    "4fc0ca2577146122d41751865d3146c64053f417089e49e27a55d4770813b725",
+    "7855e0e5b2ef1f838e511bb6de5826af61a460441dcb6155708df63a285d0f41"
+  ],
+  "256": {
+    "install20": [
+      18319720,
+      7220380
+    ],
+    "twoFullOpenings": [
+      1832026,
+      722092
+    ],
+    "roots": [
+      "49713d9b6628de1f9a5b10e46caf885f4a187a7089a9e11f6de642ded07b6871",
+      "74a79ea01e940a415dd6a5e66cea7b7e638722b2595f53604075e9a1e86ff135",
+      "2c8cbcd5fbaedb3cabf155b6e80656130220bc539d16b5158f2d7bbeff3c2714",
+      "61b659e4dd71f78e01b1fe876b0aa1ea9822898320f44a47bbeca95d485247b7",
+      "7bc154580fd85da09a0b1b71c40abf80dba71b7df022e45e0daaf22796a48c17",
+      "4a87a65d8fc504b1905f435d191f0e62be74391385f093f02557b1cdf4f3c68b",
+      "f27c34e714693bd656a09f28f07c08d0edf4465390dd9dc3491f11a981c9e0d5",
+      "2c48d3f226d939417ede35685ba6ed4abe428d68f5a7d6c0ca712998ba5610c7",
+      "ef057cc1e177138a5a86a665328fc568b42f6c5706ee995921930a08873e3ac2",
+      "89811a34f6358d82e8ee2c4d618a226e21108b74b8a6320e2deca37bfa8d6478",
+      "a521c9091a8161efd7deb860540abc224ec42e45cc7c3d343474d671cfbf2e95",
+      "4e95ab6e690ee3065478c238173c882b5d280350bdcbef052bd272416edfa542",
+      "3d73f7d006d5ec07551d5a8e459be5745b67cf952b233de08f10321122eabfd6",
+      "94d1f79a02baa3b26224eee8dcaae62f89b7c2b6a620dbbcf3badfafda5a3f09",
+      "405e7c71bafffc6d194b09810b7e603df5ac8c734502c07910f6c3b9c96a8d57",
+      "57750d35a3705c1f46f28874f4611d7f21eb05816b7c30461119a9a5d475c7d2",
+      "b79e4ed17200f4e07d4f980ee43d73dafa01b4ed38ae4012731fd77b38c62f2c",
+      "e696b9ac535a3e8befcc44a74c6e820aa4f56175913b182fb04fbb4ed6d6e75c",
+      "4ed3a15eb6314170d07f4daf1684e4c9726d94e6dc70c08164511f1b2743cf2b",
+      "f517bff54bf06510ac6cf0719e64e93349b4660e290ecc55e5efa529f7929c32",
+      "c96d41df2f8d0fe8ac4a25beebb0c4d0cc2b9895b411ee5b6f40ba34f3c2d0df",
+      "959672d691dd298a897be14065f94b81b59e23755dc12ba1337084af6ce3a0c4"
+    ],
+    "synthetic": [],
+    "controls": 19,
+    "states": "4cf263083bc5fdef742b6636f882b56edffe9da983c5237a6346934b00da1215",
+    "calls": [
+      "9cd841325e16c1df5b6d45cffcd28177abb300059b29c0a2e4c15ba9d4384258",
+      "27a1a956330c2960eef4df0338ab667a37c243a6ff623a0ab1bd7aea10733a75"
+    ]
+  },
+  "1024": {
+    "install20": [
+      71944160,
+      20251100
+    ],
+    "twoFullOpenings": [
+      7194464,
+      2025158
+    ],
+    "roots": [
+      "4f02d9ef449174e1382b97e73ea30a26662b74b79faafc977020ad90b309be21",
+      "c91f2b6ccd8d164ae13ce89808ad0b31b405efac0ee93a76b313f56b4fdea12e",
+      "dfb983e9ed91c8668d76b34c40ccd2ddfe8ae238a4e6b99d17d013ca65b42dca",
+      "9b47844cd775f80b75fe88ee4ff9f282f47e773e1b87341d978692eec4466c21",
+      "ee938488dd3dbe123835ed2afc28ef8091d53e6cb4837a51047c7d01c578c97e",
+      "ddcf2fad2a9b5e4ec211de38d71626fb80d76a8040426770d5a562c74cf453bc",
+      "645e162bfaabc92ce894fe59d74ec3bcd0e2a064c6d0d6c1ba49acb4c8dbf9e4",
+      "3d23ea27b73d13f749d211c63c62fcfea877573411c2019ff5b843f348b1b985",
+      "1bbd36aedde062de94b7f5fedecd0a0adb0471b9e55f806bebe41b87225e3407",
+      "dff650ba2993daefc0353209c4a868b7b65296480fd65e70e5476ae8449eb86d",
+      "ed9dd2509ceb21f930627675dadd917a66c04f31624cdab68442cc0bd0c570b7",
+      "08a0b7349c1cc3b17dcde2d3c48e67adf8c626a1c3726ce48ffda08ad618f352",
+      "aa900c8c95c8a5bdf8f5dece1d2a09f9ab9e9fbd246c653c3addba850412839a",
+      "31266dee814c1c0e0a300fb21c00fbaf18d8e930d1da39ed0b504711cb58cef4",
+      "c0a7627cfd01f223afd9468fd219889dffdf9810242c51cbee4f4af0e89d0cc7",
+      "715b269516a057fb7344e672044a80451127ca4d633d6e21cf25d84046b5b57d",
+      "e1d18f6f7948ab63e5e5b0bfbfd9ff1d161516aa14ab8e0f6ca3c076fd285920",
+      "ea1cbc0264de79517de9433c02815f9ebe39472184dd6fb9337e18f51ef820b9",
+      "638a9f20ad90fbc9d9d373ebd4854a841d1873762b42f7e8469cf771e6966237",
+      "a431bfe16f34c725bd8e61282f633ccd3d4b2931237c3f0ae1c41f4eeb199b43",
+      "df22c68111fed9577c8fc7f4946709378643faf5d919508d6bc1d9cf10dbb313",
+      "fb0b807ebf25fc9f1b4a6756b1e9850090a942c629fdd117825e3c5f10d2f819"
+    ],
+    "synthetic": [
+      1,
+      2,
+      3,
+      5,
+      16,
+      31,
+      32,
+      33,
+      47,
+      63,
+      64,
+      65,
+      95,
+      97,
+      129,
+      223,
+      255,
+      257,
+      511,
+      513,
+      769,
+      993,
+      1023
+    ],
+    "controls": 19,
+    "states": "b61c1937fc51ceede40fc5ee30999cad71afb104328a7b5f440bfc64253c2fe7",
+    "calls": [
+      "16b335c1b2339eae0a4e6872a1e10ba5a6b069ff9ab7bb0327a75761db70efa6",
+      "9ce3d49529bbf3a4c60d9754113964673a290a2c8010378b2707f04c7c33a7c9"
+    ]
+  }
+}

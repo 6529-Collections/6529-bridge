@@ -1,0 +1,40 @@
+{
+  "scope": "trial-03-offline",
+  "network": "0x32d8d9bb8310c48d0598cb408da790c452a6195e7af21e431c5e86a4843b9462",
+  "parent": "0x65af75b3cf856622643e2e21ba91728a6353f6acf60668224a4108ea9d279d1f",
+  "statement": "0x24690cd1aca7b2caafe17db658223d9a2170ccd1fe0dc6a545e4d73cbe002916",
+  "principal": "0xc08bd623d2be33093dad3e6b4c9a76ae507231fe4d9c50a3b42930cf3aae5d9c",
+  "weight_before": 90000,
+  "carried": 16500,
+  "weight_after": 106500,
+  "records": [
+    {
+      "height": 552,
+      "epoch": 69,
+      "observed_at": 568,
+      "time_ms": 1792620000000,
+      "rule": 2,
+      "block_root": "0x1b70cd0492d0277c8c4fd48302d5c11666d204e32695ec26191f3f84c786fcca",
+      "state_commitment": "0x2ead9662b39abeeaf18d8e41ef07c6ae3ca274d31d34a122bab1aa14df6058ba",
+      "app_root": "0xd7847ad565522c3e2fd8a96e3f1ff9ab92a832d4807a9e57f7969df14a5a011a",
+      "registration_root": "0xb7fe849fcd6c1b871d9dc37e6e28fbabc0735f0afc8d918b25a80d58953b75bd",
+      "history": "0x2d8125931a6d15dd70f2f6abddc9ba439637280cada44f58f7325065dd240d16",
+      "nic": "36",
+      "raters": 1
+    },
+    {
+      "height": 584,
+      "epoch": 73,
+      "observed_at": 600,
+      "time_ms": 1792629600000,
+      "rule": 3,
+      "block_root": "0x6e322b897341a5a9ffe3e5231d942e5d12c824eb03d2c9fb0f819f03ff7ca11e",
+      "state_commitment": "0xc9dca90a5f227a09302298e3e93902dd8c3992aa68713460c6f102f6a26bcb57",
+      "app_root": "0x12f0f583a173339bedb689198855d8a0d30012e14c145ce166269a6900d5d4f7",
+      "registration_root": "0x0b674f34bcd978d268081973083af698a4be09c449d08a2296ce53baa7958753",
+      "history": "0xde4fadedcfda2b2eabc204f29c40cccdbbf762c72c81b4243d9f48e725ee6ff1",
+      "nic": "36",
+      "raters": 1
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "tests": {
+    "CacheLink.t.sol.in": "9a5ea787fd34db8c26408f7e7f9cc86b08e9a62ea2b954060df7c0700e7207b3",
+    "CacheRows.t.sol.in": "0a6b5d9d29efbb477831de7e2a9b3e7971ce6f55eb71b10815947198cb1ea5a9"
+  },
+  "evidence": "e638f7e5b71d0f2f69bce3e72f0d550b3848bdcb82527ff93e2558ca02ddd55e",
+  "generated": {
+    "fixtures/first1.abi": "29dc21fcc4731135d365c54889cd3af85b834998fb8100f2c4fa30edb0d892ce",
+    "fixtures/first2.abi": "564a78cc6ba0cf1a8691f126cfe8b831830f1c10b58c094dcc45b28ce87a6a7d",
+    "fixtures/first3.abi": "084526c366adf187d3a810a81d935e9a3c8193e5575af4e566ff302d7aec540f",
+    "fixtures/first4.abi": "92f7e25a01a2a9fa0efcee8683a8d9c35f5131a36b61f38a3065f387dc4f69c1",
+    "fixtures/link0.abi": "93488a9f67b21affe3d63815d1e148652accf75e63b164bc35420448b27b4e0f",
+    "fixtures/link1.abi": "ac65fec5e2980b1f68d0626096a1a4ef4f7ee58cdaf32ca0ab9439ac106eb0b6",
+    "fixtures/link16.abi": "66f8321f2523fa97bc341531477b8e5b6f1e93d834ba014aa5014a67138ee1f2",
+    "fixtures/link2.abi": "add4f7abb89ed1af14844532b41e9029696d65ef4fe4a14f4d1435ab15eacdcc",
+    "fixtures/prooflive.abi": "68acb5307cb3437c10118f4229c2aa689bf93d4d095008fc0ceb77ee26d55fb2",
+    "fixtures/proofnic.abi": "ea98e0b8e5d3c4d26aa8a1eba5f0dc2b33cf0cae008364e99ccddc9fece02c3e",
+    "test/r19/compact/CacheClock.sol": "d07b004c426df3e3cb0b16f11659783eb843ce57fcaf4208877d7b8d8550d7bf",
+    "test/r19/compact/CacheLink.sol": "3fba634f6a2d2770368c4b9fbfe976fab56d85e5d3e059664a404924912ac93f",
+    "test/r19/compact/CacheLink.t.sol": "9a5ea787fd34db8c26408f7e7f9cc86b08e9a62ea2b954060df7c0700e7207b3",
+    "test/r19/compact/CacheRoster.sol": "9f680d61c331618bc92f7a65a0a560810c106a908788fce3f4adaf5721f7a0ad",
+    "test/r19/compact/CacheRows.t.sol": "0a6b5d9d29efbb477831de7e2a9b3e7971ce6f55eb71b10815947198cb1ea5a9",
+    "test/r19/compact/CacheState.sol": "61aa411296c53d8148ad25431c95d30b9b5d51e3308671eeacfd44b7ee525ef3"
+  },
+  "contracts": {
+    "CacheClock.sol/CacheClock.json": [
+      "ea80cf2837fbd556b8ac8291af1776367dd0c2389a9f2000935602978af371f7",
+      "b058302306515710f8e408526711168fb95bb79aeb3393677db53e1d0f6423cd"
+    ],
+    "CacheLink.sol/CacheDraw.json": [
+      "ac66301e2d4bbe22971d0fe8f0a59d54a5f0e9c1322f2c722a1657963ec86fcb",
+      "0d4ad08ce783623cbf4e5ad186a3f473e0f8b3dcf47e84b1ed5aeb7b057d1704"
+    ],
+    "CacheLink.sol/CacheLink.json": [
+      "b4ca81180b33d179c0fc93dd31161d7220feffb29dc1f52ac8cc568c7a720d13",
+      "328d5918e17c7092039e78d23e7645ac63792553d794aedbae6ae870eb195edc"
+    ],
+    "CacheRoster.sol/CacheRoster.json": [
+      "ac66301e2d4bbe22971d0fe8f0a59d54a5f0e9c1322f2c722a1657963ec86fcb",
+      "0d4ad08ce783623cbf4e5ad186a3f473e0f8b3dcf47e84b1ed5aeb7b057d1704"
+    ],
+    "CacheState.sol/CacheState.json": [
+      "ac66301e2d4bbe22971d0fe8f0a59d54a5f0e9c1322f2c722a1657963ec86fcb",
+      "0d4ad08ce783623cbf4e5ad186a3f473e0f8b3dcf47e84b1ed5aeb7b057d1704"
+    ]
+  }
+}

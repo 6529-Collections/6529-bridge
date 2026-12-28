@@ -1,0 +1,18 @@
+{
+  "foundry.toml": "e1d04366f729619f2617a0a503f8cac707f96a6843238e7fb749efae9b970161",
+  "research/r20/FinalizedArchive.sol": "c3978ed3a3394b03482ac8495e67d698a5f689c5e30caca7694a3b4193a657e1",
+  "research/r20_reuse/PairPermit.sol": "62044f659878a1a508b890d681ebd745792513895811b2041de3d4a009201c16",
+  "research/r20_tx/R20Tx.sol": "59450cfb0df555406bf736053819b3d434323c4d396e97da29fa308e2a7e22e0",
+  "src/Outbox.sol": "25e4b5bd7d07d650d16043b75974892bd4b72f5f006d4eb9c676abc0bda7a257",
+  "src/StateV2.sol": "fc0531cc81b01147f549b6ea6fe613eb0a8797b862c75302fede542e32d09df2",
+  "src/r19/StateProof.sol": "c50c4df4628076d50f590190d5ce71f2444d32dc2079fd3123c3f3e425f7a552",
+  "test/r19/CheckpointBls.sol": "91c86f574d16e8a95a7cd340658b902357c00a31ca47a3135ec615325911dc0a",
+  "test/r19/compact/R20Medium.sol": "9638b3f2c43f2fd05db799e598c9c06c1acf1e8e326c2e7da022054f107e2ded",
+  "test/r19/compact/R20Proofs.sol": "ee5653596f763d7be23eb31398ff9354f9d628854f2847a21b631ecc129f7f02",
+  "test/r19/native/NativeFfg.sol": "7b22532bc9689fa7eda9af6a87ea11d9853d2e6bda69b1d76e3044b74f7e9555",
+  "test/r19/native/R20Body.sol": "a5fc9683f74422ffb02d3ce6fd1d660ef1262adba0f2a34d6084e45a60f7ccec",
+  "test/r19/native/R20Evidence.sol": "a192bdb78625a099228d3e3db8aab5c1fa0dea02264e0a35c7ba8260a51e0171",
+  "test/r19/native/R20Roster.sol": "716206c6664d50257df3cda9a5854f722fb83918b84d355bb16d9a704454a674",
+  "test/r19/state/IStateBridge.sol": "e951ff0a4c5fc64d1cd66e83eb3123304f623774af81797bac498e8a972ebb3c",
+  "test/r19/state/NativeHistory.sol": "c0392d6c1ae4f7c3de16e38714a08b763cc91bd6dfdf2ee414d815afaf6f0e06"
+}

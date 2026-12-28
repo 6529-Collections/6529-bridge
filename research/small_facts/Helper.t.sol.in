@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.37;
+
+import {ProofOpening} from "../../../research/small_facts/ProofOpening.sol";
+import {StateFacts} from "./StateFacts.sol";
+import {StateFactFixture as Data, FixedFactBridge} from "./StateFactFixture.sol";
+import {FinalizedState} from "./IStateBridge.sol";
+
+contract ExactHelperTest {
+    function testReaderRejectsUnrecognizedHelper() external {
+        (FinalizedState memory s,) = Data.sample();
+        bytes32 pin = keccak256("offline test anchor");
+        FixedFactBridge src = new FixedFactBridge(s, pin);
+        try new StateFacts(src, pin, ProofOpening(address(src))) {
+            revert("wrong helper accepted");
+        } catch (bytes memory reason) {
+            require(bytes4(reason) == StateFacts.WrongBridge.selector);
+        }
+    }
+}

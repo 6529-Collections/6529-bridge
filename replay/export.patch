@@ -1,0 +1,289 @@
+diff --git a/crates/chain-pq/examples/validator_replay.rs b/crates/chain-pq/examples/validator_replay.rs
+index 8d475df..0234a24 100644
+--- a/crates/chain-pq/examples/validator_replay.rs
++++ b/crates/chain-pq/examples/validator_replay.rs
+@@ -1,9 +1,23 @@
+ //! Run the same deterministic replay as the integration test.
+-//! The output opens a local message at the final certified tip.
++//! With no arguments, open a local message at the final certified tip.
++//! Pass one file of local call data to export every signed epoch.
+ 
+ #[path = "../tests/common/mod.rs"]
+ mod scenario;
+ 
+ fn main() {
+-    println!("{}", serde_json::to_string_pretty(&scenario::run()).unwrap());
++    let mut args = std::env::args_os().skip(1);
++    let output = if let Some(path) = args.next() {
++        assert!(args.next().is_none(), "expected one fixture file");
++        let input = std::fs::read(path).unwrap();
++        let value: serde_json::Value = serde_json::from_slice(&input).unwrap();
++        let domain = chain_tx::hash::unhex32(value["domain"].as_str().unwrap()).unwrap();
++        let payloads = value["payloads"].as_array().unwrap();
++        assert_eq!(payloads.len(), 2);
++        let calls = payloads.iter().map(|x| chain_tx::hash::unhex(x.as_str().unwrap()).unwrap()).collect();
++        scenario::replay(domain, calls, true)
++    } else {
++        scenario::run()
++    };
++    println!("{}", serde_json::to_string_pretty(&output).unwrap());
+ }
+diff --git a/crates/chain-pq/tests/common/mod.rs b/crates/chain-pq/tests/common/mod.rs
+index 4c95933..17be396 100644
+--- a/crates/chain-pq/tests/common/mod.rs
++++ b/crates/chain-pq/tests/common/mod.rs
+@@ -3,7 +3,7 @@
+ use chain_block::testing::{authorization, genesis, holder_of, rules, Body, Chain, N0, NID, T0};
+ use chain_block::testing::{tdh_day_with, tdh_lists_of, validator_wallets};
+ use chain_pq::{
+-    beacon::link,
++    beacon::{link, Beacon},
+     outbox::{Decision, Policy},
+     Error, Fork, Step,
+ };
+@@ -34,10 +34,10 @@ impl Drop for Locks {
+ }
+ use chain_tx::{
+     hash::{hex, B32, ZERO32},
+-    schedule::{Entry, Schedule},
++    schedule::{schedule_root, Entry, Schedule},
+ };
+ use fips205::{slh_dsa_sha2_128s::PrivateKey, traits::Signer};
+-use pq_voting::Vote;
++use pq_voting::{Member, Roster, Vote};
+ use std::collections::BTreeMap;
+ 
+ fn sign(key: &PrivateKey, message: &B32) -> Vec<u8> {
+@@ -53,6 +53,27 @@ fn grant(change: Change, root: &PrivateKey, key: &PrivateKey) -> SignedChange {
+ }
+ 
+ pub fn run() -> Value {
++    replay([4; 32], vec![b"local decision".to_vec()], false)
++}
++
++fn roster_json(roster: &Roster) -> Vec<Value> {
++    roster
++        .members()
++        .iter()
++        .map(|m| {
++            json!({
++                "keyId":hex(&m.key_id), "account":hex(&m.account), "weight":m.weight,
++                "first":m.first, "active":m.active, "publicKey":m.public_key.map(|pk| hex(&pk))
++            })
++        })
++        .collect()
++}
++
++fn encoded(change: &SignedChange) -> String {
++    hex(&change.encode().unwrap())
++}
++
++pub fn replay(domain: B32, payloads: Vec<Vec<u8>>, export: bool) -> Value {
+     let locks = Locks::create();
+     let mut pins = BTreeMap::new();
+     let mut r = rules();
+@@ -73,15 +94,20 @@ pub fn run() -> Value {
+         roots.iter().map(|(&account, (root, _))| Anchor { account, root: *root, statement: account }),
+     )
+     .unwrap();
+-    let policy = Policy { domain: [4; 32], adapter: [9; 20], issuer: seats[0].account };
++    let policy = Policy { domain, adapter: [9; 20], issuer: seats[0].account };
+     let control = fixture_key(100);
+     let no_keys = registry.clone();
++    let mut grants = Vec::new();
+     for (e, (&public_key, sk)) in seats.iter().zip(&keys) {
+         let c = registry.next_change(e.account, Action::GrantValidator { key_id: e.key_id, public_key }).unwrap();
+-        registry.apply(&grant(c, &roots[&e.account].1, sk)).unwrap();
++        let signed = grant(c, &roots[&e.account].1, sk);
++        registry.apply(&signed).unwrap();
++        grants.push(encoded(&signed));
+     }
+     let c = registry.next_change(policy.issuer, Action::GrantControl(control.0)).unwrap();
+-    registry.apply(&grant(c, &roots[&policy.issuer].1, &control.1)).unwrap();
++    let signed = grant(c, &roots[&policy.issuer].1, &control.1);
++    registry.apply(&signed).unwrap();
++    grants.push(encoded(&signed));
+     registry.advance_to(N0).unwrap();
+     let replacement = fixture_key(101);
+     let rekey = grant(
+@@ -113,18 +139,56 @@ pub fn run() -> Value {
+     assert_eq!(start(empty).unwrap_err(), Error::Coverage);
+     let mut fork = start(registry).unwrap();
+     let mut replay = fork.clone();
++    let digest = |x: &B32| hex(x);
++    let anchors: Vec<_> = roots
++        .iter()
++        .map(|(a, (pk, _))| {
++            json!({
++                "account":hex(a), "root":hex(pk), "statement":hex(a)
++            })
++        })
++        .collect();
++    let genesis = json!({
++        "tip":hex(&fork.tip()), "network":hex(&NID), "issuer":hex(&policy.issuer),
++        "controlKey":hex(&control.0), "adapter":hex(&policy.adapter), "domain":hex(&domain),
++        "head":hex(&hashes[8]), "mix":hex(&Beacon::new(NID,vec![hashes[8]]).unwrap().mix()),
++        "native":hex(&fork.native_root()), "header":hex(&anchor.header.encode()),
++        "stateWords":fork.state().words().iter().map(digest).collect::<Vec<_>>(),
++        "roster":roster_json(fork.roster()), "rosterRoot":hex(&fork.roster().root()),
++        "registry":hex(&fork.registry().commitment()), "day":N0, "nativeTime":T0,
++        "anchors":anchors, "grants":grants, "scheduleRoot":hex(&schedule_root(schedule.entries())),
++        "policyHash":hex(&policy.hash().unwrap())
++    });
++    let mut epochs = Vec::new();
+     let mut chain = Chain::new(schedule.clone());
+     let mut second = Chain::new(schedule);
+     let old = fork.registry().validator_key(policy.issuer, seats[0].key_id);
+-    let mut call = Decision {
+-        id: [10; 32],
+-        nonce: 1,
+-        deadline: T0 / 1000 + 200_000,
+-        payload: b"local decision".to_vec(),
+-        authorization: vec![],
+-    };
+-    let request = fork.registry().next_control(policy.issuer, call.operation(&policy).unwrap()).unwrap();
+-    call.authorization = sign(&control.1, &request.digest());
++    // Allocate consecutive control nonces on a copy. Both executors independently
++    // check and consume the authorizations on their own tentative states.
++    let mut authorizer = fork.registry().clone();
++    let mut calls = Vec::new();
++    let mut records = Vec::new();
++    for (i, payload) in payloads.into_iter().enumerate() {
++        let mut call = Decision {
++            id: [10 + i as u8; 32],
++            nonce: 1 + i as u64,
++            deadline: T0 / 1000 + 200_000,
++            payload,
++            authorization: vec![],
++        };
++        let request = authorizer.next_control(policy.issuer, call.operation(&policy).unwrap()).unwrap();
++        call.authorization = sign(&control.1, &request.digest());
++        authorizer.consume_control(&request, &call.authorization).unwrap();
++        records.push(json!({
++            "id":hex(&call.id), "domain":hex(&domain), "adapter":hex(&policy.adapter),
++            "nonce":call.nonce, "deadline":call.deadline, "payload":hex(&call.payload),
++            "leaf":hex(&call.leaf(&policy)), "authorization":hex(&call.authorization),
++            "controlDigest":hex(&request.digest()), "controlHead":hex(&request.head),
++            "controlDay":request.day, "controlNonce":request.nonce, "operation":hex(&request.operation)
++        }));
++        calls.push(call);
++    }
++    let call = &calls[0];
+     let mut first_cert: Option<Vec<u8>> = None;
+     assert!(fork.inclusion(0).is_err());
+     for i in 1..=8 {
+@@ -152,7 +216,7 @@ pub fn run() -> Value {
+         let other = second.apply(&b);
+         let openings = [hashes[8 - i]];
+         let changes: &[_] = if i == 1 { std::slice::from_ref(&rekey) } else { &[] };
+-        let decisions: &[_] = if i == 1 { std::slice::from_ref(&call) } else { &[] };
++        let decisions: &[_] = if i == 1 { &calls } else { &[] };
+         let header = &b.block.header;
+         let auth_approvals: Vec<_> = other
+             .auth
+@@ -197,14 +261,15 @@ pub fn run() -> Value {
+                 Error::Cutoff
+             );
+             assert_eq!(
+-                fork.prepare(Step { decisions: std::slice::from_ref(&call), ..step() }).unwrap_err(),
++                fork.prepare(Step { decisions: std::slice::from_ref(call), ..step() }).unwrap_err(),
+                 Error::Decision
+             );
+             applied.fixes[0].entries[0].weight += 1;
+             assert_eq!(fork.prepare(Step { applied: &applied, ..step() }).unwrap_err(), Error::Roster);
+         }
+         let maker = &keys[&draft.proposer().public_key.unwrap()];
+-        let signature = sign(maker, &draft.digest());
++        let proposer_digest = draft.digest();
++        let signature = sign(maker, &proposer_digest);
+         assert_eq!(draft.clone().authenticate(&call.authorization).unwrap_err(), Error::Proposer);
+         let proposal = draft.authenticate(&signature).unwrap();
+         let peer = replay.prepare(step()).unwrap().authenticate(&signature).unwrap();
+@@ -247,7 +312,7 @@ pub fn run() -> Value {
+         assert_eq!(fork.tip(), replay.tip());
+         assert_eq!(fork.native_root(), chain.root);
+         let proof = fork.inclusion(0).unwrap();
+-        assert!(fork.inclusion(1).is_err());
++        assert!(fork.inclusion(calls.len() as u32).is_err());
+         proof.verify(fork.tip(), call.leaf(&policy)).unwrap();
+         assert!(proof.verify(before, call.leaf(&policy)).is_err());
+         assert!(proof.verify(fork.tip(), ZERO32).is_err());
+@@ -260,6 +325,65 @@ pub fn run() -> Value {
+         let weight = fork.roster().members()[0].weight;
+         assert_eq!(weight != seats[0].weight, i == 8);
+         assert_eq!(weight, chain.list(fork.registry().day())[0].weight);
++        if export {
++            let paths: Vec<_> = calls
++                .iter()
++                .enumerate()
++                .map(|(index, d)| {
++                    let p = fork.inclusion(index as u32).unwrap();
++                    p.verify(fork.tip(), d.leaf(&policy)).unwrap();
++                    assert_eq!(p.target, target);
++                    p.path.iter().map(digest).collect::<Vec<_>>()
++                })
++                .collect();
++            let t = &proof.transition;
++            let tomorrow = match other.fixes.as_slice() {
++                [fixed] => {
++                    let mut reg = fork.registry().clone();
++                    reg.advance_to(fixed.day).unwrap();
++                    let list = Roster::new(
++                        fixed
++                            .entries
++                            .iter()
++                            .map(|e| Member {
++                                key_id: e.key_id,
++                                account: e.account,
++                                first: e.first,
++                                active: e.active,
++                                weight: e.weight,
++                                public_key: reg.validator_key(e.account, e.key_id),
++                            })
++                            .collect(),
++                    )
++                    .unwrap();
++                    assert_eq!(list.root(), t.tomorrow);
++                    roster_json(&list)
++                }
++                [] => Vec::new(),
++                _ => unreachable!(),
++            };
++            let auth: Vec<_> = other
++                .auth
++                .iter()
++                .zip(&auth_approvals)
++                .map(|(a, sig)| json!({"account":hex(&a.account), "authorization":hex(sig)}))
++                .collect();
++            let included = if i == 1 { records.as_slice() } else { &[] };
++            epochs.push(json!({
++                "epoch":i, "day":fork.registry().day(), "slot":slot, "header":hex(&header.encode()),
++                "opening":hex(&openings[0]), "changes":changes.iter().map(encoded).collect::<Vec<_>>(),
++                "auth":auth, "target":hex(&target.encode()), "certificate":hex(&cert), "tip":hex(&fork.tip()),
++                "stateWords":proof.state.words().iter().map(digest).collect::<Vec<_>>(),
++                "transition":{
++                    "native":hex(&t.native_root), "registry":hex(&t.registry), "tomorrow":hex(&t.tomorrow),
++                    "mix":hex(&t.mix), "outbox":hex(&t.outbox), "proposer":hex(&t.proposer)
++                },
++                "roster":roster_json(fork.roster()), "tomorrowRoster":tomorrow,
++                "proposerDigest":hex(&proposer_digest), "proposerSignature":hex(&signature),
++                "decisions":included, "count":proof.count, "paths":paths,
++                "totalWeight":tally.total_weight, "signedWeight":tally.signed_weight
++            }));
++        }
+         eprintln!(
+             "epoch={} day={} seats={} weight={} bytes={} tip={} outbox={} first_seat_weight={weight}",
+             i,
+@@ -271,9 +395,11 @@ pub fn run() -> Value {
+             hex(&fork.state().outbox_root)
+         );
+     }
++    if export {
++        return json!({"format":"6529.native.replay.v1", "genesis":genesis, "epochs":epochs});
++    }
+     let proof = fork.inclusion(0).unwrap();
+     let t = &proof.transition;
+-    let digest = |x: &B32| hex(x);
+     json!({
+         "format": "6529.local.inclusion.v1",
+         "target": hex(&proof.target.encode()),

@@ -1,0 +1,249 @@
+{
+  "cases": {
+    "action-c": {
+      "archiveLoader": "research.r20_small39.replay.load",
+      "bootstrap": "425fef9821de7683c09be22acdb0483f43a83a29eeb16c3ddf32984aa45dd90a",
+      "checks": {
+        "matchingCases": 201,
+        "rejected": [
+          "wrong old_root",
+          "wrong end_root",
+          "wrong accumulator",
+          "range 0/0",
+          "range -1/1",
+          "range 4/3",
+          "range 3/3",
+          "range 3/5841",
+          "range True/17",
+          "anchor pin",
+          "gap at start",
+          "gap",
+          "duplicate",
+          "parent",
+          "height",
+          "time",
+          "context",
+          "section count",
+          "wrong saved count",
+          "wrong restart end_root",
+          "wrong restart accumulator",
+          "magic",
+          "trailing",
+          "truncated",
+          "branch",
+          "leaf",
+          "wrong transaction root",
+          "transaction count",
+          "omitted",
+          "wrong id",
+          "wrong signatures",
+          "extra"
+        ],
+        "resumeAt": 5767,
+        "sha256": "dc12eb37ea495e2054c2097baf64f697c4222b9953668eab824f2cbbcc99acb1",
+        "transactionHeights": [
+          5768,
+          5769,
+          5770,
+          5771
+        ]
+      },
+      "coldBuildNs": 1069428900,
+      "frames": 5840,
+      "links": [
+        [
+          5448,
+          5496
+        ],
+        [
+          5496,
+          5544
+        ],
+        [
+          5544,
+          5592
+        ],
+        [
+          5592,
+          5640
+        ],
+        [
+          5640,
+          5688
+        ],
+        [
+          5688,
+          5736
+        ],
+        [
+          5736,
+          5784
+        ],
+        [
+          0,
+          5784
+        ]
+      ],
+      "memory": {
+        "cold": {
+          "peakBytes": 2307501,
+          "retainedBytes": 2301857
+        },
+        "rebuild": {
+          "peakBytes": 642953,
+          "retainedBytes": 5139
+        },
+        "warm": {
+          "peakBytes": 7623,
+          "retainedBytes": 5171
+        }
+      },
+      "proofSetSha256": "9f184fbee1986393d66932e7e5d70ee27a5c341ac89b06ab48952f453eacd7ed",
+      "rebuild": {
+        "count": 8,
+        "maxNs": 179976500,
+        "p50Ns": 171710250,
+        "sumNs": 1381207900
+      },
+      "reloadNs": 157566800,
+      "restartBytes": 958093,
+      "warm": {
+        "count": 320,
+        "maxNs": 254600,
+        "p50Ns": 133250,
+        "sumNs": 44511400
+      }
+    },
+    "turn-d": {
+      "archiveLoader": "research.r20_small39.replay.load",
+      "bootstrap": "d83dbc85eb098bc1ac2d2a28aaa8c63c4f439842f88c067bc59eef2f022568a5",
+      "checks": {
+        "matchingCases": 197,
+        "rejected": [
+          "wrong old_root",
+          "wrong end_root",
+          "wrong accumulator",
+          "range 0/0",
+          "range -1/1",
+          "range 4/3",
+          "range 3/3",
+          "range 3/6097",
+          "range True/17",
+          "anchor pin",
+          "gap at start",
+          "gap",
+          "duplicate",
+          "parent",
+          "height",
+          "time",
+          "context",
+          "section count",
+          "wrong saved count",
+          "wrong restart end_root",
+          "wrong restart accumulator",
+          "magic",
+          "trailing",
+          "truncated",
+          "branch",
+          "leaf",
+          "wrong transaction root",
+          "transaction count"
+        ],
+        "resumeAt": 6059,
+        "sha256": "8cf4e4c618e56c6fa1e4fd324b423847b54d5ba4bc312b58bb556ec93d8e07c7",
+        "transactionHeights": []
+      },
+      "coldBuildNs": 1050793900,
+      "frames": 6096,
+      "links": [
+        [
+          5448,
+          5496
+        ],
+        [
+          5496,
+          5544
+        ],
+        [
+          5544,
+          5592
+        ],
+        [
+          5592,
+          5640
+        ],
+        [
+          5640,
+          5688
+        ],
+        [
+          5688,
+          5736
+        ],
+        [
+          5736,
+          5784
+        ],
+        [
+          5784,
+          5832
+        ],
+        [
+          5832,
+          5880
+        ],
+        [
+          5880,
+          5928
+        ],
+        [
+          5928,
+          5976
+        ],
+        [
+          5976,
+          6024
+        ],
+        [
+          6024,
+          6072
+        ],
+        [
+          0,
+          6072
+        ]
+      ],
+      "memory": {
+        "cold": {
+          "peakBytes": 2350081,
+          "retainedBytes": 2344437
+        },
+        "rebuild": {
+          "peakBytes": 676953,
+          "retainedBytes": 5139
+        },
+        "warm": {
+          "peakBytes": 7725,
+          "retainedBytes": 5171
+        }
+      },
+      "proofSetSha256": "eecbca68f6a6c3bae91d0899881a830b6a7acbd2641fb33d4bff91b2c6051d2e",
+      "rebuild": {
+        "count": 14,
+        "maxNs": 205528700,
+        "p50Ns": 173807300,
+        "sumNs": 2453184500
+      },
+      "reloadNs": 161704700,
+      "restartBytes": 1000077,
+      "warm": {
+        "count": 560,
+        "maxNs": 871700,
+        "p50Ns": 125750,
+        "sumNs": 76115900
+      }
+    }
+  },
+  "platform": "Windows",
+  "python": "3.12.10"
+}

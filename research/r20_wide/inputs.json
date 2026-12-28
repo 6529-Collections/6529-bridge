@@ -1,0 +1,10 @@
+{
+  "research/r20_fast64/build.py": "6a7d0f12333eafecf1ea4d922f25fa8da9565f17a998f4741db8719fe37c244d",
+  "research/r20_fast64/compare.py": "34bb9b5f2d71832c516dbb4e8f542b0d03821f443e5570c957d45abc9fe78008",
+  "research/r20_fast64/inputs.json": "91d519900b19118c5c20cef97179418b2a9353ad8eb76ba3825e021d200e2c24",
+  "research/r20_small64/build.py": "0691544a7d9a36b0b6f94e502dd98093dbfe7151a6a781b6aecc6bfe5f84c6bf",
+  "research/r20_small64/pins.json": "7c32833e1fa85e744094bd56cf7cefcf09fdccf73ec62b964e4fd7e64e472e39",
+  "research/r20_small64/run.py": "4e679fb7d6b53c56064ccf64eee0cb56d5c59172100497f8ad277cbce88cad59",
+  "research/r20_wide_input/source.py": "6e325cadb45732f5a5b5e2add65fa38ab190804d4d465a74742262b9b33ede0b",
+  "research/r20_wide_input/pins.json": "de5f433e49c260c05f29c0e6d1d6c11d770de481f105be86cd31cf17e6051072"
+}

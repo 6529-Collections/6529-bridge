@@ -1,0 +1,14 @@
+# The offline runner stages this next to the pinned leanVM source.
+[workspace]
+
+[package]
+name = "native_rotation"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+isa = { path = "../leanvm/crates/isa" }
+keccak256 = { path = "../leanvm/crates/keccak256" }
+verifier = { path = "../leanvm/crates/verifier" }
+zkdsl_compiler = { path = "../leanvm/crates/zkdsl_compiler" }

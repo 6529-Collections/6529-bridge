@@ -1,0 +1,32 @@
+version: 1
+enabled: true
+reviewKinds:
+  allowed: [general, security, followup, deploy-actions, stream-contracts, safe-write, signer-ux]
+  initial: [general, security, stream-contracts]
+  followup: [followup]
+commands:
+  enabled: true
+limits:
+  maxJobsPerDelivery: 4
+admission:
+  publicRepoMode: trusted
+  privateRepoMode: trusted
+  draftPrMode: skip
+  trustedPermission: write
+  trustedUsers: []
+  trustedTeams: []
+  trustedOrganizations: []
+  denyUsers: []
+budget:
+  mode: enforce
+  defaultEstimatedCostUsd: 1
+  caps:
+    repo:
+      dailyUsd: 10
+      monthlyUsd: 200
+    requestor:
+      dailyUsd: 5
+    pr:
+      dailyUsd: 3
+    review_kind:
+      dailyUsd: 5

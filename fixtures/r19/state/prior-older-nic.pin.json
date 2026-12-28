@@ -1,0 +1,16 @@
+{
+  "name": "proofnic",
+  "genesisRoot": "0x9d04b4c968dd5f805d01713089b231fafffbcfd92094bca69c1bf38bc33e6f4a",
+  "releaseSha256": "d26c898fe55d868b7faa5095debb7f101b52da3d3edde7751c5887a1f69b250e",
+  "height": 1879,
+  "head": "0xdbf8b35f353369d78abf291bc23be4b3613616e412f10af75fb87d7e75504014",
+  "tdhFromSlot": null,
+  "historySha256": "cf9609382267bc5a22ad9e39b9409e67f05115edec8a173a4f746c949e8430cb",
+  "finalizedHeight": 1863,
+  "finalizedRoot": "0xd147c92229b61c9ce8b2f942d3c993db69bec25d1fc5c0f80d110664ad5dbc0c",
+  "finalizedEpoch": 233,
+  "recordSha256": "22eaf2e831732326c494058ffbdff2d55fd3007a419967bbda41a98b92a1450f",
+  "stateKeys": [
+    "0x070401ad87ebe496a9a9c5d7b32b38868f0ce869ddc381d8182c4af984b19ea00e8204020000000000000000000000000000000000000000000000000000000000000000"
+  ]
+}

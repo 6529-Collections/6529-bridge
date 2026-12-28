@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.37;
+
+import {StateFields} from "../../../src/StateV2.sol";
+import {FinalizedState} from "../state/IStateBridge.sol";
+import {NativeHistory} from "../state/NativeHistory.sol";
+
+/// Pure helper. The verifier supplies both authenticated states from storage.
+contract ReuseHistory {
+    function check(
+        FinalizedState calldata a,
+        FinalizedState calldata e,
+        StateFields calldata state,
+        bytes calldata proof
+    ) external pure returns (bool) {
+        return NativeHistory.verify(a, e, state, proof);
+    }
+}

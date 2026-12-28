@@ -1,0 +1,173 @@
+{
+  "summarySha256": "55da72340bb4877f835851fd3e87ad8b9222b90f04b47399f558347a14b74cee",
+  "revision": "16898000911c1e3caa57be08509536c10ae92d3e",
+  "callsSha256": "dd6895087b3480b2dcdbc4cc539d11a22740c2edfe2143285beb2985fa4dbe5a",
+  "runtime": "0xb2a24e2887957f2d483522128eefd906bc2c271f4339a469e51d2b4e22703f16",
+  "endpoint": "0xad869af7086ef689a037df94641cd827ddf2bb5f537a1cae4f3db0dbdfdd857b",
+  "setup": {
+    "marker": {
+      "gasUsed": 80536262,
+      "stateGas": 79159140,
+      "executionBeforeFloor": 1377122,
+      "calldataFloor": 3689792,
+      "refund": 0,
+      "inputBytes": 56903,
+      "newSlots": 29
+    },
+    "slim": {
+      "gasUsed": 79977682,
+      "stateGas": 78606810,
+      "executionBeforeFloor": 1370872,
+      "calldataFloor": 3666688,
+      "refund": 0,
+      "inputBytes": 56542,
+      "newSlots": 29
+    }
+  },
+  "preparations": {
+    "marker": {
+      "gasUsed": 512706162,
+      "stateGas": 289157760,
+      "executionBeforeFloor": 224138402,
+      "calldataFloor": 75506640,
+      "refund": 590000,
+      "inputBytes": 1172760,
+      "newSlots": 2953
+    },
+    "slim": {
+      "gasUsed": 266479605,
+      "stateGas": 70306560,
+      "executionBeforeFloor": 196763045,
+      "calldataFloor": 80851920,
+      "refund": 590000,
+      "inputBytes": 1256280,
+      "newSlots": 718
+    }
+  },
+  "publication": {
+    "marker": {
+      "gasUsed": 8717320,
+      "stateGas": 2252160,
+      "executionBeforeFloor": 6465160,
+      "calldataFloor": 2333592,
+      "refund": 0,
+      "inputBytes": 36228,
+      "newSlots": 23
+    },
+    "slim": {
+      "gasUsed": 6772384,
+      "stateGas": 489600,
+      "executionBeforeFloor": 6282784,
+      "calldataFloor": 2517912,
+      "refund": 0,
+      "inputBytes": 39108,
+      "newSlots": 5
+    }
+  },
+  "successful": {
+    "marker": {
+      "gasUsed": 521423482,
+      "stateGas": 291409920,
+      "executionBeforeFloor": 230603562,
+      "calldataFloor": 77840232,
+      "refund": 590000,
+      "inputBytes": 1208988,
+      "newSlots": 2976
+    },
+    "slim": {
+      "gasUsed": 273251989,
+      "stateGas": 70796160,
+      "executionBeforeFloor": 203045829,
+      "calldataFloor": 83369832,
+      "refund": 590000,
+      "inputBytes": 1295388,
+      "newSlots": 723
+    }
+  },
+  "duplicates": {
+    "marker": {
+      "gasUsed": 77840232,
+      "stateGas": 0,
+      "executionBeforeFloor": 15899755,
+      "calldataFloor": 77840232,
+      "refund": 0,
+      "inputBytes": 1208988,
+      "newSlots": 0
+    },
+    "slim": {
+      "gasUsed": 83369832,
+      "stateGas": 0,
+      "executionBeforeFloor": 16687135,
+      "calldataFloor": 83369832,
+      "refund": 0,
+      "inputBytes": 1295388,
+      "newSlots": 0
+    }
+  },
+  "slimGasByUpdate": [
+    8978684,
+    8128528,
+    8895833,
+    8895697,
+    8886278,
+    8895036,
+    8898847,
+    8897187,
+    8898564,
+    8900920,
+    8908955,
+    8897502,
+    8910206,
+    8914522,
+    8916171,
+    8905874,
+    8905155,
+    8913062,
+    8914261,
+    8906201,
+    8906326,
+    8919484,
+    8911567,
+    8919767,
+    8908502,
+    8901643,
+    8915108,
+    8916112,
+    8913278,
+    8900335,
+    6772384
+  ],
+  "slimDuplicateGas": [
+    2384792,
+    2403224,
+    2702232,
+    2718616,
+    2698136,
+    2712472,
+    2716568,
+    2720664,
+    2716568,
+    2712472,
+    2730904,
+    2714520,
+    2706328,
+    2718616,
+    2724760,
+    2708376,
+    2706328,
+    2722712,
+    2716568,
+    2708376,
+    2708376,
+    2728856,
+    2724760,
+    2735000,
+    2718616,
+    2708376,
+    2722712,
+    2730904,
+    2724760,
+    2706328,
+    2517912
+  ]
+}

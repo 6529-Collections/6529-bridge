@@ -1,0 +1,50 @@
+{
+  "sources": {
+    "test/r19/compact/DelayedClock.sol": "60f0d493f514fee8e6e68e9e37e14e524e16a3b7efd3dd15ef656077c3a73281",
+    "test/r19/compact/CompactLink.sol": "42da67ba9f4e7ccebad5f5a09db5c8aea15001cd00ebe8fbc3ef094ef8d06ea9",
+    "test/r19/compact/DelayOpenings.sol": "a0f952867a46ff7bc77c1cb02b83ce2c2dd42d248c59678dead1c6ae70ebefaf",
+    "test/r19/native/NativeRoster.sol": "39a9ac2b26934c1614c424024820c93a45d1bd37234e24e5d0d493130df536fc"
+  },
+  "contracts": {
+    "DelayOpenings": {
+      "size": [
+        10333,
+        10307
+      ],
+      "keccak": [
+        "ba3951bd6a15418904ab2e5b367896a72d0cdc26f1c9982fb262c55fec824132",
+        "3b6ac74cbdeff22eb07b11d37ed08725ecd77b5f69d1f8211ddc5583fe77b890"
+      ]
+    },
+    "DelayedClock": {
+      "size": [
+        43762,
+        22313
+      ],
+      "keccak": [
+        "b65aa1d8ca57c234a4d2242ae5aa1acc51fa4a335827d033615c713a3c17247a",
+        "c131641e61d3a955fd08cafd5c7f7691b89a1d0afcb5bcdac60e197d6ba354e8"
+      ]
+    },
+    "NativeEvidence": {
+      "size": [
+        18249,
+        11798
+      ],
+      "keccak": [
+        "14889b611f967c1707c5273dc7cf34f13b716fdcfddd180252eb91259e5c215b",
+        "ffe1f8e31965b3e349b055f7b48591771f94ad44c46c1cf3c5941e20624efb69"
+      ]
+    },
+    "NativeBody": {
+      "size": [
+        6333,
+        6307
+      ],
+      "keccak": [
+        "b1a9c467ee23222aade674611aee749c1b6b7e0945a3c1153c77bab5fda50171",
+        "92a1f988b490a8aebd89fbd74d3d933166246c82906114759b6eea4070575f9d"
+      ]
+    }
+  }
+}

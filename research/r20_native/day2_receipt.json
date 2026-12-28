@@ -1,0 +1,88 @@
+{
+  "absentEpoch40": [
+    1
+  ],
+  "acceptedGas": 269873914,
+  "acceptedReceipts": 348,
+  "blocks": 344,
+  "blocksSha256": "b3aafc6fa98fb6b6e978835ff3c995af0d8e8111e7a143b26b05e246991472f7",
+  "bootstrap": "0x863becef94e0e8b0c071e93dfdbb8286001661d497bed28dc1e7522b9138f51a",
+  "checkpoints": {
+    "280": {
+      "currentWeight": 0,
+      "finalized": 33,
+      "justified": 34,
+      "previousWeight": 106500
+    },
+    "287": {
+      "currentWeight": 90000,
+      "finalized": 33,
+      "justified": 34,
+      "previousWeight": 106500
+    },
+    "288": {
+      "currentWeight": 0,
+      "finalized": 34,
+      "justified": 35,
+      "previousWeight": 106500
+    },
+    "320": {
+      "currentWeight": 0,
+      "finalized": 38,
+      "justified": 39,
+      "previousWeight": 135000
+    },
+    "327": {
+      "currentWeight": 114000,
+      "finalized": 38,
+      "justified": 39,
+      "previousWeight": 135000
+    },
+    "328": {
+      "currentWeight": 0,
+      "finalized": 39,
+      "justified": 40,
+      "previousWeight": 114000
+    },
+    "335": {
+      "currentWeight": 113000,
+      "finalized": 39,
+      "justified": 40,
+      "previousWeight": 114000
+    },
+    "336": {
+      "currentWeight": 0,
+      "finalized": 40,
+      "justified": 41,
+      "previousWeight": 135000
+    },
+    "343": {
+      "currentWeight": 114000,
+      "finalized": 40,
+      "justified": 41,
+      "previousWeight": 135000
+    },
+    "344": {
+      "currentWeight": 0,
+      "finalized": 41,
+      "justified": 42,
+      "previousWeight": 135000
+    }
+  },
+  "closedSha256": "a4490b6246bab14abf125a3b49653f687296a67ff9d59ac65e9d40261df2c870",
+  "comparedFinalityValues": 91,
+  "dailyItemSha256": "1a336b933372cf312c5a01012dd70ba28b00661caccabc45e96abacc92d53839",
+  "matchedObservations": 40,
+  "profileSha256": "f0ca74985e10582e6035bd27be0cab557d9ad45b1a4499714dadd4d359b5bb41",
+  "refusalGas": {
+    "changedDailyItem": 558045,
+    "duplicateFrame": 94390,
+    "previousList": 1325042
+  },
+  "rosterWeights": [
+    106500,
+    135000
+  ],
+  "verifiedRealizationProofs": 17,
+  "verifierVersion": 20
+}

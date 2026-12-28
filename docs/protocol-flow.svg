@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="924" height="462" viewBox="0 0 924 462" role="img" aria-labelledby="title desc">
+  <title id="title">How 6529chain and Ethereum exchange proofs</title>
+  <desc id="desc">6529chain verifies Ethereum ownership, events and storage. A prover and relayer carry evidence of native finality to Ethereum. An application can read any record or execute an authorized call under that checkpoint. Proof of checkpoint delivery returns to 6529chain for payment independently of the receiver.</desc>
+  <rect width="924" height="462" rx="14" fill="#101b2c"/>
+  <g transform="translate(22 0)" font-family="Arial, sans-serif" text-anchor="middle" fill="#f4f8ff">
+    <g font-size="23" font-weight="bold">
+      <text x="158" y="39" fill="#72e1c4">6529chain</text>
+      <text x="722" y="39" fill="#9fc4ff">Ethereum</text>
+    </g>
+    <g fill="#152f35" stroke="#438c80" stroke-width="1.5">
+      <rect x="22" y="60" width="272" height="76" rx="7"/>
+      <rect x="22" y="166" width="272" height="76" rx="7"/>
+      <rect x="22" y="272" width="272" height="76" rx="7"/>
+      <rect x="22" y="370" width="272" height="74" rx="7"/>
+    </g>
+    <g fill="#1b2e4d" stroke="#547ab4" stroke-width="1.5">
+      <rect x="586" y="60" width="272" height="76" rx="7"/>
+      <rect x="586" y="166" width="272" height="76" rx="7"/>
+      <rect x="586" y="272" width="272" height="76" rx="7"/>
+      <rect x="586" y="370" width="272" height="74" rx="7"/>
+    </g>
+    <g font-weight="bold" font-size="19">
+      <text x="158" y="92">Ethereum proofs</text>
+      <text x="722" y="92">Ethereum state</text>
+      <text x="158" y="198">Native consensus</text>
+      <text x="722" y="198">Checkpoint verifier</text>
+      <text x="158" y="304">6529chain state</text>
+      <text x="722" y="304">Receiving contract</text>
+      <text x="158" y="401">Native settlement</text>
+      <text x="722" y="401">Delivery record</text>
+    </g>
+    <g font-size="17" fill="#d1deef">
+      <text x="158" y="117">Ownership and events</text>
+      <text x="722" y="117">Headers and receipts</text>
+      <text x="158" y="223">Finalized block</text>
+      <text x="722" y="223">Publishes a checkpoint</text>
+      <text x="158" y="329">Any record or decision</text>
+      <text x="722" y="329">Reads data or executes a call</text>
+      <text x="158" y="426">Pays both workers in $6529</text>
+      <text x="722" y="426">Output, sender and time</text>
+    </g>
+    <g stroke="#d4def0" stroke-width="2" fill="none" stroke-linejoin="round">
+      <path d="M567 101H313l9 -6m-9 6 9 6M313 207H567l-9 -6m9 6-9 6M313 313H567l-9 -6m9 6-9 6M567 410H313l9 -6m-9 6 9 6"/>
+      <path d="M158 138v24l-5 -8m5 8 5 -8M722 244v24l-5 -8m5 8 5 -8"/>
+      <path d="M858 204h14q8 0 8 8v187q0 8-8 8h-12l8 -5m-8 5 8 5"/>
+    </g>
+    <g font-size="17" font-weight="bold" fill="#f6d497">
+      <text x="440" y="89">Finalized Ethereum data</text>
+      <text x="440" y="195">Consensus proof</text>
+      <text x="440" y="301">Record proof</text>
+      <text x="440" y="398">Proof of delivery</text>
+    </g>
+    <g font-size="16" fill="#becde0">
+      <text x="440" y="125">Receipt or storage proof</text>
+      <text x="440" y="231">Prover → relayer</text>
+      <text x="440" y="337">Value, absence or instruction</text>
+      <text x="440" y="434">Finalized Ethereum record</text>
+    </g>
+  </g>
+</svg>

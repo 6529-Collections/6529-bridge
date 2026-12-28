@@ -1,0 +1,816 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "network",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "schedule",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nativeRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "registry",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "roster",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "stateRoster",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "beacon",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "time",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "issuer",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "adapter",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct NativeFinality.Anchor",
+          "name": "a",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "initialTip",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "adapter",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32[18]",
+              "name": "state",
+              "type": "bytes32[18]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nativeRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "registry",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "tomorrow",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "opening",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "outboxCommitment",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "proposer",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct NativeFinality.Frame",
+          "name": "f",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes",
+          "name": "rows",
+          "type": "bytes"
+        },
+        {
+          "internalType": "bytes",
+          "name": "entries",
+          "type": "bytes"
+        },
+        {
+          "internalType": "bytes",
+          "name": "proposal",
+          "type": "bytes"
+        }
+      ],
+      "name": "advance",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "name": "checkpoints",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "commitment",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "registry",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "destination",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "domain",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "epoch",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "head",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "issuer",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "mix",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "network",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextRoster",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextStateRoster",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "policy",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "roster",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "rules",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "schedule",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32[18]",
+              "name": "state",
+              "type": "bytes32[18]"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nativeRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "registry",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "tomorrow",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "opening",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "outboxCommitment",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "proposer",
+              "type": "bytes32"
+            }
+          ],
+          "internalType": "struct NativeFinality.Frame",
+          "name": "f",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes",
+          "name": "rows",
+          "type": "bytes"
+        },
+        {
+          "internalType": "bytes",
+          "name": "entries",
+          "type": "bytes"
+        }
+      ],
+      "name": "stage",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "staged",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "start",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "stateRoster",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "tip",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint64",
+              "name": "epoch",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "count",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "nonce",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "deadline",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "id",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "messages",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "decisions",
+              "type": "bytes32[]"
+            },
+            {
+              "internalType": "bytes",
+              "name": "registry",
+              "type": "bytes"
+            },
+            {
+              "internalType": "uint64",
+              "name": "controlNonce",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes",
+              "name": "signature",
+              "type": "bytes"
+            }
+          ],
+          "internalType": "struct ActionProof",
+          "name": "proof",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "payloadHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "verify",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "leaf",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint64",
+          "name": "epoch",
+          "type": "uint64"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "tip",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "roster",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "outbox",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "signedWeight",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "totalWeight",
+          "type": "uint64"
+        }
+      ],
+      "name": "Advanced",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "anchor",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "policy",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "roster",
+          "type": "bytes32"
+        }
+      ],
+      "name": "Bootstrapped",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "candidate",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "mask",
+          "type": "uint256"
+        }
+      ],
+      "name": "VotesChecked",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "BadAnchor",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadAuthorization",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadBeacon",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadCertificate",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadDecision",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadHandover",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadRegistry",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BadRoster",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "BadSignature",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "signed",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "total",
+          "type": "uint256"
+        }
+      ],
+      "name": "InsufficientWeight",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongChain",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongFrame",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongProposer",
+      "type": "error"
+    }
+  ],
+  "bytecode": {
+    "bytes": 10943,
+    "sha256": "190b57ee8b9ad857e6e9e7e851ba09473274e02c4cb63bc4f0d25b2a99391819"
+  },
+  "deployedBytecode": {
+    "bytes": 9624,
+    "sha256": "b8187f5211127f3efe048fbdff57a88ef309f76f89db08ae684e53902ee29f54"
+  },
+  "storage": [
+    [
+      "tip",
+      "0",
+      0,
+      "bytes32",
+      "32"
+    ],
+    [
+      "epoch",
+      "1",
+      0,
+      "uint64",
+      "8"
+    ],
+    [
+      "roster",
+      "2",
+      0,
+      "bytes32",
+      "32"
+    ],
+    [
+      "stateRoster",
+      "3",
+      0,
+      "bytes32",
+      "32"
+    ],
+    [
+      "nextRoster",
+      "4",
+      0,
+      "bytes32",
+      "32"
+    ],
+    [
+      "nextStateRoster",
+      "5",
+      0,
+      "bytes32",
+      "32"
+    ],
+    [
+      "mix",
+      "6",
+      0,
+      "bytes32",
+      "32"
+    ],
+    [
+      "head",
+      "7",
+      0,
+      "bytes32",
+      "32"
+    ],
+    [
+      "checkpoints",
+      "8",
+      0,
+      "mapping(uint64 => struct NativeFinality.Checkpoint)",
+      "32"
+    ],
+    [
+      "staged",
+      "9",
+      0,
+      "mapping(bytes32 => uint256)",
+      "32"
+    ]
+  ],
+  "structs": {
+    "struct NativeFinality.Checkpoint": [
+      [
+        "root",
+        "0",
+        0,
+        "bytes32",
+        "32"
+      ],
+      [
+        "commitment",
+        "1",
+        0,
+        "bytes32",
+        "32"
+      ],
+      [
+        "registry",
+        "2",
+        0,
+        "bytes32",
+        "32"
+      ]
+    ]
+  }
+}

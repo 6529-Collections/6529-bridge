@@ -1,0 +1,40 @@
+    // A single day boundary can split any four-epoch proposer window.
+    // Match yesterday's participation by ID, never by current array position.
+    function _map(uint32 day, uint8 size, uint32 bits, NativeRoster.Day memory d) private view returns (uint32 out) {
+        History storage old = rosters[day];
+        uint256 n = old.ids.length;
+        if (old.root == 0 || old.root != authorized[day] || size != (n + 7) / 8 || bits >> n != 0) revert BadRoster();
+        if (d.root == old.root) return bits;
+        uint256 j;
+        for (uint256 i; i < n && j < d.ids.length; ++i) {
+            if ((bits >> i) & 1 == 0) continue;
+            bytes32 id = old.ids[i];
+            while (j < d.ids.length && d.ids[j] < id) ++j;
+            if (j < d.ids.length && d.ids[j] == id) out |= uint32(1 << j);
+        }
+    }
+
+    function _participation(Work memory w, DelayOpenings.Base memory b, NativeRoster.Day memory d) private {
+        if (
+            b.ffg.previousWeight > _bound(d, b.size[5], b.seen[5])
+                || b.ffg.currentWeight > _bound(d, b.size[6], b.seen[6])
+        ) revert BadVote();
+        if (w.t < 720) return;
+        // T, T+1 and T+2 use overlapping slices of T-7 through T-2.
+        for (uint64 i; i < 6; ++i) {
+            uint64 e = w.t - 7 + i;
+            if (e < b.ffg.oldestEpoch) {
+                if (b.size[i] != 0) revert BadRoster();
+                continue;
+            }
+            bytes32 observation = keccak256(abi.encode(b.size[i], b.seen[i]));
+            bytes32 prior = observed[e];
+            if (prior == 0) observed[e] = observation;
+            else if (prior != observation) revert BadRoster();
+            if (b.size[i] == 0) continue;
+            uint32 bits = _map(_day(e * 8), b.size[i], b.seen[i], d);
+            if (i <= 3) w.eligible[0] |= bits;
+            if (i >= 1 && i <= 4) w.eligible[1] |= bits;
+            if (i >= 2) w.eligible[2] |= bits;
+        }
+    }

@@ -1,0 +1,269 @@
+name: Bridge checks
+on:
+  push:
+    branches: [main, 'bridge/**']
+  pull_request:
+
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    name: Contracts and snapshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+      - run: forge fmt --check
+      # Keep the source set identical to the reviewed snapshots. Compiling tests
+      # in the same unit can change the Solidity optimizer's inlining decisions.
+      - run: forge build -j 2 --no-cache src
+      - run: python3 -B tools/check_build.py
+      - name: Check every invariant ran its full campaign
+        shell: bash
+        run: |
+          set -eo pipefail
+          forge test --color never --offline -j 2 --fuzz-seed 0x6529 | tee "$RUNNER_TEMP/contracts.log"
+          python3 -B tools/check_campaigns.py "$RUNNER_TEMP/contracts.log"
+      - run: python3 -B tools/mutation.py
+
+  developer:
+    name: State SDK and contract interoperability
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.12.0"
+      - name: Build the SDK and run the CLI checks
+        working-directory: sdk
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npm test
+          node test/readme.mjs
+      - name: Compare public call encodings with the compiled ABI
+        run: |
+          forge build -j 2 test/r19/state
+          node sdk/test/abi.mjs work/foundry-out
+      - name: Replay local application calls and both registered SHS trials
+        working-directory: sdk
+        run: |
+          node test/interop.mjs
+          forge test --offline --root work/interop -j 2 --match-contract SdkInterop
+          node test/registered.mjs
+          forge test --offline --root work/registered -j 2 --match-contract SdkRegistered
+          node test/rotation.mjs
+          forge build --offline --root work/rotation -j 2
+          node test/rotation.mjs --pin
+          forge test --offline --root work/rotation -j 2 --match-contract SdkRotation
+          node test/recovery.mjs
+          forge test --offline --root work/recovery -j 2 --match-contract SdkRecovery
+          node test/clock-pair.mjs
+          forge test --offline --root work/clock-pair -j 2 --match-contract SdkClockPair
+          node test/delayed.mjs
+          forge test --offline --root work/delayed -j 2 --match-contract SdkDelayed
+          node examples/handover.mjs
+          node test/handover.mjs
+          forge test --offline --root work/handover -j 2 --match-contract SdkHandover
+          node test/abi.mjs ../work/foundry-out work/recovery/work/foundry-out
+
+  analysis:
+    name: Static analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Check Solidity and Python test references against the rule catalogue
+        run: python -B tools/check_rules.py --uncovered
+      - run: forge build -j 2 --no-cache src
+      - name: Check ABI, storage layout, bytecode and size limits
+        run: python -B tools/check_build.py
+
+  proofs:
+    name: Symbolic and stateful checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: 'python -m pip install --require-hashes --only-binary=:all: -r formal/requirements-ci.lock'
+      - run: forge build -j 2 src/Outbox.sol
+      - run: python -B formal/verify.py --work "$RUNNER_TEMP/proofs"
+
+  indexed:
+    name: Keccak verifier and relay payments
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+      - run: 'python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.lock'
+      - name: Install the two Solidity compiler versions through Foundry
+        run: |
+          mkdir -p work/compilers/src
+          cp research/indexed/P128Field.sol work/compilers/src/
+          for version in 0.8.30 0.8.37; do
+            forge build --root work/compilers --use "$version"
+          done
+      - run: python -B -m research.indexed.replay choice
+      - run: python -B -m research.indexed.replay cached
+      - name: Check native reward economics and delivery limits
+        run: >-
+          python -B -m unittest -v
+          research.paid_relay.test_native_market
+          research.paid_relay.test_bonded
+          research.paid_relay.test_settled
+          tools.r19.prover_economics_test
+
+  witnesses:
+    name: Independent replay and Ethereum receipts
+    runs-on: windows-2025
+    env:
+      OPENSSL: C:/Program Files/Git/usr/bin/openssl.exe
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+      - run: 'python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.lock'
+      - name: Build pinned local callback contracts in isolated output directories
+        run: |
+          forge build --no-cache -j 2 --out work/adapter-v1-out --cache-path work/adapter-v1-cache test/r19/compact/CompactLink.sol
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          forge build --offline --no-cache -j 2 --out work/operator-clock-out --cache-path work/operator-clock-compiler test/r19/compact/ClockLink.sol
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          forge build --offline --no-cache -j 2 --out work/delay-operator-out --cache-path work/delay-operator-cache test/r19/compact/DelayedClock.sol test/r19/compact/DelayOpenings.sol
+      - run: python -B tools/encode_replay.py
+      - run: python -B tools/encode_identity.py
+      - name: Record the verifier version
+        run: '& $env:OPENSSL version'
+      - run: python -B -m reader replay/replay.json --registries replay
+      - run: python -B -m ethproof.historical
+      - run: python -B -m ethproof.sepolia_status
+      - run: python -B -m research.fri verify research/weights.fri
+      - run: python -B r19/check_manifest.py --fixtures
+      - run: python -B -m unittest -v tools.r19.reproduce_test
+      - name: Check local checkpoint reads and delivery policies
+        run: >-
+          python -B -m unittest -v
+          tools.r19.recovery_test tools.r19.stream_test tools.r19.hash_checkpoint_test
+          tools.r19.prover_economics_test tools.r19.migration_policy_test
+          tools.r19.sync_signer_test tools.r19.day_lab_test tools.r19.settlement_window_test
+          tools.r19.account_policy_test tools.r19.daily_cost_test checked_schedule.run_accounts_test
+          checked_schedule.check_slh_acvp_test
+          checked_schedule.run_native_extract_test checked_schedule.run_native_history_test
+          tools.r19.local_record_test tools.r19.block_readings_test tools.r19.proof_size_test
+          tools.r19.delivery_budget_test tools.r19.sponsor_service_test tools.r19.daily_lane_test
+      - name: Verify native finality packages, relay receipts and roster changes
+        run: >-
+          python -B -m unittest -v
+          checked_schedule.run_native_claims_test checked_schedule.run_native_evidence_test
+          checked_schedule.run_native_opening_test checked_schedule.run_native_stream_test
+          tools.r19.annual_cost_test
+          tools.r19.clock_operator_test tools.r19.clock_cost_test
+          tools.r19.delay_operator_test tools.r19.delayed_test
+          tools.r19.draft_verifier_test tools.r19.shift_boundary_test
+          tools.r19.compact_input_test tools.r19.compact_walk_test tools.r19.native_audit_test
+          tools.r19.compact_delivery_test tools.r19.recovery_cost_test tools.r19.wallet_observer_test
+          tools.r19.stock_cost_test tools.r19.population_test
+          tools.r19.native_budget_test tools.r19.native_delivery_test tools.r19.native_relay_test
+          tools.r19.network_decision_test tools.r19.relay_adapter_callback_test tools.r19.relay_adapter_test
+          tools.r19.rotation_cost_test tools.r19.rotation_frames_test tools.r19.rotation_links_test
+          tools.r19.rotation_prefix_test tools.r19.shs_archive_test tools.r19.shs_cost_test
+          tools.r19.shs_duty_fixture_test tools.r19.shs_frames_test tools.r19.shs_paths_test
+          tools.r19.shs_register_test tools.r19.shs_transition_test tools.r19.state_fixture_test
+          tools.r19.state_migration_test tools.r19.status_cost_test
+          research.link_packing.test_packet research.registered_statement.test_replay
+          research.shs_quorum.test_inputs research.slice_link.test_wire
+          research.small_pages.test_roles research.thousand_delivery.test_resume
+      - run: python -B -m unittest discover -v
+      - run: python -B identity/verify.py
+
+  policy:
+    name: Review configuration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: bridge
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: 6529-Collections/6529reviewbot
+          ref: d583437e1338e8a0b8254997856a7790f3b3f91f
+          persist-credentials: false
+          path: reviewer
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: reviewer
+      - run: node reviewer/bin/validate-repository-config.cjs bridge/.github/6529bot.yml
+      - run: node reviewer/bin/dogfood-target.cjs --repository-config bridge/.github/6529bot.yml --mode auto --require-ready --quiet
+
+  required:
+    name: Contracts
+    if: ${{ always() }}
+    needs: [contracts, developer, analysis, proofs, indexed, witnesses, policy]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 3
+    steps:
+      - name: Require every bridge job to pass
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          expected = {"contracts", "developer", "analysis", "proofs", "indexed", "witnesses", "policy"}
+          jobs = json.loads(os.environ["RESULTS"])
+          if set(jobs) != expected:
+              raise SystemExit("Unexpected dependency list")
+          for name, job in jobs.items():
+              print(name, job["result"])
+              if job["result"] != "success":
+                  raise SystemExit(f"{name} did not pass")
+          PY

@@ -1,0 +1,32 @@
+{
+  "BlsWindow": {
+    "size": [
+      41886,
+      20861
+    ],
+    "keccak": [
+      "f7b6e616766ea8d473fc065d87e6387c80d32829153303be5ca4c102731e1215",
+      "618f91029252eb01c1c28e820f6ba421b793125662e0420bccaf71507c051cc2"
+    ]
+  },
+  "NativeEvidence": {
+    "size": [
+      18249,
+      11798
+    ],
+    "keccak": [
+      "14889b611f967c1707c5273dc7cf34f13b716fdcfddd180252eb91259e5c215b",
+      "ffe1f8e31965b3e349b055f7b48591771f94ad44c46c1cf3c5941e20624efb69"
+    ]
+  },
+  "NativeBody": {
+    "size": [
+      6333,
+      6307
+    ],
+    "keccak": [
+      "b1a9c467ee23222aade674611aee749c1b6b7e0945a3c1153c77bab5fda50171",
+      "92a1f988b490a8aebd89fbd74d3d933166246c82906114759b6eea4070575f9d"
+    ]
+  }
+}

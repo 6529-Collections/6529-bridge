@@ -1,0 +1,33 @@
+{
+  "name": "@6529/bridge-state",
+  "version": "0.0.0-dev",
+  "private": true,
+  "description": "Read 6529chain state proofs and prepare permissionless Ethereum updates",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "6529-state": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p examples/tsconfig.json",
+    "test": "node test/sdk.test.mjs"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.7.5",
+    "typescript": "5.9.3"
+  }
+}

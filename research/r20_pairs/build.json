@@ -1,0 +1,62 @@
+{
+  "PairWeights": {
+    "size": [
+      7894,
+      5401
+    ],
+    "digest": [
+      "5ebeda0673af762a65e595651e432c2e60995ae93b55086c0c84e4303d25cafd",
+      "08524fa584c85b0168e911ca918bb1e2833284a8e39af9a3ed79dc884933c472"
+    ]
+  },
+  "PairBook": {
+    "size": [
+      6704,
+      6108
+    ],
+    "digest": [
+      "09f2b4b0baccc33b5c8068eb193c238a6d19deac9c99e726204f56ea782586b4",
+      "2b10d8f8876fda241f8d109dd9764e98c8727953b479551e8eee98b85f3b3c4e"
+    ]
+  },
+  "PairDraw": {
+    "size": [
+      3578,
+      2614
+    ],
+    "digest": [
+      "e7c92412b611942d9ae6cbfc2700e6c5c452b13d95ab180d07bbc1a9e433ec01",
+      "5a750f5bdebc0d4b8e82eb49da0ed468350cc0389684283f0ab25688215ea7b2"
+    ]
+  },
+  "PairHandover": {
+    "size": [
+      13848,
+      12835
+    ],
+    "digest": [
+      "5bd7dac6dfd0d4a98faa131cacc4e5a434e339a456ffa58caa09a18cc4c0f7a0",
+      "c5186b2234952ee43789f848c5f07492eda8d748e4ba5ee34d94eb5cf984b416"
+    ]
+  },
+  "Handover": {
+    "size": [
+      13259,
+      12246
+    ],
+    "digest": [
+      "91e4c0c24359bd62802ccd07a4b4fdc5251edff7269a5ae96951a07bf29f796e",
+      "be64f7887e9f13db131094091d5a97aa3858d868fa885a318ea12c15bf9c3a56"
+    ]
+  },
+  "FixedHistory": {
+    "size": [
+      3472,
+      2883
+    ],
+    "digest": [
+      "99f57dfa76c915141bf1225094797f7c4a59600ac170d900b262a5966819b415",
+      "1778045f4407a49e89685f4e632e93c8b75f223120f4ab6b60795cde93245020"
+    ]
+  }
+}

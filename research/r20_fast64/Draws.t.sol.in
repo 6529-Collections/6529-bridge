@@ -1,0 +1,100 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.37;
+
+import {R20Roster as Base} from "./Reference.sol";
+import {R20Roster as Fast} from "./R20Roster.sol";
+
+// Only compare computations on abstract, sorted, already-opened rows.
+// No signed claim or authority is supplied by these tests.
+contract DrawsTest {
+    Base.Day private old;
+    Fast.Day private prior;
+    Fast.Day private current;
+    mapping(uint64 => mapping(bytes32 => bool)) private seen;
+    bytes32 private constant NETWORK = keccak256("synthetic draw comparison");
+
+    function testFuzzTranslate(uint64 bits, uint64 removed, uint64 added) public {
+        uint256 expected;
+        for (uint256 i; i < 64; ++i) {
+            bytes32 id = bytes32(i * 2 + 1);
+            prior.ids.push(id);
+            if ((removed >> i) & 1 == 0) {
+                if ((bits >> i) & 1 == 1) expected |= 1 << current.ids.length;
+                current.ids.push(id);
+            } else if ((added >> i) & 1 == 1) {
+                current.ids.push(bytes32(i * 2 + 2));
+            }
+        }
+        require(Fast.translate(prior, current, bits) == expected);
+    }
+
+    function testDuties() public {
+        uint256[6] memory counts = [uint256(1), 5, 8, 31, 33, 64];
+        for (uint256 i; i < counts.length; ++i) {
+            while (old.weights.length < counts[i]) {
+                old.weights.push(1);
+                current.weights.push(1);
+            }
+            uint32[] memory a;
+            uint32[] memory b;
+            for (uint64 j; j < 16; ++j) {
+                // Previous and current epoch lookups interleave in one link.
+                uint64 slot = (100 + j % 2) * 8 + j / 2;
+                bytes32 mix = keccak256(abi.encode(slot / 8));
+                uint32[] memory ref = Base.committee(old, NETWORK, slot, mix);
+                (uint32[] memory got, uint32[] memory next) =
+                    Fast.committee(current, NETWORK, slot, mix, j % 2 == 0 ? a : b);
+                require(keccak256(abi.encode(ref)) == keccak256(abi.encode(got)));
+                if (j % 2 == 0) a = next;
+                else b = next;
+            }
+        }
+    }
+
+    function v25(uint64 slot, bytes32 id) external view returns (bool) {
+        return Base.proposer(old, old, NETWORK, slot, bytes32(0), id, seen, 20, 0);
+    }
+
+    function v26(uint64 slot, bytes32 id, uint256 bits, uint64 weight) external view returns (bool) {
+        return Fast.proposer(current, current, NETWORK, slot, bytes32(0), id, bits, weight, 20, 0);
+    }
+
+    function testDrawsAndBackups() public {
+        uint256 routes;
+        for (uint256 i; i < 6; ++i) {
+            old.ids.push(bytes32(i + 1));
+            current.ids.push(bytes32(i + 1));
+            // Slices 0 and 1 must be excluded together when either wins.
+            bytes32 account = bytes32(i < 2 ? 1 : i);
+            old.accounts.push(account);
+            current.accounts.push(account);
+            old.weights.push(uint64(i + 1));
+            current.weights.push(uint64(i + 1));
+            old.w += uint64(i + 1);
+            current.w += uint64(i + 1);
+            old.accountOrder[0] |= i << (i * 8);
+            current.accountOrder[0] |= i << (i * 8);
+        }
+        uint256[5] memory tests = [uint256(0), 3, 10, 35, 63];
+        for (uint256 k; k < tests.length; ++k) {
+            uint256 mask = tests[k];
+            uint64 weight;
+            for (uint256 i; i < 6; ++i) {
+                bool eligible = (mask >> i) & 1 == 1;
+                seen[uint64(93 + i % 4)][old.ids[i]] = eligible;
+                if (eligible) weight += current.weights[i];
+            }
+            for (uint64 slot = 800; slot < 808; ++slot) {
+                for (uint256 i; i < 6; ++i) {
+                    bytes32 key = old.ids[i];
+                    (bool ok, bytes memory a) = address(this).staticcall(abi.encodeCall(this.v25, (slot, key)));
+                    (bool same, bytes memory b) =
+                        address(this).staticcall(abi.encodeCall(this.v26, (slot, key, mask, weight)));
+                    require(ok == same && keccak256(a) == keccak256(b));
+                    if (ok) routes |= abi.decode(a, (bool)) ? 2 : 1;
+                }
+            }
+        }
+        require(routes == 3);
+    }
+}

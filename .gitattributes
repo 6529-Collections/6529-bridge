@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bin binary
+*.abi binary
+*.gz binary
+# Unified diffs require a literal space on blank context lines.
+*.patch -text whitespace=-blank-at-eol
+*.fri binary
+# The verifier checks these upstream source bytes against a SHA-256 pin.
+research/indexed/P128WhirModule.sol -text whitespace=-blank-at-eol

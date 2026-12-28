@@ -1,0 +1,2 @@
+-r ethproof/requirements.txt
+eth-abi==5.2.0

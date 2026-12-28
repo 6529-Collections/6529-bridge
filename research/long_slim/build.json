@@ -1,0 +1,36 @@
+{
+  "marker": {
+    "contracts": {
+      "RecoveryLink": [
+        "633ac36d8b4859a419443b8971802e511600b000072c92cad43ab97f3e37af11",
+        "149f5f3428bb019983c70bdf36b9ae5b792c4c04cd830218cec19d9b69170264"
+      ],
+      "LinkProofs": [
+        "4803f0c8692f3f3c621b38866962450d0de7eedc3c28495b0fc636ed31aa7a53",
+        "4eab1959c7cd26e854b3f16a03c800fd61edfd69d52793d650a8003cf97baebf"
+      ],
+      "NativeEvidence": [
+        "14889b611f967c1707c5273dc7cf34f13b716fdcfddd180252eb91259e5c215b",
+        "ffe1f8e31965b3e349b055f7b48591771f94ad44c46c1cf3c5941e20624efb69"
+      ]
+    },
+    "sources": "6ecf5cafb5b5851be1ae4a783807617255734ce0556e3f0e9ed19884ac2293f1"
+  },
+  "slim": {
+    "contracts": {
+      "RecoveryLink": [
+        "afb1c40cc22b30bcd51aff5b08250eb4f97e95a02335fd23c1658ce8664ed315",
+        "4a5164f72a3ecdbb8a756a753aec3e5f599974ac2b4840c786b50e7d5dd87871"
+      ],
+      "LinkProofs": [
+        "4803f0c8692f3f3c621b38866962450d0de7eedc3c28495b0fc636ed31aa7a53",
+        "4eab1959c7cd26e854b3f16a03c800fd61edfd69d52793d650a8003cf97baebf"
+      ],
+      "NativeEvidence": [
+        "14889b611f967c1707c5273dc7cf34f13b716fdcfddd180252eb91259e5c215b",
+        "ffe1f8e31965b3e349b055f7b48591771f94ad44c46c1cf3c5941e20624efb69"
+      ]
+    },
+    "sources": "1b5f1e11f8e2c8e3c27d10ca1b02d846ac61ceb59d693584abbc76849a2a35cc"
+  }
+}

@@ -1,0 +1,40 @@
+name: Bridge assurance
+on:
+  pull_request:
+  push:
+    branches: [main, 'bridge/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assurance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Documentation facts and test tooling
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python -B -m unittest tools.test_docs_facts tools.test_check_markdown_links tools.test_review_size
+      - run: python -B tools/check_docs_facts.py
+      - run: python -B -m unittest tools.test_check_disclosure
+      - run: python -B tools/check_disclosure.py
+      - run: python -B -m unittest discover -s tools -p test_check_rules.py
+      - run: python -B -m unittest tools.test_check_campaigns
+      - run: python -B tools/check_rules.py --uncovered
+      - run: python -B tools/check_markdown_links.py
+      - name: Check the actual proposed diff against review limits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python -B tools/review_size.py --base "$BASE" --head "$HEAD"

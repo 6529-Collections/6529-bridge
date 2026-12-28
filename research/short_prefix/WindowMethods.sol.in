@@ -1,0 +1,118 @@
+    ShortProofs public proofs;
+    mapping(bytes32 => bool) private prepared;
+
+    function startProofs(bytes calldata creation) external {
+        if (block.chainid != 31337 || address(proofs) != address(0)
+            || keccak256(creation) != 0xHASH) revert WrongBootstrap();
+        bytes memory init = creation;
+        address instance;
+        assembly ("memory-safe") { instance := create(0, add(init, 32), mload(init)) }
+        if (instance.code.length == 0) revert WrongBootstrap();
+        proofs = ShortProofs(instance);
+    }
+
+    function _weights() private view returns (Ffg.Weights memory) {
+        NativeRoster.Day storage d = rosters[20746];
+        if (block.chainid != 31337 || slot != 0 || height != 0 || d.root == 0 || d.root != authorized[20746]
+            || d.w != d.x || d.f != 0) revert WrongBranch();
+        return Ffg.Weights(d.w, d.x, d.f, true);
+    }
+
+    function _signed(ShortProofs.Carry memory w, NativeEvidence.Frame calldata f, uint64 nextSlot) private view {
+        StateFields calldata s = f.state;
+        if (s.height != nextSlot || s.nativeTime != T0 + 300000 * nextSlot || s.epoch != 35 || s.ruleVersion != 1
+            || s.ruleScheduleRoot != schedule[0] || s.networkId != network || s.nextRosterHeight != 288
+            || s.nextRosterRoot != w.next || s.rosterRoot != authorized[20746]
+            || f.signedBlock.length < 422 || uint64(bytes8(f.signedBlock[44:])) != nextSlot) revert WrongBranch();
+        (, bytes32 id, bytes memory key) = book.primary(20746, network, nextSlot, w.seed35);
+        if (bytes32(f.signedBlock[92:124]) != id) revert WrongBranch();
+        bytes32 parent = w.tip;
+        bytes[] memory items;
+        (w.tip, w.mix, items) = verifier.blockEvidence(f, parent, w.mix, key);
+        if (items.length != 1 || items[0].length != 504 || uint64(bytes8(items[0])) != nextSlot - 1) revert InvalidVote();
+        bytes32 voted;
+        bytes memory item = items[0];
+        assembly ("memory-safe") { voted := mload(add(item, 40)) }
+        if (voted != parent) revert InvalidVote();
+        bool late = nextSlot == 280;
+        if (late) w.t = w.tip;
+        (uint32[] memory indices, bytes memory keys, uint64[] memory weights) =
+            book.duty(20746, network, nextSlot - 1, late ? w.seed34 : w.seed35);
+        NativeEvidence.Vote memory v = verifier.voteEvidence(item, f.votePoints[0], network, s.rosterRoot, keys);
+        if (v.participants != (uint256(1) << 125) - 1 || v.sourceEpoch != (late ? 33 : 34)
+            || v.source != (late ? w.e : w.d) || v.target != (late ? w.d : w.t)) revert InvalidVote();
+        uint64 weight;
+        for (uint256 i; i < 125; ++i) {
+            if (item[158 + 2 * i] != 0 || item[159 + 2 * i] != 0x01) revert InvalidVote();
+            uint256 pos = indices[i] / 256;
+            uint256 mask = uint256(1) << (indices[i] % 256);
+            if (late) {
+                if (w.bits34[pos] & mask != 0) revert InvalidVote();
+                w.bits34[pos] |= mask;
+            } else {
+                if (w.bits35[pos] & mask != 0) revert InvalidVote();
+                w.bits35[pos] |= mask;
+            }
+            weight += weights[i];
+        }
+        if (!Ffg.count(w.s, 35, late ? 34 : 35, Ffg.Point(v.sourceEpoch, v.source), weight)) revert InvalidVote();
+    }
+
+    function _receipt(bytes memory payload) private view returns (bytes32) {
+        return keccak256(abi.encode(address(this), bootstrap, head, keccak256(payload)));
+    }
+
+    function prepare(ShortProofs.Point[2] calldata points, bytes[11] calldata paths,
+        NativeEvidence.Frame[4] calldata frames, bytes calldata realized) external returns (bytes memory payload)
+    {
+        Ffg.Weights memory total = _weights();
+        ShortProofs.Carry memory w = proofs.prior(points, paths, head, network, schedule[0],
+                                                  authorized[20746], book.activeWeights(20746));
+        if (!Ffg.justified(w.s.previousWeight, total) || !Ffg.justified(w.s.currentWeight, total)) revert NoFinality();
+        w.s = Ffg.step(w.s, 34, w.e, w.d, total, total);
+        Ffg.retain(w.s, Ffg.retentionFloor(35, 2, 0));
+        if (w.s.finalized.epoch != 33 || w.s.finalized.root != w.e
+             || w.s.current.epoch != 34 || w.s.current.root != w.d) revert NoFinality();
+        _signed(w, frames[0], 280);
+        proofs.realized(w.t, w.s, realized);
+        for (uint64 i = 1; i < 4; ++i) _signed(w, frames[i], 280 + i);
+        // No branch selection. Any submitter can reproduce this return value by eth_call.
+        payload = abi.encode(keccak256(msg.data), w);
+        prepared[_receipt(payload)] = true;
+    }
+
+    function complete(bytes calldata payload, NativeEvidence.Frame[4] calldata frames, bytes[3] calldata ending)
+        external
+    {
+        Ffg.Weights memory total = _weights();
+        bytes32 id = _receipt(payload);
+        if (!prepared[id]) revert WrongBranch();
+        (, ShortProofs.Carry memory w) = abi.decode(payload, (bytes32, ShortProofs.Carry));
+        for (uint64 i; i < 4; ++i) _signed(w, frames[i], 284 + i);
+        proofs.ending(w.tip, w, ending);
+        // Sufficient support for T is in the old epoch. Do not apply the
+        // hypothetical 288 transition or expose T or 287 as finalized.
+        if (!Ffg.justified(w.s.currentWeight, total)) revert NoFinality();
+        Ffg.State memory hypothetical = Ffg.step(w.s, 35, w.d, w.t, total, total);
+        if (hypothetical.finalized.epoch != 34 || hypothetical.finalized.root != w.d
+            || hypothetical.current.epoch != 35 || hypothetical.current.root != w.t) revert NoFinality();
+        delete prepared[id];
+        state = w.s;
+        head = w.tip;
+        height = slot = 287;
+        mix = w.mix;
+        mixes[32] = w.seed34;
+        mixes[33] = w.seed35;
+        mixes[34] = w.seed36;
+        masks[33] = w.bits33;
+        masks[34] = w.bits34;
+        masks[35] = w.bits35;
+        targets[33] = Target(w.e, 264, 264, w.next);
+        targets[34] = Target(w.d, 272, 272, w.next);
+        targets[35] = Target(w.t, 280, 280, w.next);
+        announced[20747] = authorized[20747] = w.next;
+        emit Finalized(33, w.e, 264);
+        emit RosterAuthorized(20747, w.next, w.e);
+        emit Relayed(287, 287, w.tip);
+    }
+}

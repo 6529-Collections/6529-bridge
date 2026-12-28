@@ -1,0 +1,116 @@
+{
+  "claim": {
+    "bytes": 740,
+    "keccak": "0xe676f7f3b5de519ffc8964468d02e1749381e7f59920c43ca5c135c4a2ab6006",
+    "sha256": "68771da53dee8c3e444a78619ba938a0e082f22a81b8c61e3c80a9c4c160b16e"
+  },
+  "evidence": {
+    "bytes": 233216,
+    "keccak": "0x44836576926788d67dcc1c58c238d69e25745877b0e6fad4a109d66a53d42bd5",
+    "sha256": "b8baeb69e52ea3cef395b9c48ff57ffa3f397727cea11c7c8d96fa1cbee719cc"
+  },
+  "late": {
+    "312": 208848,
+    "320": 298164
+  },
+  "manifest": "0x613ac9b195cf618d8ab0f2d3be98f8b9579e6658c75cbd9c93696928ec49a458",
+  "masks": {
+    "37": "ffffffffffffffff",
+    "38": "7ffbff7fbcfefffd",
+    "39": "bbffffdebf6fdfff"
+  },
+  "prior": {
+    "bytes": 576,
+    "keccak": "0x36f80d4403c1265e85d19c229ef482415ee60638c6fd8f7d7b05ac4857e4e8d6",
+    "sha256": "cf53518a69c67ae56d6360745da81f49a029046dbe86f63050165353439208bd"
+  },
+  "roots": {
+    "264": "0x30fd768f627fb1bb6ce602ce23bbd5403a3726e68cc8354a682bc4f47f37aa90",
+    "287": "0xb9067f11f1c39a05561dd5c380f7deea3152eedd059c681f94f85c330a51db8b",
+    "296": "0x56008324dedb82af94d1c0367e486fb0b88f6455cdc6e97a764c1c83493e86bc",
+    "304": "0xcdb414bf585f189905795aae4dd03e26b27a824b338b4ae8fdb8049ad24a4a07",
+    "311": "0xd94a781f06f3dfdd4ffd75ff361952cd8c5a3a37e4a24f1630f2dbdb8c888e7d",
+    "312": "0xd67b6477ffdad43d01ef9fecd12ceef822220e5e733cc7936a7d775fa8ed015d",
+    "320": "0xfbe14041a9ba85b3fa31f615138d6347cc059d77fd1ba9dc1a1c488319577dc5"
+  },
+  "singleFrameCalls": [
+    {
+      "bytes": 31236,
+      "keccak": "0xf903f08c73156d3821fb14830fb062d8785011418a36f03d853df98c336a570c",
+      "sha256": "f68cf0657362193bd0ed222ce71134be9c234d57a3729b7b36b6702dcb290394",
+      "slot": 312,
+      "voters": "8004008043010000",
+      "votes": 7
+    },
+    {
+      "bytes": 25348,
+      "keccak": "0x5b673741c13257ab9179f07b9213eb3826c4889e226060e55c9e4c4ffb43c57d",
+      "sha256": "9674d7b660e860d6cb68ec21419ada9e0c3e4602a0896514859a37d41a196191",
+      "slot": 313,
+      "voters": "0007590008000000",
+      "votes": 8
+    },
+    {
+      "bytes": 25348,
+      "keccak": "0x0e09eafa25712da0623b67b7949af6a60bef4c2de2a60efd0b7b525b24c50394",
+      "sha256": "989b24e6ef27563b1e853466cba122a5ecd7f6ba3d9e7ce861ca21c8d5d22448",
+      "slot": 314,
+      "voters": "2118000002280400",
+      "votes": 8
+    },
+    {
+      "bytes": 25348,
+      "keccak": "0x73ad3e68dcacac9b7f14c4ddfcc43217ba949fa4494a1c391d02edfaf8b98751",
+      "sha256": "83f0b8597a76d21c87d7fedd61b9ec1a279c3b9c195aeb8f2c8f13b80239a8db",
+      "slot": 315,
+      "voters": "0000a04200040a01",
+      "votes": 8
+    },
+    {
+      "bytes": 25348,
+      "keccak": "0x529bd120ba6faa484fbaf859e15298aeebbcb1ad5e45acbe6261ed67e6ac553b",
+      "sha256": "486a318eaa9296d4dc50d9fbbb29ca1e0fee52695bcd5c1f5a54f4c7123e8d08",
+      "slot": 316,
+      "voters": "8040000001430024",
+      "votes": 8
+    },
+    {
+      "bytes": 25348,
+      "keccak": "0xf82c8e1bb0dce7145d5bbf23037cf63fa20d3a9444dd0c90a5f699d923e166d0",
+      "sha256": "69b22a6c7408913e74771ee048841323023d12084ee6c7c81a94fcc3f0fe5e03",
+      "slot": 317,
+      "voters": "0800061410009000",
+      "votes": 8
+    },
+    {
+      "bytes": 25348,
+      "keccak": "0x54e0ae26e9a7fe29fdfee3752622fde11eb5720adf49af377b2ef2e6980e0d46",
+      "sha256": "3bbe27f7278d90744a9f635b60f0e0d1a73959c5957f7d48df3fecadd4065482",
+      "slot": 318,
+      "voters": "02a0008024004010",
+      "votes": 8
+    },
+    {
+      "bytes": 25348,
+      "keccak": "0x81eb23c1b4466aab4cb939da3e9364950c1beda8bfacf108dd7cff7be2d10db2",
+      "sha256": "37207ac65a04abd33ba3f543321f66c7b054182ea96da769726a0496593f9f4e",
+      "slot": 319,
+      "voters": "10000008800001ca",
+      "votes": 8
+    },
+    {
+      "bytes": 25348,
+      "keccak": "0xacd3be15ee37d4d2f7648d8bedaf9c61996b5f7d6994aedce57bae0ebf5258bd",
+      "sha256": "48c3d8c8fc80073aefcad497c2ca74b1ec67658a67b9cd4eab0b3f3fbe50091a",
+      "slot": 320,
+      "voters": "4400002140902000",
+      "votes": 8
+    }
+  ],
+  "suffixSha256": "77c9f72db603895855c9fdaa59b2583d389672520b3a578d4042aef17b44ad85",
+  "weights": {
+    "37": 2204448,
+    "38": 1967043,
+    "39": 1906284
+  }
+}

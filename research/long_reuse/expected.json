@@ -1,0 +1,286 @@
+{
+  "archive": [
+    8952,
+    "b96ae6aa8f29c132c295d984c2df801fe3da43182af3c7dca72c55405bc85fa4",
+    "2acfb2eb5438bd3dc1bc3e6265c9548eed21c65c0117130ef51073432c28b97d",
+    "bbbcb7734cb5d35181f29e8f10c8d031136418f3b02dc8cf6e42dc827c4e8676",
+    "16d395da55105e45a3aa3fb1bbfaf60337ae6b2aaa3165d853684bdbf76755fb"
+  ],
+  "witnessKeccak": "0x7d250aadb7a1a50ab41d63f67d88348dda67ea8138d4694de29aa190a2ac7bec",
+  "witnessBytes": 615,
+  "reports": {
+    "slim": {
+      "runtime": "0xb2a24e2887957f2d483522128eefd906bc2c271f4339a469e51d2b4e22703f16",
+      "day7": "0xa0654cc07fc1f853ebb19164ad2c9756ce1879cdd5e4f45a5381d00d3aa251aa",
+      "day30": "0xad869af7086ef689a037df94641cd827ddf2bb5f537a1cae4f3db0dbdfdd857b",
+      "deployment": [
+        [
+          "state-reader",
+          9372,
+          2074245
+        ],
+        [
+          "verifier",
+          47170,
+          9482817
+        ]
+      ],
+      "setup": {
+        "count": 2,
+        "gas": 11557062,
+        "size": 56542
+      },
+      "successful": {
+        "count": 55,
+        "gas": 359439328,
+        "size": 2306396,
+        "new": 728,
+        "cleared": 0,
+        "changed": 767
+      },
+      "first30": {
+        "count": 30,
+        "gas": 202564745,
+        "size": 1256280,
+        "new": 718,
+        "cleared": 0,
+        "changed": 718
+      },
+      "day7Publication": {
+        "count": 1,
+        "gas": 6257796,
+        "size": 39588,
+        "new": 5,
+        "cleared": 0,
+        "changed": 13
+      },
+      "restore": {
+        "count": 23,
+        "gas": 144367403,
+        "size": 971420,
+        "new": 0,
+        "cleared": 0,
+        "changed": 23
+      },
+      "day30Publication": {
+        "count": 1,
+        "gas": 6249384,
+        "size": 39108,
+        "new": 5,
+        "cleared": 0,
+        "changed": 13
+      },
+      "peak": 6783387,
+      "losses": [
+        [
+          1284430,
+          42052
+        ],
+        [
+          1190850,
+          39108
+        ]
+      ],
+      "controls": [],
+      "rejections": {},
+      "logsSha256": "93f2d0ace27e950808af6456eeb26ef4fd4adca9340c8ecd66d55b6fa3f27f53",
+      "receiptsSha256": "31ab7fda026220e3967472fb5fdad84a0e8fa92827c2a07261a6d5e7a1a41cc0"
+    },
+    "rebuild": {
+      "runtime": "0x2017c8cb0d029132e4770f500cce9ace7f39757d5abc76312da5203f865a5c89",
+      "day7": "0xa0654cc07fc1f853ebb19164ad2c9756ce1879cdd5e4f45a5381d00d3aa251aa",
+      "day30": "0xad869af7086ef689a037df94641cd827ddf2bb5f537a1cae4f3db0dbdfdd857b",
+      "deployment": [
+        [
+          "state-reader",
+          9372,
+          2074245
+        ],
+        [
+          "verifier",
+          48668,
+          9806771
+        ],
+        [
+          "history",
+          3160,
+          731043
+        ]
+      ],
+      "setup": {
+        "count": 3,
+        "gas": 12612059,
+        "size": 61200
+      },
+      "successful": {
+        "count": 55,
+        "gas": 359504483,
+        "size": 2306396,
+        "new": 728,
+        "cleared": 0,
+        "changed": 767
+      },
+      "first30": {
+        "count": 30,
+        "gas": 202600235,
+        "size": 1256280,
+        "new": 718,
+        "cleared": 0,
+        "changed": 718
+      },
+      "day7Publication": {
+        "count": 1,
+        "gas": 6259024,
+        "size": 39588,
+        "new": 5,
+        "cleared": 0,
+        "changed": 13
+      },
+      "restore": {
+        "count": 23,
+        "gas": 144394612,
+        "size": 971420,
+        "new": 0,
+        "cleared": 0,
+        "changed": 23
+      },
+      "day30Publication": {
+        "count": 1,
+        "gas": 6250612,
+        "size": 39108,
+        "new": 5,
+        "cleared": 0,
+        "changed": 13
+      },
+      "peak": 6784570,
+      "losses": [
+        [
+          1284430,
+          42052
+        ],
+        [
+          1190850,
+          39108
+        ]
+      ],
+      "controls": [],
+      "rejections": {
+        "live preparation": "BadSequence",
+        "already published": "BadSequence"
+      },
+      "logsSha256": "93f2d0ace27e950808af6456eeb26ef4fd4adca9340c8ecd66d55b6fa3f27f53",
+      "receiptsSha256": "e9e2dc983b91d681f92d767abb5e00ca3c0a88f7a80e628bdc2eb0fac2c040c2"
+    },
+    "reuse": {
+      "runtime": "0x2017c8cb0d029132e4770f500cce9ace7f39757d5abc76312da5203f865a5c89",
+      "day7": "0xa0654cc07fc1f853ebb19164ad2c9756ce1879cdd5e4f45a5381d00d3aa251aa",
+      "day30": "0xad869af7086ef689a037df94641cd827ddf2bb5f537a1cae4f3db0dbdfdd857b",
+      "deployment": [
+        [
+          "state-reader",
+          9372,
+          2074245
+        ],
+        [
+          "verifier",
+          48668,
+          9806771
+        ],
+        [
+          "history",
+          3160,
+          731043
+        ]
+      ],
+      "setup": {
+        "count": 3,
+        "gas": 12612059,
+        "size": 61200
+      },
+      "successful": {
+        "count": 33,
+        "gas": 215512050,
+        "size": 1336356,
+        "new": 728,
+        "cleared": 0,
+        "changed": 767
+      },
+      "first30": {
+        "count": 30,
+        "gas": 202600235,
+        "size": 1256280,
+        "new": 718,
+        "cleared": 0,
+        "changed": 718
+      },
+      "day7Publication": {
+        "count": 1,
+        "gas": 6259024,
+        "size": 39588,
+        "new": 5,
+        "cleared": 0,
+        "changed": 13
+      },
+      "restore": {
+        "count": 1,
+        "gas": 402179,
+        "size": 1380,
+        "new": 0,
+        "cleared": 0,
+        "changed": 23
+      },
+      "day30Publication": {
+        "count": 1,
+        "gas": 6250612,
+        "size": 39108,
+        "new": 5,
+        "cleared": 0,
+        "changed": 13
+      },
+      "peak": 6784570,
+      "losses": [
+        [
+          1284430,
+          42052
+        ],
+        [
+          1190850,
+          39108
+        ]
+      ],
+      "controls": [
+        [
+          "no ancestry",
+          91777,
+          740
+        ],
+        [
+          "prior height",
+          118623,
+          1380
+        ]
+      ],
+      "rejections": {
+        "stale scope": "BadSequence",
+        "wrong certified scope": "BadSequence",
+        "live scope as origin": "BadSequence",
+        "already public": "BadSequence",
+        "absent preparation": "BadSequence",
+        "wrong reader": "BadSequence",
+        "wrong next roster": "BadSequence",
+        "wrong state": "WrongState",
+        "no ancestry": "BadWitness",
+        "identity": "WrongAncestor",
+        "day six": "WrongHistory",
+        "prior height": "WrongHistory",
+        "private predecessor": "WrongHistory",
+        "publication target": "WrongHistory",
+        "changed parent": "WrongHistory",
+        "truncated": "BadWitness",
+        "already published": "BadSequence"
+      },
+      "logsSha256": "e90c1641c9ec2c4aa35faf27273363264e2b1d0f81c0f9ecf80660919b748478",
+      "receiptsSha256": "a3f4cb0c779d72eaa67f82392456c09a52de889126819e783ac1829312bae1b7"
+    }
+  }
+}

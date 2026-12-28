@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.37;
+
+import {NativeRoster as R} from "../native/NativeRoster.sol";
+import {LinkProofs} from "./LinkProofs.sol";
+
+/// Local comparator for ordinary, strictly advancing CompactLink only.
+/// For each T the five authenticated pairs [T-7,T-3] cover proposer
+/// decisions for T and T+1. Older pairs can never recur on this path.
+/// A resumable or rewindable verifier must preserve separate observations.
+library WindowState {
+    error BadRoster();
+
+    /// Little-endian lanes, each 32 voter bits followed by 8 size bits.
+    /// The size distinguishes absence from an authenticated empty bitmap.
+    /// A 32-bit T occupies bits 200..231.
+    function update(
+        mapping(uint32 => R.Day) storage rosters,
+        uint64 epochsPerDay,
+        uint256 previous,
+        uint64 t,
+        LinkProofs.Base memory b
+    ) internal view returns (uint256 next) {
+        uint256 last = previous >> 200;
+        if (t <= last || t > type(uint32).max) revert BadRoster();
+        next = uint256(t) << 200;
+        for (uint256 i; i < 5; ++i) {
+            uint256 size = b.size[i];
+            uint256 bits = b.prior[i];
+            if (size == 0) {
+                if (bits != 0) revert BadRoster();
+                continue;
+            }
+            R.Day storage d = rosters[uint32(20746 + (t - 7 + i) / epochsPerDay)];
+            uint256 count = d.ids.length;
+            if (d.root == 0 || size != (count + 7) / 8 || bits >> count != 0) revert BadRoster();
+            next |= (bits | (size << 32)) << (40 * i);
+        }
+        // Movement by k drops the k oldest words. Every old observation
+        // that can still be encountered lies in this exact overlap.
+        uint256 shift = (t - last) * 40;
+        if (shift < 200 && ((next ^ (previous >> shift)) & ((1 << (200 - shift)) - 1)) != 0) revert BadRoster();
+    }
+
+    /// A one-day change can move, insert or remove sorted key IDs. No
+    /// member index or weight from the prior day is used for today's draw.
+    function project(R.Day storage beforeDay, R.Day storage today, uint256 oldMask)
+        internal
+        view
+        returns (uint256 mask)
+    {
+        uint256 j;
+        for (uint256 i; i < beforeDay.ids.length && j < today.ids.length; ++i) {
+            if ((oldMask & (1 << i)) == 0) continue;
+            bytes32 key = beforeDay.ids[i];
+            while (j < today.ids.length && today.ids[j] < key) ++j;
+            if (j < today.ids.length && today.ids[j] == key) mask |= 1 << j;
+        }
+    }
+
+    function window(
+        R.Day storage d,
+        uint64 epoch,
+        mapping(uint32 => R.Day) storage rosters,
+        uint64 epochsPerDay,
+        uint256 packed
+    ) internal view returns (uint256 mask, uint64 weight) {
+        uint256 t = packed >> 200;
+        if (epoch < t || epoch > t + 1) revert BadRoster();
+        // The head uses the second through fifth words. A four-epoch
+        // range spans at most one boundary under either native calendar.
+        packed >>= (epoch - t) * 40;
+        uint256 oldMask;
+        uint256 elapsed = epoch % epochsPerDay;
+        for (uint256 i; i < 4; ++i) {
+            uint256 bits = packed & type(uint32).max;
+            if (elapsed + i < 7) oldMask |= bits;
+            else mask |= bits;
+            packed >>= 40;
+        }
+        if (oldMask != 0) {
+            R.Day storage prior = rosters[uint32(20746 + (epoch - 7) / epochsPerDay)];
+            mask |= project(prior, d, oldMask);
+        }
+        for (uint256 i; i < d.ids.length; ++i) {
+            if ((mask & (1 << i)) != 0) weight += d.weights[i];
+        }
+    }
+}

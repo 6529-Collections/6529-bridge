@@ -1,0 +1,16 @@
+{
+  "sources": {
+    "test/r19/compact/RecoveryLink.sol": "98aba97bd46a276af7d4894a8c52b083c2eab9234fd3a22d0a6a040cfd83d56a",
+    "test/r19/compact/ReuseHistory.sol": "bd564147c5d914404a2c242a3a0e7d2b0568b2f8881e05c4bcde3edccfeb571d"
+  },
+  "contracts": {
+    "RecoveryLink": [
+      "43488cfb8bad9460fbf0552a52e4f8ce5144828fc34bbe1d39cc4ace9adcca98",
+      "d1ca64284ce13e21af711bc3b8120ab1a1f16a25ed8ddfea8ad0af2ad5fb5f48"
+    ],
+    "ReuseHistory": [
+      "846463a82bdb58a1f13e0adc347e36b6f3393b795584ed25bab5f6e177631e44",
+      "b7f7946c970a1eb86b8b6f7afd1633c35bcb873d05234ce94eddfc1c251bcf33"
+    ]
+  }
+}

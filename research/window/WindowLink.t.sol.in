@@ -1,0 +1,249 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.37;
+
+import {CompactLink as Link} from "./CompactLink.sol";
+import {FinalizedState} from "../state/IStateBridge.sol";
+
+import {WindowLink} from "./WindowLink.sol";
+import {WindowClock} from "./WindowClock.sol";
+
+interface WVm {
+    struct Log {
+        bytes32[] topics;
+        bytes data;
+        address emitter;
+    }
+    function getCode(string calldata name) external view returns (bytes memory);
+    function readFileBinary(string calldata name) external view returns (bytes memory);
+    function record() external;
+    function accesses(address) external returns (bytes32[] memory, bytes32[] memory);
+    function load(address, bytes32) external view returns (bytes32);
+    function snapshotState() external returns (uint256);
+    function revertToState(uint256) external returns (bool);
+    function recordLogs() external;
+    function getRecordedLogs() external returns (Log[] memory);
+    function warp(uint256) external;
+    function roll(uint256) external;
+    function prank(address) external;
+}
+
+abstract contract WindowBase {
+    WVm internal constant VM = WVm(address(uint160(uint256(keccak256("hevm cheat code")))));
+    bytes32 internal constant WALK = 0x1b6347fcc72138ee30fa252d53623095d64c904c12d621bb060798fe6e2de553;
+    Link internal v1;
+    Link internal v2;
+    event log_named_uint(string key, uint256 value);
+
+    function deploy(string memory file, bytes memory args) internal returns (address instance) {
+        bytes memory init = bytes.concat(VM.getCode(file), args);
+        require(init.length <= 49152, "initcode");
+        assembly ("memory-safe") { instance := create(0, add(init, 32), mload(init)) }
+        require(instance.code.length > 0 && instance.code.length <= 24576, "runtime");
+    }
+
+    function load(string memory name, bytes32 digest)
+        internal
+        view
+        returns (Link.Start memory start, Link.Point memory initial, Link.Link[] memory steps)
+    {
+        bytes memory input = VM.readFileBinary(string.concat("fixtures/", name, ".abi"));
+        require(sha256(input) == digest);
+        bytes memory payload;
+        (start, initial, payload) = abi.decode(input, (Link.Start, Link.Point, bytes));
+        steps = abi.decode(payload, (Link.Link[]));
+    }
+
+    function pair(string memory name, bytes32 digest) internal returns (Link.Link[] memory steps) {
+        Link.Start memory start;
+        Link.Point memory initial;
+        (start, initial, steps) = load(name, digest);
+        address helper = deploy("LinkProofs.sol:LinkProofs", "");
+        bytes32 pin = keccak256(
+            abi.encode(
+                keccak256("6529.RealizedLink.v1"),
+                keccak256(abi.encode(start)),
+                keccak256(abi.encode(initial)),
+                helper.codehash
+            )
+        );
+        bytes memory args = abi.encode(pin, start, initial, helper);
+        v1 = Link(deploy("CompactLink.sol:CompactLink", args));
+        v2 = Link(deploy("WindowLink.sol:WindowLink", args));
+        same();
+    }
+
+    function same() internal view {
+        require(keccak256(abi.encode(v1.latest())) == keccak256(abi.encode(v2.latest())));
+        require(v1.bootstrap() == v2.bootstrap() && v1.network() == v2.network());
+        for (uint32 d = 20746; d <= 20764; ++d) {
+            require(v1.authorized(d) == v2.authorized(d));
+        }
+    }
+
+    function single(Link.Link memory step) internal pure returns (bytes memory) {
+        Link.Link[] memory steps = new Link.Link[](1);
+        steps[0] = step;
+        return abi.encode(steps);
+    }
+}
+
+contract WindowSignedTest is WindowBase {
+    function run(bytes memory payload, uint64 expected) internal {
+        VM.recordLogs();
+        FinalizedState memory first = v1.advance(payload);
+        WVm.Log[] memory a = VM.getRecordedLogs();
+        VM.recordLogs();
+        VM.prank(address(0x1234));
+        FinalizedState memory second = v2.advance(payload);
+        WVm.Log[] memory b = VM.getRecordedLogs();
+        require(a.length == b.length && a.length > 0);
+        for (uint256 i; i < a.length; ++i) {
+            require(keccak256(abi.encode(a[i].topics, a[i].data)) == keccak256(abi.encode(b[i].topics, b[i].data)));
+        }
+        require(first.height == expected && keccak256(abi.encode(first)) == keccak256(abi.encode(second)));
+        same();
+    }
+
+    function refuse(bytes memory payload) internal {
+        bytes32 previous = v1.latest().blockRoot;
+        (bool ok, bytes memory reason) = address(v1).call(abi.encodeCall(v1.advance, (payload)));
+        (bool other, bytes memory refusal) = address(v2).call(abi.encodeCall(v2.advance, (payload)));
+        require(!ok && !other && reason.length >= 4 && keccak256(reason) == keccak256(refusal));
+        require(v1.latest().blockRoot == previous);
+        same();
+    }
+
+    function testGapConsecutivePauseAndRetry() external {
+        Link.Link[] memory steps = pair("walk", WALK);
+        run(single(steps[0]), 1895);
+        refuse(single(steps[0]));
+        VM.warp(block.timestamp + 60 days);
+        VM.roll(block.number + 1500000);
+        run(single(steps[1]), 1927);
+        bytes memory proof = steps[2].proofs[8];
+        proof[proof.length - 1] ^= bytes1(0x01);
+        refuse(single(steps[2]));
+        proof[proof.length - 1] ^= bytes1(0x01);
+        run(single(steps[2]), 1935);
+        run(single(steps[3]), 1991);
+    }
+
+    function testFourInOne() external {
+        run(abi.encode(pair("walk", WALK)), 1991);
+    }
+
+    function removal(Link.Link memory first) internal pure {
+        require(first.current.length == 6 && first.successor.length == 5);
+        for (uint256 i; i < 5; ++i) {
+            require(first.current[i].keyId == first.successor[i].keyId);
+            require(first.current[i].weight != first.successor[i].weight);
+        }
+    }
+
+    function testProofshift() external {
+        Link.Link[] memory steps = pair("shift", 0x162d33d0f4acc343cfb734bee57c02b200744770a32b0c505a8bf3b1ff1b8de8);
+        removal(steps[0]);
+        run(single(steps[0]), 2844);
+        run(single(steps[1]), 2884);
+    }
+
+    function testProofturn() external {
+        Link.Link[] memory steps =
+            pair("r19/compact/turn", 0x6e853082af7d8e1173c471b37a891923e7c022a8601a0cee9d0a52a5e37c6639);
+        removal(steps[0]);
+        uint64 expected = steps[0].successor[0].weight;
+        steps[0].successor[0].weight = steps[0].current[0].weight;
+        refuse(abi.encode(steps));
+        steps[0].successor[0].weight = expected;
+        run(single(steps[0]), 2211);
+        run(single(steps[1]), 2251);
+    }
+
+    function testFirstThirdAndFourthRules() external {
+        Link.Link[] memory steps = pair("live", 0xfe67bcdbd944a6a96c03109069c6899b5a2de67e255d3a7cbd1db6d1eb9ce9b8);
+        uint64[9] memory heights = [uint64(264), 552, 576, 584, 592, 600, 839, 863, 871];
+        for (uint256 i; i < steps.length; ++i) {
+            run(single(steps[i]), heights[i]);
+        }
+    }
+
+    function testStockOrigin() external {
+        bytes memory data = VM.readFileBinary("fixtures/r19/native/clock.abi");
+        require(sha256(data) == 0x98ed14b03b372d8a3e9e5f01da491873d7b76551f86bee8441a49d435fc5db15);
+        Link.Start memory start = abi.decode(data, (Link.Start));
+        Link.Point memory initial;
+        initial.state = start.state;
+        address helper = deploy("ClockLink.sol:ClockOpenings", "");
+        bytes32 pin = 0xd18034e9a174b62fd6a526229c0e95e2a6c238ff93b4107795ecb2cbc3ddada3;
+        bytes memory args = abi.encode(pin, start, initial, helper);
+        v1 = Link(deploy("ClockLink.sol:ClockLink", args));
+        v2 = Link(deploy("WindowClock.sol:WindowClock", args));
+        same();
+    }
+}
+
+abstract contract WindowMeasure is WindowBase {
+    function measure(Link instance, uint256 step, uint64 height) internal returns (uint256 fresh) {
+        (,, Link.Link[] memory steps) = load("walk", WALK);
+        bytes memory data = single(steps[step]);
+        uint256 saved = VM.snapshotState();
+        VM.record();
+        uint256 start = gasleft();
+        FinalizedState memory result = instance.advance(data);
+        uint256 spent = start - gasleft();
+        require(result.height == height);
+        (, bytes32[] memory slots) = VM.accesses(address(instance));
+        bytes32[] memory afterValues = new bytes32[](slots.length);
+        for (uint256 i; i < slots.length; ++i) {
+            afterValues[i] = VM.load(address(instance), slots[i]);
+        }
+        require(VM.revertToState(saved));
+        uint256 changed;
+        for (uint256 i; i < slots.length; ++i) {
+            bool duplicate;
+            for (uint256 j; j < i; ++j) {
+                if (slots[i] == slots[j]) duplicate = true;
+            }
+            if (duplicate) continue;
+            bytes32 beforeValue = VM.load(address(instance), slots[i]);
+            if (beforeValue != afterValues[i]) {
+                ++changed;
+                if (beforeValue == 0) ++fresh;
+            }
+        }
+        emit log_named_uint("evidence bytes", data.length);
+        emit log_named_uint("gross call gas", spent);
+        emit log_named_uint("changed slots", changed);
+        emit log_named_uint("new nonzero slots", fresh);
+    }
+}
+
+contract WindowFirstTest is WindowMeasure {
+    function setUp() external {
+        pair("walk", WALK);
+    }
+
+    function testV1First() external {
+        require(measure(v1, 0, 1895) == 88);
+    }
+
+    function testV2First() external {
+        require(measure(v2, 0, 1895) == 54);
+    }
+}
+
+contract WindowNextTest is WindowMeasure {
+    function setUp() external {
+        Link.Link[] memory steps = pair("walk", WALK);
+        v1.advance(single(steps[0]));
+        v2.advance(single(steps[0]));
+    }
+
+    function testV1Second() external {
+        require(measure(v1, 1, 1927) == 28);
+    }
+
+    function testV2Second() external {
+        require(measure(v2, 1, 1927) == 0);
+    }
+}

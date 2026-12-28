@@ -1,0 +1,80 @@
+{
+  "archives": {
+    "delivery": "531e17b69ad07b14b1db3ab94aeb14f05650eeb9d30fbbdf4c4a05f5dc6fdca4",
+    "controls": "bf91826620dcc45103118c33f4e2a321b277d3e7bdacfbb4293763fb51465f49",
+    "job": "bc27f8b0194ea7cf0f170cbe522462fd619a3fd5c6884a9f4f7e4d1b249450df",
+    "metadata": "be2a369f82da8d9a7f2fe846f4955f054710759a14f6be4c54261bca4e4df936",
+    "stage2": "f1ebf97f040904b01a32fe9703071b52d902968bf10ded7ac345e4ff6bbfc2c8"
+  },
+  "terminal": {
+    "ms": 273875,
+    "peakBytes": 54855380992,
+    "stage3Ms": 196966,
+    "inputSha256": "d7e68bc7b0c6b957b3974d559e5591c3c9bda4978ed423edf6a69965dfb9a626",
+    "statement": "0x51d326e6831294e7a15749b44c96213847a081b6e36a5012cf02b75d9e73707f",
+    "publicInput": [
+      "0xa96943f0d508db7f56536e4804afbae0",
+      "0x407daa5b540cdeb6fd1edfdeb0599b6b"
+    ],
+    "program": "063a7a6d171bcbaef6cac2e9f5bbc2f5b04704e2db51089c3012973bbb0f989c"
+  },
+  "setup": {
+    "deployGas": [
+      3922372,
+      332650,
+      3932686,
+      4314496,
+      2580378,
+      5296501,
+      3891069
+    ],
+    "pageGas": [
+      3700173,
+      3700404,
+      3700392,
+      3700299,
+      3700404,
+      3700239,
+      3700323,
+      3700314
+    ]
+  },
+  "steps": [
+    {
+      "height": 296,
+      "claimSha256": "46e4bb9b939a7ed8f07beabd1385bf3b8d2f869dd382f26f5bc39779ef3aa04e",
+      "proofSha256": "f22fbd863cb1e001b4ea22334118e2ce251a903bebec20cd3e2a7f7146fedc91",
+      "proofBytes": 140148,
+      "calls": [
+        {
+          "gas": 1900680,
+          "bytes": 48516,
+          "sha256": "b0265dc6514f49cc7f42971b6d115d6d3701b12be84a97f427d56cb2990c3cab"
+        },
+        {
+          "gas": 4472263,
+          "bytes": 105892,
+          "sha256": "8e0572b834da90609ff61a7b5efac52421dd477cb7ee5a8d2064fbfdd183c54b"
+        }
+      ]
+    },
+    {
+      "height": 304,
+      "claimSha256": "9f4451d6128e3746aa88f5c245726053cc07f36053db6f533674aab5799b01da",
+      "proofSha256": "f346931d569cfdef472e78615235404889f719e599c0c812a54677047d4a3e15",
+      "proofBytes": 140244,
+      "calls": [
+        {
+          "gas": 1671270,
+          "bytes": 42468,
+          "sha256": "1fd5ce6ab44663728c01dc1542c8eeb39ec33de6cdfa49f4380e7cdc11573afc"
+        },
+        {
+          "gas": 4313809,
+          "bytes": 106308,
+          "sha256": "c4c25fc9a79cdb7927fa9d54777d13a049dfae2137733022b54189c9b906b011"
+        }
+      ]
+    }
+  ]
+}

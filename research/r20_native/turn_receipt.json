@@ -1,0 +1,281 @@
+{
+  "acceptedReceipts": 1750,
+  "blocksSha256": "f53890dd5e9c427aed6fd4645892ce71e4ea72bfc1043ef2fa809013717328f4",
+  "bootstrap": "0xd83dbc85eb098bc1ac2d2a28aaa8c63c4f439842f88c067bc59eef2f022568a5",
+  "closedSha256": "7c688dae1254d6c96d43bc6c3341d87e2d73126db10a67df59e2844b9bb67733",
+  "comparedFinality": 1118,
+  "departedIndex": 3,
+  "departedKeyId": "0x6d0d060814442ffd5e35ff36a2e3134390455131426a1e0e1c46d188aca36137",
+  "frames": 6096,
+  "gas": 4203651938,
+  "observed": 759,
+  "openingGroups": 1119,
+  "peakBytes": 38673,
+  "peakGas": 8057368,
+  "previousListSupport": [
+    280,
+    568,
+    856,
+    1144,
+    1432,
+    1720,
+    2008,
+    2296,
+    2584,
+    2872,
+    3160,
+    3448,
+    3736,
+    4024,
+    4312,
+    4600,
+    4888,
+    5176,
+    5464,
+    5752,
+    6040
+  ],
+  "profileSha256": "c498523a3f2a801a5db83f838eb9968e19e28bace33edabfc9d7ab3a367d0d55",
+  "refusalGas": {
+    "changedWeight-20766": 1142427,
+    "changedWeight-20767": 1142427,
+    "duplicate": 95530,
+    "previousList-20766": 1324862,
+    "previousList-20767": 1142427
+  },
+  "rosterCountWxf": {
+    "20746": [
+      6,
+      106500,
+      106500,
+      0
+    ],
+    "20747": [
+      6,
+      135000,
+      135000,
+      0
+    ],
+    "20748": [
+      6,
+      135192,
+      135192,
+      0
+    ],
+    "20749": [
+      6,
+      135384,
+      135384,
+      0
+    ],
+    "20750": [
+      6,
+      135576,
+      135576,
+      0
+    ],
+    "20751": [
+      6,
+      135768,
+      135768,
+      0
+    ],
+    "20752": [
+      6,
+      135960,
+      135960,
+      0
+    ],
+    "20753": [
+      6,
+      136152,
+      136152,
+      0
+    ],
+    "20754": [
+      6,
+      136344,
+      136344,
+      0
+    ],
+    "20755": [
+      6,
+      136536,
+      136536,
+      0
+    ],
+    "20756": [
+      6,
+      136728,
+      136728,
+      0
+    ],
+    "20757": [
+      6,
+      136920,
+      136920,
+      0
+    ],
+    "20758": [
+      6,
+      137112,
+      137112,
+      0
+    ],
+    "20759": [
+      6,
+      137304,
+      137304,
+      0
+    ],
+    "20760": [
+      6,
+      137496,
+      137496,
+      0
+    ],
+    "20761": [
+      6,
+      137688,
+      137688,
+      0
+    ],
+    "20762": [
+      6,
+      137880,
+      137880,
+      0
+    ],
+    "20763": [
+      6,
+      138072,
+      138072,
+      0
+    ],
+    "20764": [
+      6,
+      138264,
+      138264,
+      0
+    ],
+    "20765": [
+      6,
+      138456,
+      138456,
+      0
+    ],
+    "20766": [
+      5,
+      118040,
+      118040,
+      0
+    ],
+    "20767": [
+      5,
+      118200,
+      118200,
+      0
+    ]
+  },
+  "switches": {
+    "5736": {
+      "currentWeight": 0,
+      "finalized": 715,
+      "height": 5736,
+      "justified": 716,
+      "previousWeight": 138456
+    },
+    "5752": {
+      "currentWeight": 0,
+      "finalized": 717,
+      "height": 5752,
+      "justified": 718,
+      "previousWeight": 138456
+    },
+    "5759": {
+      "currentWeight": 116880,
+      "finalized": 717,
+      "height": 5759,
+      "justified": 718,
+      "previousWeight": 138456
+    },
+    "5760": {
+      "currentWeight": 0,
+      "finalized": 718,
+      "height": 5760,
+      "justified": 719,
+      "previousWeight": 138456
+    },
+    "5768": {
+      "currentWeight": 0,
+      "finalized": 719,
+      "height": 5768,
+      "justified": 720,
+      "previousWeight": 118040
+    },
+    "5776": {
+      "currentWeight": 0,
+      "finalized": 720,
+      "height": 5776,
+      "justified": 721,
+      "previousWeight": 118040
+    },
+    "5784": {
+      "currentWeight": 0,
+      "finalized": 721,
+      "height": 5784,
+      "justified": 722,
+      "previousWeight": 118040
+    },
+    "6024": {
+      "currentWeight": 0,
+      "finalized": 751,
+      "height": 6024,
+      "justified": 752,
+      "previousWeight": 118040
+    },
+    "6040": {
+      "currentWeight": 0,
+      "finalized": 753,
+      "height": 6040,
+      "justified": 754,
+      "previousWeight": 118040
+    },
+    "6047": {
+      "currentWeight": 94432,
+      "finalized": 753,
+      "height": 6047,
+      "justified": 754,
+      "previousWeight": 118040
+    },
+    "6048": {
+      "currentWeight": 0,
+      "finalized": 754,
+      "height": 6048,
+      "justified": 755,
+      "previousWeight": 118040
+    },
+    "6056": {
+      "currentWeight": 0,
+      "finalized": 755,
+      "height": 6056,
+      "justified": 756,
+      "previousWeight": 118200
+    },
+    "6064": {
+      "currentWeight": 0,
+      "finalized": 756,
+      "height": 6064,
+      "justified": 757,
+      "previousWeight": 118200
+    },
+    "6072": {
+      "currentWeight": 0,
+      "finalized": 757,
+      "height": 6072,
+      "justified": 758,
+      "previousWeight": 118200
+    }
+  },
+  "verifiedRealizations": 154
+}

@@ -1,0 +1,26 @@
+{
+  "64": {
+    "8": {
+      "history": "5d5e8ef907e7ad34c019d012d0ed468becab9960586cc49b633f85197d61660e",
+      "digest": "fe7c61408edca9a948b55a269566e8ca54fb9359e3202f468d6a4877a0c9c6e5",
+      "tally": "9628459349acad3f16813087431894b5cc2da24e2367e3bd5c955e4d1c5c41a2"
+    },
+    "16": {
+      "history": "7963ce0fc93322a71110c3a846b7c924e72395b6a6e0aee70dc8b34efb8e8bb6",
+      "digest": "cd9d7244311405406dae27113c7fc6f61f2650285cc8a2402cbfc02466e02cea",
+      "tally": "75d50ed5672a0820d69a73e5bc666e030047e27b5ff936d4cbddde8c15d15669"
+    }
+  },
+  "256": {
+    "8": {
+      "history": "b748f759096d5faae2dbb442af939b131da2410cc9e48c49962805dc3ae33060",
+      "digest": "f84c8960549e1e56012bd897889786820267285565103e907fe0989436ad6011",
+      "tally": "ce4f964e304b9211efafa166e3d5a82a32024eec4c625a7c5bd3a8497a5b68c3"
+    },
+    "16": {
+      "history": "372d7ef414f968c50749be0fe62534de86c4b54765cdfc4b50a4203d28bf9e04",
+      "digest": "ab4cc053f9905d8cfbbcb7c69784729382acb579a72db0d0c36e2034f5f0c850",
+      "tally": "4e01e293644685816aa3ff3a1f884a41f4b21f6a997d533bfcdb3b1afac5b137"
+    }
+  }
+}

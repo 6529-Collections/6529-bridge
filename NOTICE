@@ -1,0 +1,21 @@
+6529 Bridge
+
+The documentation link checker and its tests include work from 6529 Stream.
+6529 Stream
+Copyright 2024-2026 6529 Collections
+
+The replay patches change the validator example, shared test support
+and authority code. The bridge also converts the validator's Lean
+finality vectors to ABI data. The original attribution follows.
+
+6529validator
+Copyright 2026 The 6529validator Authors
+
+The P128 verifier modules, the two Burst gates and the cached Initial
+module include code from AztecProtocol/leanVMSolidity under the MIT
+license. See third_party/MIT.txt for the terms and the aztec rows in
+third_party/disclosure.tsv for the source names and file digests.
+The public signature fixtures and the proving adapter include work from
+leanXMSS, leanVM and plonky3-solidity-verifier.
+
+See third_party/README.md for source revisions, license terms and notices.

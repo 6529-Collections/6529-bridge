@@ -1,0 +1,29 @@
+{
+  "activation": "0x311fe077e1d175e8da56ce0a3b019da6231ef68a82d70daf89ae633b0c5cf704",
+  "anchor": "0xa8625f1f4f6de786b51861e573e39b0ba8c3e4fa66de14b93ff65f33fb94e1fb",
+  "bootstrapSha256": "668ae022b474ebb2115c8ffbf3d4ca4688aecbb1cd918e2a8cc7ec3f22ece824",
+  "dayCount": 367,
+  "daysSha256": "665cb957ca5e6e75bb87bfe12d4e8c81a2999125c0898205e1f4b59eff539fa8",
+  "files": {
+    "identities": "5b67bd34d25faa12429e3d944a22e1dd6c6fa0b17165323dfb9db6982a341cb7",
+    "network-id": "6d53189989555e0fffabd56c18c235016dba7b8c72e9ceabe8e19bfbd902172d",
+    "release-schedule": "dea0428e8a6f8626574a14a06451e4d1c61642efd22159a3beca86fba9f9bbb6",
+    "roster": "d264a544998e974c280c7be64614c6590fdd3021c732b8d1c359c04f253d6d0f",
+    "schedule": "cc6002011cb9d1382c93d9015ef5958aa05b9be8faca80ab56b5d13d06ca0c87"
+  },
+  "firstNativeMs": 1792454400000,
+  "fullSchedule": "0xdd6baeedba29d9e77ce99025512050f392c3e31ab06c5892388d03df3748a792",
+  "genesisRoot": "0xde3b5530285c594c33184bbd981934bcb1dade2ee4b63c1b71aca1a6f5d4ed26",
+  "helper": "0x4eab1959c7cd26e854b3f16a03c800fd61edfd69d52793d650a8003cf97baebf",
+  "initial": "0xdc81def0ff678e610aea42dee731532ba2deb019dad28629f56d585ef30a59c7",
+  "name": "long6529a",
+  "network": "0x67cc30cd14607622532e5c65e39aeeef89dbb42454289d39ea4fcddeaf95a567",
+  "profileSha256": "2775cfca1762f1cc3c38753b204605e9ae991b986ccba77b0ffd23ebb74606dd",
+  "rosterRoot": "0x21e7788974ae27007d8e0ddf83efcba5207de73fbe1f98ba25ba96b3dc941a8c",
+  "slotMs": 300000,
+  "weight": [
+    6,
+    6,
+    0
+  ]
+}

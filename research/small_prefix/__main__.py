@@ -1,0 +1,44 @@
+"""One deterministic chain-31337 preflight. EELS replay must separately measure Amsterdam."""
+import json
+import os
+from hashlib import sha256
+from pathlib import Path
+
+from reader.codec import check
+from research.shs_quorum.rehearse import transcript
+from tools.r19.daily_cost import chain
+from tools.r19.sepolia import raw
+from tools.r19.shs_cost import Lab
+
+from .build import capacity, OUT, WORK
+from .replay import install
+
+def fixture_dir():
+    root = os.environ.get("BRIDGE_SHS_ARCHIVES")
+    check(root and Path(root).is_dir(), "set BRIDGE_SHS_ARCHIVES to the frozen archive directory")
+    return Path(root).resolve()
+
+
+def run():
+    closed = fixture_dir()
+    capacity()
+    check(not (WORK / "calls.jsonl").exists() and not (WORK / "result.json").exists(), "preserve frozen run")
+    with chain() as rpc:
+        lab = Lab(rpc, OUT)
+        case = install(lab, closed / "seats-05-through-320", closed / "old-openings-279/seats-05.json")
+        check(len(lab.receipts) == 76, "unexpected count")
+        result = dict(callsSha256=transcript(lab, WORK), receipts=lab.receipts, addresses=lab.addresses,
+                      runtimeSha256={k: sha256(raw(rpc("eth_getCode", addr, "latest"))).hexdigest()
+                                     for k, addr in lab.addresses.items()},
+                      artifactSha256={k: sha256((OUT / (k + ".sol") / (k + ".json")).read_bytes()).hexdigest()
+                                      for k in lab.addresses},
+                      roots={k:"0x"+v.hex() for k,v in case.items() if k != "weights"},
+                      weights=case["weights"], chain=31337, seats=1000, fork="prague")
+        print(result["callsSha256"], result["roots"])
+        print([(r["action"], r["gas"], r["size"]) for r in lab.receipts if r["action"] != "BlsWindow.openRoster"])
+        (WORK / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    capacity()
+
+
+if __name__ == "__main__":
+    run()

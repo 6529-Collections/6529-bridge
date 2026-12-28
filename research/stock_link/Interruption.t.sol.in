@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.37;
+
+import {DelayedClock} from "./DelayedClock.sol";
+import {DelayOpenings} from "./DelayOpenings.sol";
+import {CompactLink} from "./CompactLink.sol";
+import {FinalizedState} from "../state/IStateBridge.sol";
+
+interface Hooks {
+    function readFileBinary(string calldata file) external view returns (bytes memory);
+    function getCode(string calldata name) external view returns (bytes memory);
+    function expectRevert(bytes4 reason) external;
+    function expectRevert() external;
+    function prank(address sender) external;
+}
+
+contract InterruptionTest {
+    Hooks private constant VM = Hooks(address(uint160(uint256(keccak256("hevm cheat code")))));
+    DelayedClock private bridge;
+    bytes32 private genesis;
+    bytes32 private finish;
+
+    function deploy(string memory name, bytes memory args) private returns (address a) {
+        bytes memory init = bytes.concat(VM.getCode(name), args);
+        require(init.length <= 49152);
+        assembly ("memory-safe") {
+            a := create(0, add(init, 32), mload(init))
+        }
+        require(a.code.length != 0 && a.code.length <= 24576);
+    }
+
+    function setUp() external {
+        (CompactLink.Start memory start, bytes32 expected) = abi.decode(
+            VM.readFileBinary("fixtures/start.bin"), (CompactLink.Start, bytes32)
+        );
+        address helper = deploy("DelayOpenings.sol:DelayOpenings", "");
+        bridge = DelayedClock(deploy("DelayedClock.sol:DelayedClock", abi.encode(start, helper)));
+        genesis = start.root;
+        finish = expected;
+    }
+
+    function certificate(uint32 day) private view returns (bytes32) {
+        (bytes32 root, uint64 height, uint64 epoch) = bridge.origin(day);
+        require(root != 0 && height > 0 && epoch > 0 && bridge.authorized(day) != 0);
+        return keccak256(abi.encode(root, height, epoch, bridge.authorized(day)));
+    }
+
+    function testLateCallerKeepsAllSevenCertificates() external {
+        bytes[] memory stages = abi.decode(VM.readFileBinary("fixtures/prepare.bin"), (bytes[]));
+        bytes32[] memory saved = new bytes32[](7);
+        require(stages.length == 7);
+        for (uint32 j; j < stages.length; ++j) {
+            VM.prank(address(uint160(101 + j)));
+            bridge.prepare(stages[j]);
+            require(bridge.latest().blockRoot == genesis && bridge.latest().height == 0);
+            saved[j] = certificate(20747 + j);
+        }
+        bytes memory shortProof = VM.readFileBinary("fixtures/short.bin");
+        VM.prank(address(201));
+        FinalizedState memory first = bridge.advance(shortProof);
+        require(first.height == 2880 && first.epoch == 360);
+        for (uint32 j; j < stages.length; ++j) {
+            require(certificate(20747 + j) == saved[j]);
+        }
+        VM.expectRevert(DelayedClock.BadLink.selector);
+        bridge.prepare(stages[6]);
+        bytes memory stale = VM.readFileBinary("fixtures/stale.bin");
+        VM.expectRevert();
+        bridge.advance(stale);
+
+        bytes memory resumed = VM.readFileBinary("fixtures/resume.bin");
+        DelayedClock.Link memory incomplete = abi.decode(resumed, (DelayedClock.Link));
+        require(incomplete.priorAncestry.length != 0);
+        incomplete.priorAncestry = "";
+        VM.expectRevert(DelayOpenings.BadOpening.selector);
+        bridge.advance(abi.encode(incomplete));
+        require(bridge.latest().blockRoot == first.blockRoot && certificate(20753) == saved[6]);
+        VM.prank(address(202));
+        FinalizedState memory last = bridge.advance(resumed);
+        require(last.height == 20160 && last.epoch == 2520 && last.blockRoot == finish);
+        require(bridge.latest().blockRoot == finish && bridge.authorized(20754) == 0);
+    }
+
+    function testOnePathOnlyForIdenticalAnchorAndAuthority() external {
+        bytes[] memory stages = abi.decode(VM.readFileBinary("fixtures/prepare.bin"), (bytes[]));
+        FinalizedState memory first = bridge.advance(stages[0]);
+        require(first.height == 2640 && first.epoch == 330);
+        bytes32 saved = certificate(20747);
+        (bytes32 root, uint64 height,) = bridge.origin(20747);
+        require(root == first.blockRoot && height == first.height);
+        bytes memory proof = VM.readFileBinary("fixtures/same.bin");
+        DelayedClock.Link memory extra = abi.decode(proof, (DelayedClock.Link));
+        require(extra.priorAncestry.length == 0);
+        extra.priorAncestry = extra.ancestry[0];
+        VM.expectRevert(DelayOpenings.BadOpening.selector);
+        bridge.advance(abi.encode(extra));
+        require(bridge.advance(proof).height == 2880 && saved == certificate(20747));
+    }
+}

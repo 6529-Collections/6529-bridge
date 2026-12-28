@@ -1,0 +1,72 @@
+{
+  "R20Weights": {
+    "size": [
+      3599,
+      3164
+    ],
+    "digest": [
+      "60f64b29eb0b89de5ab9eebff07f0d708244ff54fc9a4c28e74fe397fe8de4bd",
+      "1e814ced45b02775ed7ce14ce43a5e5c2644ddc82988a53c60f96c48181409f1"
+    ]
+  },
+  "AccountBinding": {
+    "size": [
+      3555,
+      2790
+    ],
+    "digest": [
+      "f776ac69e86ac22a9cce7029edd55e81de4cb4918ea64f52c7662a50715d2863",
+      "9637c2889f97d45a23404e84233dccd73ee5eaea5d96cd12aba79888e6ba15eb"
+    ]
+  },
+  "Projection": {
+    "size": [
+      1114,
+      814
+    ],
+    "digest": [
+      "1ee2a3e5fd306dda5690ed7b282285a180f041391686f154aefcebb9e65c5c36",
+      "8e6466695db945971a8763bb71d193d903f631e25f77586a4df8e6b40bad31b0"
+    ]
+  },
+  "PairProjection": {
+    "size": [
+      1472,
+      707
+    ],
+    "digest": [
+      "a2cf30e6ba960e9b5fc3416d23d910e46bc4e1e50241330ace36d3dcfe5d84cb",
+      "59fab27d13ee2e8b1154497f67c3684c8f1eb6a09ca4253a7faf4249fa5eb616"
+    ]
+  },
+  "LegacyPairs": {
+    "size": [
+      5432,
+      4771
+    ],
+    "digest": [
+      "7c6d530c4e879c2d00826d668ebb88bbb84887a22139c6cc427791c99968ce5f",
+      "5fafec2ab013d5e1dba1ef908d9106fa018727b28a67b8e0d4408d6c2ed97860"
+    ]
+  },
+  "FourSeats": {
+    "size": [
+      2385,
+      1118
+    ],
+    "digest": [
+      "7299fe462ecb5bd8f76927d501319c7329720c06dc60d1bfdf358e368f86ddff",
+      "34a784be1519e583ac4130f0ef757c5d16c69784fec85a07535b8fd3a1ecfe54"
+    ]
+  },
+  "R20LegacyWeights": {
+    "size": [
+      5419,
+      4758
+    ],
+    "digest": [
+      "8535e25b190ca9599b76ed37b92cede3d455138a08d2098bfad5f102c9f6b62d",
+      "e84bc7e12527e484d309b26d34c12fc872c29772be973db6d4b4551d09e3ee0d"
+    ]
+  }
+}

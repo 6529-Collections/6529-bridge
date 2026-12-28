@@ -1,0 +1,175 @@
+[
+  {
+    "days": 30,
+    "root": "0xad869af7086ef689a037df94641cd827ddf2bb5f537a1cae4f3db0dbdfdd857b",
+    "baselineGas": 258732462,
+    "initialEvidenceSha256": "882d48834f0442bc64b0405fe51ddbca427e45c8db2103a8fd76f25c9cdc4b3a",
+    "receipts": {
+      "count": 59,
+      "orderedSha256": "d78677a14b184ae7dd9a40d78c370bfdbb46425a8f960d6b0fddb50a14d94da2",
+      "first": "cb007404d32ac8c67735f450278fac5f63959a1bbc3056828caa5dc7337595f7",
+      "last": "9e49fefe201042ed6697bb087daedd46e716c22b5455bb2d5dc135b7a5856448"
+    },
+    "deploy": {
+      "gas": 11635446,
+      "bytes": 56903,
+      "calls": 2
+    },
+    "success": {
+      "gas": 406408492,
+      "bytes": 2084636,
+      "calls": 55
+    },
+    "refused": {
+      "gas": 2344030,
+      "bytes": 75400,
+      "calls": 2
+    },
+    "excludingDeployment": {
+      "gas": 408752522,
+      "bytes": 2160036,
+      "calls": 57
+    },
+    "prefix": {
+      "gas": 100273092,
+      "bytes": 464432,
+      "calls": 12
+    },
+    "lateGas": 1218790,
+    "staleGas": 1125240,
+    "replacement": {
+      "gas": 300641632,
+      "bytes": 1619724,
+      "calls": 43
+    },
+    "resumed": {
+      "scope": "0xdad3396ac86932783a8f78ddef19855c1e3a7b1578ca718d344c1b7c43bed30f",
+      "published": 0,
+      "preparedThrough": 12,
+      "nextEpoch": 465,
+      "pending": 19
+    },
+    "publications": [
+      {
+        "day": 7,
+        "receiptSha256": "681dbc417c5c4c2c0a74710472479cc2996108eb46311f787ee522c53c895399",
+        "gas": 6619008
+      },
+      {
+        "day": 30,
+        "receiptSha256": "9e49fefe201042ed6697bb087daedd46e716c22b5455bb2d5dc135b7a5856448",
+        "gas": 6609960
+      }
+    ],
+    "files": "run-30.json",
+    "timingMs": {
+      "splitLoad": 8462.267,
+      "packedLoad": 327.478,
+      "observedQuiet": 250.166,
+      "firstWorker": 10369.655,
+      "replacementFirstReceipt": 886.469,
+      "replacementWall": 6472.843,
+      "interruptionToFirstReceipt": 1644.781,
+      "currentCheck": 454.82,
+      "noSources": 457.277,
+      "interim": 937.96
+    },
+    "firstPassDays8to30": {
+      "gas": 193975969,
+      "bytes": 905180,
+      "calls": 23
+    },
+    "repeatDays8to30": {
+      "gas": 141057022,
+      "bytes": 838940,
+      "calls": 23
+    },
+    "replan": {
+      "replan": {
+        "scope": "0xdcbd0a88e1be453d592477a18a8b020ea909be62d0be98990fb2c9c457d4ec7a",
+        "published": 7,
+        "preparedThrough": 7,
+        "nextEpoch": 285,
+        "pending": 24
+      },
+      "retagRefused": true,
+      "cached": 23,
+      "firstNewDay": 8
+    },
+    "interim": {
+      "gas": 6619008,
+      "bytes": 36708,
+      "calls": 1
+    },
+    "noSources": "waiting"
+  },
+  {
+    "days": 365,
+    "root": "0x0544aa052405c4dbf9bc90dff9088e32e97c855d08b7c3f28b108100e8b9c797",
+    "baselineGas": 3083854782,
+    "initialEvidenceSha256": "026b91920da2dbc07ffe3f942846469c0cde904cf4cb2021faffbebe28a37150",
+    "receipts": {
+      "count": 369,
+      "orderedSha256": "048f3389460d9387ef5fbc4ab7a2ed0d9198f274e628e2b6b9ac6b0bbc961c83",
+      "first": "cb007404d32ac8c67735f450278fac5f63959a1bbc3056828caa5dc7337595f7",
+      "last": "e60bc276f219076a4d6b8141d84af800ca0fcc110f91090b4d245badb5373195"
+    },
+    "deploy": {
+      "gas": 11635446,
+      "bytes": 56903,
+      "calls": 2
+    },
+    "success": {
+      "gas": 3083854782,
+      "bytes": 14377528,
+      "calls": 366
+    },
+    "refused": {
+      "gas": 1219420,
+      "bytes": 39172,
+      "calls": 1
+    },
+    "excludingDeployment": {
+      "gas": 3085074202,
+      "bytes": 14416700,
+      "calls": 367
+    },
+    "prefix": {
+      "gas": 1533647227,
+      "bytes": 7143256,
+      "calls": 182
+    },
+    "lateGas": 1219420,
+    "staleGas": 0,
+    "replacement": {
+      "gas": 1550207555,
+      "bytes": 7234272,
+      "calls": 184
+    },
+    "resumed": {
+      "scope": "0xdad3396ac86932783a8f78ddef19855c1e3a7b1578ca718d344c1b7c43bed30f",
+      "published": 0,
+      "preparedThrough": 182,
+      "nextEpoch": 6585,
+      "pending": 184
+    },
+    "publications": [
+      {
+        "day": 365,
+        "receiptSha256": "e60bc276f219076a4d6b8141d84af800ca0fcc110f91090b4d245badb5373195",
+        "gas": 6619150
+      }
+    ],
+    "files": "run-365.json",
+    "timingMs": {
+      "splitLoad": 8833.574,
+      "packedLoad": 365.879,
+      "observedQuiet": 250.606,
+      "firstWorker": 31254.776,
+      "replacementFirstReceipt": 1613.25,
+      "replacementWall": 32290.353,
+      "interruptionToFirstReceipt": 1928.339,
+      "currentCheck": 435.179
+    }
+  }
+]

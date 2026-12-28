@@ -1,0 +1,13 @@
+{
+  "trial": 7,
+  "report": "e103f6e2523e158a160d39cc97446f6ac7f9af9d6bf328c861e46fe43e796cd1",
+  "weight": 4030384128,
+  "manifest": "0xd294048206703cf87cffd46767b4dde6ce3ed3a198cbd8d1a9c93f818861147f",
+  "last": 328,
+  "suffix": "ef1474c56dc8d75086af50c29e66c9b2c953bd5e6005b6351ba3aee8c6d44352",
+  "raw": {
+    "bodies.bin": "5179bf6c4658aa3dd2985388a5c91702300add6955bd642ea501c4c4c28c9267",
+    "proposals.bin": "97a6948f262aad15a459d24d50c6cba435cc56bf5620afd6d3e0498435b5a19f",
+    "sidecars.bin": "94685135ceb97f49619c8a2ffe44068b30f21f84938ee4cc54389453a32fb2fe"
+  }
+}

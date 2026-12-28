@@ -1,0 +1,62 @@
+{
+  "base": "7333c528aea85b4e59cda78c0102cc37b1c784c2",
+  "checkout": "3c65085c1c7a51962df7e3edaff234d9967c1d00",
+  "modules": {
+    "research/many_prefix/__init__.py": "219fa5fadf16d3a33acf558e8537749c9d4bcd1bfe9366707c83a9ea220ee643",
+    "research/many_prefix/build.py": "2a20c152f334a340b02dbe1b95a6e4ff2fb8889550d6dc0f83ed3e2ef47cadfd",
+    "research/many_prefix/pages.py": "144b6de748348349ec3abfefc67e2fcbbcc3c987af61cebe501b8029ae945ed2",
+    "research/many_prefix/pins-2000.json": "584f5132efa5a070f4c4cd8432ac17d5263e9e98b129444f25b806bd8dde50ed",
+    "research/many_prefix/pins-4096.json": "b9b262aaf7bc0b478df54738ed15b5c5ffba7b331449016b3a351ac2cfe49b20",
+    "research/many_prefix/replay.py": "737e4e7ac119a0aceb770a46ad0fb87194a066150b6e5925ca0e7421d942018e",
+    "research/many_prefix/source.py": "ee37794808cfd262d7cc07d67d3be9dd957618540c47f929b8f0761b57fc0118",
+    "research/many_prefix/window.py": "c6a383f1b4774101a78422b7acc808cf192938bc00d5973183cc61efa95f787d",
+    "research/reweight_prefix/__init__.py": "8631e0ff165018ec3c0102a015a90e6bde092e77ce5b1a2cd31c2781633a4929",
+    "research/reweight_prefix/build-1000.json": "c6415cc0ed5579064c7dda829717ef631fa7fa4de6f3c8819d219a0416233740",
+    "research/reweight_prefix/build-2000.json": "e542426193f9a0510c00f4a04d6a6a5caee295e3008efb2c3dcbb3f81349fc62",
+    "research/reweight_prefix/build-4096.json": "ec6f84eb3bd8f13e166b01ec516ed645eb05f51641c73740e529c53d1e640adc",
+    "research/reweight_prefix/build.py": "f8c2d13790df0632895c0de6396f967b676c84dc1c609b93901458e6dfe9755f",
+    "research/reweight_prefix/derive.py": "da6b573739857b2ac1bc71dd49a94730bb2df0dd55ca34a955f58feb75e1d64d",
+    "research/reweight_prefix/pages.py": "7a2033b44d3b29174fb3e88ed7e20192aedb8273c900012686b32b5d07fced48",
+    "research/reweight_prefix/replay.py": "3e8a62d102af308ea15e1f5024809f5e166ad0a39b1aacd180411ddd93948f8f",
+    "research/short_prefix/__init__.py": "c8be885f3c439680f73fb756e99c823d1167b677264426fabd6713d4d4ad373f",
+    "research/short_prefix/build.py": "da2320504537fc20f7262819471dd862031ae90b6fd630d16b4fe13fc888bcaa",
+    "research/short_prefix/replay.py": "418dfe21e51c7679528c01e12f9526fb800c667f7928d2d2b536582e9e845bb5",
+    "research/short_prefix/wide.py": "7ba31a63a998461ab80fffb1e8a5ef1d42c7730fa8937b5864942be3017e5f38",
+    "research/thousand_prefix/__init__.py": "7747509096a73987299c643c59e196d97098b9fdf5248ba2ab114dcd615d2258",
+    "research/thousand_prefix/build.py": "ac33d2ab59996043a2e4b6c3ade59a78fa94f0e2992f39d17d175306e5301179",
+    "research/thousand_prefix/pages.py": "6496388d0f09c048892ab572c2ddafa5cd7f597bbb34c723f7eebcf20824b9aa",
+    "research/thousand_prefix/pins.json": "45e37105c5cf360b780b635d3dc2bd6f65e63c1e3ce25b6d4456ddd38a8dddfc",
+    "research/thousand_prefix/replay.py": "62eaf9f3474542ccaad22996731d8b48dc735d1d7737312576743577fa3650ea",
+    "research/thousand_prefix/source.py": "ab9eb89353b7da9b90ebee00cd0bda80aacc5a282c6e7ff2ef2b8633ea7f4bea",
+    "research/thousand_prefix/window.py": "1e8c6ca54cd6b43dc559be4311f2179d5bf2e1bb944afd2bedcfb8f25213ced3",
+    "tools/r19/rotation_prefix.py": "c12f5877e2090f84c9f7ac17f55e108f82d56d46cc8d69f4876b62c759b3d9be",
+    "tools/r19/scale_roster.py": "b2202f6d98b7baea78a9db82f898312ba81b73fafc592e9192caf813df6f586b",
+    "tools/r19/shs_archive.py": "0102df999d25eb052242ef55e3d6b966a36d8b73821689616f2a85c2ee432b81",
+    "tools/r19/shs_links.py": "60f32df606b28bb02b22e397fa248f95bd830b56abe25d9cf53620e72486600e",
+    "tools/r19/shs_paths.py": "c9ebe5c0f9aa43faabf921fcf26ce71da0c5f3136ab215463316160bd6f1e445",
+    "tools/r19/shs_register.py": "edb2c28f06cd58c72aa239266d3cc005ac1b93ac9204dd6e90e9f156aed725d1"
+  },
+  "sizes": {
+    "1000": {
+      "bootstrap": "0x0cb944fba0872c37606bf5ab8772594ed535cc6c124f0f2f5c44b12804ba801c",
+      "oldDigest": "0x852fe4ce265f41873d8efa940f694e8368010f1018d6fbd7e9c7e2bbaaccb306",
+      "projection": "0x06af3d4131b4310ea6f4d9d94b3dd3e16d61f5e57c97b494c9eeaac11e947019",
+      "weights": "0x6019998d6916549c424c95766d2cef454eb822c04d57e438a9b298a8bef241a6",
+      "window": "0x92f82a1a71303e129b635712de3763cbc556b63a1934f742a399db679a367e72"
+    },
+    "2000": {
+      "bootstrap": "0x361f3f2c0384ec83b67976c4b9536c88de00cb02bd14c02d052505960e80d51f",
+      "oldDigest": "0x432bf29816d7d6855ba47ff3e636bdef20f9b5d2654962b5f4b2d882c1d05566",
+      "projection": "0x4c949235551b878d12864b231d9318c5ad28574cdf67d960ac99eb9aa262eb57",
+      "weights": "0x4cc5338a2f1948ee60c9b7fc8a636f16dffbddefd2878a481838ae2e33009284",
+      "window": "0x9745fa5dd2c576c9a2d4bd7720a966ff6f9cbd2ecef5ab033c268483ce1a5f01"
+    },
+    "4096": {
+      "bootstrap": "0x7c440ff242a8127bd7a8dfe96693c3a0bb23f1a4708da769eb0d14aef1bebb1b",
+      "oldDigest": "0x89cda3cca748d33279b3d86839afd6eb18cf1ab26cb0870122aa624ade6d18b4",
+      "projection": "0x239856079deafca239819af785bfee695ab2c97c3e49af8ba99325b2f80ed841",
+      "weights": "0xe900ee4a57053d31cf41ce0ba71d3709b84aa30dbc561e2b8e220af8cc8639ec",
+      "window": "0xc2d4b935fe66213321dca4264a796ef49720f057864faa8e6de68830baba8c61"
+    }
+  }
+}

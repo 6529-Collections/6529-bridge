@@ -1,0 +1,284 @@
+{
+  "revision": "r19-local-v1",
+  "evidence": "fixture",
+  "sources": {
+    "bridge": "c632e8f3b733cda7dc94513920edf420df9799e0",
+    "validator": "bd0c6069bf03b4440a83034741d14a91654fd318",
+    "archive": "69c24f4fc13cc36dfa30638bc7b7362baa3619bb",
+    "archiveSpecPin": "0cd69745b78a1380112edc188e47368b3c9ffd7e",
+    "design": "9af86e7e7c666934e22c09bcf3432d8e7558abe9",
+    "exportDecisions": "2508c37075d773f9790c2514c69dfc5151690986",
+    "earlierTdhConsumer": "88a6efab9123ccb054143001afdd324e52e72b6d"
+  },
+  "release": {
+    "scheduleSha256": "fffa65545fd4f3a94d1870739c4e0df32b800f4b60ec2e8dedcc39ffed14a769",
+    "networkId": "0xf2da16732d8b1807cf341522824d9942be9c3d21def66ac1ee79610191c7dedf",
+    "activationSlotsByVersion": [0, 10080, 12960, 18720, 27360, 47520, 50400, 53280, 56160, 59040, 61920, 67680, 70560, 73440, 76320, 79200, 93600, 99360, 110880],
+    "genesisMs": 1794571200000,
+    "slotMs": 30000,
+    "slotsPerEpoch": 8,
+    "maxRosterKeys": 13796,
+    "ethChainId": 1,
+    "ethKnownUntil": 1799971200,
+    "ethGridBlocks": 32,
+    "ethAttestWindow": 1,
+    "outboxOpenRegister": 0,
+    "outboxValueRegister": 0,
+    "ethLines": [],
+    "bridgeLines": [],
+    "bridgeContracts": [],
+    "maxBridgeLines": 3,
+    "maxLineContracts": 1,
+    "bridgeWindowSec": 604800,
+    "outboxWindowMinSec": 86400,
+    "outboxWindowMaxSec": 7776000,
+    "outboxNoticeMaxSec": 7776000,
+    "outboxEndTries": 1,
+    "networkDelayMs": 604800000,
+    "deliveryOpen": 1
+  },
+  "operations": {
+    "decisionExportV1": ["0d09"],
+    "jointProposalV2": ["0108", "0109", "010c"],
+    "jointBridgeActionsV1": ["0d03", "0d04", "0d05", "1305", "1306"],
+    "draftExtraBridgeActionsV1": ["0d07"],
+    "walletBridgeV1": ["1301", "1302", "1304"],
+    "syntheticMirrorV1": ["1460", "1461", "1467", "1468"],
+    "reserved": ["1303", "1462", "1463"]
+  },
+  "local": {
+    "ruleVersion": 19,
+    "networkId": "0x0707070707070707070707070707070707070707070707070707070707070707",
+    "destinationChainId": 31337,
+    "independentCheckpoint": null,
+    "admission": "synthetic",
+    "addresses": {
+      "closedRegister": "0x0101010101010101010101010101010101010101",
+      "openRegister": "0x0202020202020202020202020202020202020202",
+      "gateway": "0x0303030303030303030303030303030303030303",
+      "ethEscrow": "0x0404040404040404040404040404040404040404",
+      "wrappedToken": "0x0796447d779382afa964583e08e441d3c3a61caa",
+      "networkAccount": "0x1919191919191919191919191919191919191919",
+      "counter": "0x2929292929292929292929292929292929292929",
+      "recipient": "0x3939393939393939393939393939393939393939"
+    },
+    "limits": {
+      "networkNoticeMinSec": 604800,
+      "networkGasMax": 16000000,
+      "inlineBytesMax": 2500,
+      "closedIntervalBlocks": 2,
+      "openIntervalBlocks": 4,
+      "depositIntervalBlocks": 4,
+      "burnIntervalBlocks": 4,
+      "refundIntervalBlocks": 8,
+      "depositDeadlineMinBlocks": 50400
+    }
+  },
+  "profiles": {
+    "finality": {
+      "file": "finality/history.json",
+      "assets": "finality/assets.json",
+      "assetRoot": "0x2b10e9d28d86c8c47e9e75755e538d6adfd40cd2831e38201cb364567cdfffd4",
+      "firstRosterRoot": "0xd5a24152383f1b018cd56e052c7a3c0ad9340c370004782769214bd3b7ececd0",
+      "rules": "rule19_devnet",
+      "startMs": 1794441600000,
+      "anchorRoot": "0x2cb0d7af2a3d289c3cdca6bff3e09e51c4abbe85d595b521639049bd900249de",
+      "scheduleRoot": "0x5521d317f75f0edbba4b4a79a5f0ad39152a72774bc3ec45d1070c0f55b0a00d",
+      "scheduleFaults": [
+        "entry 1: invalid private rehearsal profile",
+        "entry 1: 46 registered keys without a value"
+      ],
+      "slotMs": 3600000,
+      "slotsPerEpoch": 2
+    },
+    "checkedSchedule": {
+      "file": "checked-schedule/history.json",
+      "rules": "Schedule::rule19_devnet",
+      "startMs": 1794441600000,
+      "slotMs": 3600000,
+      "slotsPerEpoch": 2,
+      "rosterFixMs": 43200000,
+      "voteDeadlineMs": 120000,
+      "maxRosterKeys": 24,
+      "ethChainId": 1,
+      "outboxValueRegister": 0,
+      "outboxOpenRegister": 0,
+      "ethLines": [],
+      "bridgeLines": [],
+      "bridgeContracts": [],
+      "scheduleFaults": [],
+      "preludeSlots": [2, 3, 4, 30, 54, 78, 120],
+      "firstSlot": 432,
+      "firstHeight": 8,
+      "lastSlot": 482,
+      "activeWindowMs": 2073600000,
+      "leaseMs": 2592000000,
+      "scheduleSha256": "b94896855e2ec184187d753518f950e7805b320e7bad81e65e14af5862492b08",
+      "scheduleRoot": "0xd80d275e45245feee8f7241ed23fcc789f1d1a8c9e2bffb54df50e2357627436",
+      "genesisFilesRoot": "0x8707cd85768251a83de8c3585f6225640f089a4db4037b7a27044a23ff50ef4d",
+      "genesisRoot": "0xe285936cd6cd17795b9a9798153363d914ee439ee4f6f2bb4c68d729d45d43e5",
+      "anchorRoot": "0xd7f2939e04a075e051c17910282477b6536308677ba09c825c9a48bd4388dd6d",
+      "anchorMix": "0xf73ad564fabd08771072b5cadee24ef71fe8f2f47967fcbea6699ced5aa9a438",
+      "priorJustifiedEpoch": 1,
+      "priorJustifiedRoot": "0xa9e7eeadd5e56de2a3547ef3b0fcd87131d73c0d97fea06b8493ba21ee82833e",
+      "firstRosterRoot": "0x7036b5b55ce77fc0a76f2b9c3813e7786a18b8943a165b8e74c75ad71e541844",
+      "operationsV1BySlot": {"433": ["0101", "0101"], "434": ["0701"], "435": ["0701"], "457": ["0701"]},
+      "proofSlotToFinalizingSlot": {"456": 464, "458": 466}
+    },
+    "checkedNetwork": {
+      "file": "checked-network/history.json",
+      "extends": "checkedSchedule",
+      "scheduleSha256": "1fc3d9a01ddf18bc1835d25fa66e35c4db79a074e27619de4906c5613f74b5a7",
+      "scheduleRoot": "0x0cf20d7e3a6be85fa40b08560c71a8f39b8105225753ef6db42d98c95cf52189",
+      "ethChainId": 31337,
+      "ethLines": [2],
+      "outboxOpenRegister": 2,
+      "registerCodeHash": "0x8a949d0f2d6c20a81ca41cd59bb0f424f6c48a85c15ab2d2e9880eb1311ce5b9",
+      "head": {"slot": 436, "number": 32, "timestamp": 1796007600, "round": 20787},
+      "extraOperationsV1BySlot": {"437": ["0d02"]},
+      "operationsV2BySlot": {"440": ["0108"], "441": ["0109"], "442": ["010c"]},
+      "call": {
+        "slot": 442,
+        "finalizingSlot": 450,
+        "proposalId": "0x64f13158934aaf376b7d5937b7e2a663914909e9b96107d55f56aecd92e7e4f9",
+        "entryId": "0x99dd5a0da721772b29ab325ea2e480175411b7aaee71030e1182e512d5ddcadd",
+        "root": "0x69fd8ee953e738e4d35ba511730381375459b44e47e09de2b0d7ed2abd359bdc"
+      }
+    },
+    "checkedAssets": {
+      "file": "checked-assets/history.json",
+      "extends": "checkedSchedule",
+      "scheduleSha256": "059237da2ea54dd938be64e27eb96fce0301b484fe5e1533685c826f60312ad3",
+      "prefixRoot": "0xa7d92d65d7247f8c1629d5ae09db524ae640d918011b58a4a7d23518cdc2bfe1",
+      "continuationSlot": 456,
+      "lastSlot": 490,
+      "settlement": {"proofSlot": 482, "finalizingSlot": 490},
+      "scheduleRoot": "0xd44a9424449e5e951054c7f1ae16214e7509f29161f06cfc29e80e2d57e4c42b",
+      "ethChainId": 31337,
+      "ethLines": [1, 3, 4],
+      "outboxValueRegister": 1,
+      "bridgeLines": [1, 2],
+      "bridgeContracts": [1, 2],
+      "codeHashes": {
+        "closedRegister": "0x1886921389f8be339159066843936b0eaa70f76f0cc205f5af395e8ae36688c4",
+        "gateway": "0x3b30edd8a8fdc16eace817e1b8f9ffe0c80b5316cf1349405ad2386107d7d94d",
+        "ethEscrow": "0x1945a8abb827faf1e6b370543f61fff07d0797d7516e54878a4e7f581bd9abe5"
+      },
+      "heads": [
+        {"slot": 436, "number": 32, "timestamp": 1796009400, "round": 20787},
+        {"slot": 450, "number": 64, "timestamp": 1796059800, "round": 20787},
+        {"slot": 465, "number": 96, "timestamp": 1796113800, "round": 20788},
+        {"slot": 467, "number": 128, "timestamp": 1796121000, "round": 20788},
+        {"slot": 481, "number": 160, "timestamp": 1796171400, "round": 20789}
+      ],
+      "extraOperationsV1BySlot": {"437": ["0d02", "0d02", "0d02"], "458": ["1301"], "467": ["0901"], "468": ["1302"]},
+      "mint": {
+        "slot": 458,
+        "amount": 100,
+        "proofSlot": 458,
+        "finalizingSlot": 466,
+        "entryId": "0x131984bfcc61bf508fd9c70fc52bcccab242c7aad6ee005edc35ea6fd302a0d1",
+        "root": "0xb272857a80b9f845e2ef5609f587d1d92272599538d2bd6a3adbd8aed2c092bf"
+      },
+      "withdraw": {
+        "slot": 468,
+        "amount": 15,
+        "proofSlot": 472,
+        "finalizingSlot": 480,
+        "entryId": "0x29d69fd7f41ab60c622603144fad40c5cdfd0fe08e643e2fd0c2400f52fa6e83",
+        "root": "0x71bc2c1144a3c75b691bdc5173e11dafed890b60b545192da702e01ae62db73e"
+      }
+    },
+    "identity": {
+      "file": "identity/vectors.json",
+      "startMs": 1800000000000,
+      "ruleScheduleRoot": "0x315cb99a67d766d45cdf8c51b7eb6e9d297be867514b7e2bcb9cf93f810b5bdf",
+      "rules": "Schedule::rule19_devnet",
+      "heights": [4, 6, 8, 10, 12]
+    },
+    "outbox": {
+      "file": "outbox/vectors.json",
+      "rules": "rule19_devnet",
+      "baseTimeSec": 1800000000,
+      "height": 100,
+      "lines": {
+        "1": ["closedRegister", 6],
+        "2": ["openRegister", 6],
+        "3": ["gateway", 5],
+        "4": ["ethEscrow", 4]
+      },
+      "kinds": [3, 4, 1, 2]
+    },
+    "network": {
+      "file": "network/trace.json",
+      "rules": "rule19_devnet",
+      "counterCodeHash": "0xc56073f1861dd07bc2a7d9ac0f962cfbe7ce62e245c0bab22fa8d0e54c5d27eb",
+      "issuer": "0x20009f3ba04b64cc3350726317d6083707a53c4dbd093fbb7cfc82687af0d770",
+      "policyHash": "0x73a049cb8b806417adb09ba66c62ec4e8a9ae9bbaeec063bdcd124daeaee42c7",
+      "baseTimeSec": 1800000000,
+      "height": 100,
+      "lines": {"2": ["openRegister", 6]},
+      "noticeSec": 604800,
+      "windowSec": 86400
+    },
+    "gateway": {
+      "file": "gateway/gateway.json",
+      "rules": "rule19_devnet",
+      "ethGridBlocks": 1,
+      "ethAttestWindow": 1,
+      "admissionHeight": 99,
+      "admissionTimeMs": 1800000000000,
+      "admissionRoot": "0xab2b037dbdfdbcac44f6df90d0885cf87d7c34aefa476e19f5f07c86750c54c9"
+    },
+    "escrow": {
+      "file": "escrow/records.json",
+      "rules": "rule19_devnet",
+      "admissionHeight": 100,
+      "admissionTimeMs": 1800000100000,
+      "admissionRoot": "0x9ee6129ae7c736c048bb32f57d8665803fb711389dcfcad13e489eb3ca95301b",
+      "tokenAdmissionRoot": "0xf9be68693c84d3418f831d9ddd578ca419f12151d3b4924fd33f1216f15461bf",
+      "testToken": "0x0606060606060606060606060606060606060606",
+      "testTokenDecimals": 6
+    },
+    "returnEvents": {
+      "file": "return-events/logs.json",
+      "rules": "gateway with synthetic Ethereum inputs",
+      "ethStartNumber": 99,
+      "ethStartSec": 1799999988,
+      "ethGridBlocks": 2,
+      "ethAttestWindow": 1,
+      "ethKnownUntil": 1801209600
+    },
+    "wave": {
+      "file": "wave/wave.json",
+      "rules": "rule19_devnet",
+      "height": 100,
+      "timeMs": 1800000000000,
+      "line": "0x5858585858585858585858585858585858585858",
+      "noticeSec": 86400
+    },
+    "standing": {
+      "file": "standing/reference.json",
+      "dailyNetwork": "0x25e6b17a932ef0ac9ee3d4931c7fa43f6a90758493f8939617d28dbfe043a070",
+      "heights": [1, 3],
+      "nativeTimesMs": [100000000, 185000000]
+    },
+    "mirror": {
+      "file": "mirrors/trace.json",
+      "rules": "eth_lines_preview with synthetic role 8",
+      "networkId": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "registerLine": 1,
+      "mirrorLines": [2, 3],
+      "windowSec": 86400
+    }
+  },
+  "unresolved": [
+    "archive-spec-pin",
+    "independent-finality",
+    "live-line-admission",
+    "authenticated-return-input",
+    "stored-level",
+    "principal-tdh-export",
+    "ethereum-nft-import"
+  ]
+}

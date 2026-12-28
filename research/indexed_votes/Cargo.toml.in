@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "indexed-votes"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+keccak256 = { path = "../leanvm/crates/keccak256" }
+lean_xmss = { path = "../leanvm/crates/lean_xmss" }
+getrandom = "0.3.4"
+hex = "0.4.3"
+serde_json = "1"
+sha2 = "0.10"

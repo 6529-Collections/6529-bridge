@@ -1,0 +1,46 @@
+{
+  "action-c": {
+    "direct": {
+      "directory": "charge02",
+      "sha256": "b59683ae50006c6e5e644c81d5c6f58875446fb11c5865d8a4186f75d239bda0"
+    },
+    "full": {
+      "directory": "charge-full",
+      "sha256": "af9e532f1539544fa8827ead29e51c2236f4147751d5d4c17804bb61d91dfc90"
+    },
+    "split": {
+      "directory": "charge-split",
+      "sha256": "2f65c2872dfb3ed4394e98196258b121eedd58c02948a0510cd5e97599da82bd"
+    },
+    "both": {
+      "directory": "charge-both",
+      "sha256": "5b5e3343f1509c8483f904fae1a74f92b92ce665730bd0db1bf8b8b98871ee31"
+    },
+    "repeat": {
+      "directory": "charge-direct2",
+      "sha256": "6b03b72182b87b8544b307653bcc40f1ae590490d140e3545c6da4e45185ea51"
+    }
+  },
+  "turn-d": {
+    "direct": {
+      "directory": "turn01",
+      "sha256": "fc877a93baf009d1e983d642888ce1b6a5481aabe96dd3750fda81daaef70b45"
+    },
+    "full": {
+      "directory": "turn-full",
+      "sha256": "0b8f9b414502bcc4dc16634aac0e892e915b3d3cfa1989c16af7ae38074a7125"
+    },
+    "split": {
+      "directory": "turn-split",
+      "sha256": "7d2936b3d08e88c2dd6619ed6e63e46390483a854d130eb799a7df07aa80fe10"
+    },
+    "both": {
+      "directory": "turn-both",
+      "sha256": "e1c012e1f8457cdd3859431508c5153aa7fdc438fd27ec5fb9be9e748bb98da1"
+    },
+    "repeat": {
+      "directory": "turn-direct",
+      "sha256": "23a4e28a577f139c134558b886ade39210d56a57ca98129442ce1d51b586d443"
+    }
+  }
+}

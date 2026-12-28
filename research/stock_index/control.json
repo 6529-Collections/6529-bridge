@@ -1,0 +1,10 @@
+{
+  "height": 2563,
+  "indexBytes": 286983,
+  "indexSha256": "70c87f41289ed55917802d9c0d383363208fd139f3b2b206bfc82a963efffe26",
+  "proofs": 100,
+  "proofsSha256": "a575f875a0cc14ff5780bd1562c67fd160ba52dc7cc5cc25deb9abde970f8c3a",
+  "signedHistory": "0x7b64d5a1aca02296f378d3b631baba766181b472f4f7ea127f99621e6b622763",
+  "slot": 2928,
+  "verifiedSha256": "03e7ca0a7f6edd218d0d71ed118d8f1ec8fe6d3c9177ff113e87d88334f91b75"
+}

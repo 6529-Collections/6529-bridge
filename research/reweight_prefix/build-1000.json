@@ -1,0 +1,52 @@
+{
+  "BlsWindow": {
+    "size": [
+      41457,
+      20595
+    ],
+    "keccak": [
+      "d0dada76298295d2449be027912c5958af73aaa98155d1ec802424987831461b",
+      "e6f516025fe626d2e62977ae11346afa3492d5047cc0a405e05b1eec74c50030"
+    ]
+  },
+  "SeatBook": {
+    "size": [
+      7985,
+      7946
+    ],
+    "keccak": [
+      "38d53a6dfbb84028b6a1ab1bb7dcf99fa8cf04c7399368608c2b0ba2140dce7e",
+      "06bc1eb37e69bf87eb1116f25ab17105f98c876ce6d56d3bb652c8d274fb6045"
+    ]
+  },
+  "NativeEvidence": {
+    "size": [
+      18044,
+      11593
+    ],
+    "keccak": [
+      "1962a1b7791904d20409c02b35e4b609d8d180f4e7efb1115d8ab96df7143d05",
+      "73f2da8988a6b222826b4ba46b32cfefabd7f48c91ae6e84f03db31b0fd94741"
+    ]
+  },
+  "NativeBody": {
+    "size": [
+      6333,
+      6307
+    ],
+    "keccak": [
+      "b1a9c467ee23222aade674611aee749c1b6b7e0945a3c1153c77bab5fda50171",
+      "92a1f988b490a8aebd89fbd74d3d933166246c82906114759b6eea4070575f9d"
+    ]
+  },
+  "ShortProofs": {
+    "size": [
+      11642,
+      11616
+    ],
+    "keccak": [
+      "44d11d3e244266935a9e72560cc802b731c367fd450997743a7efa1f106d71f1",
+      "51e60a94bad43e58b03dfb8b7348181d193eb3961a94565372fa25d4d5553b25"
+    ]
+  }
+}

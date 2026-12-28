@@ -1,0 +1,32 @@
+{
+  "R20Weights": {
+    "size": [
+      3599,
+      3164
+    ],
+    "digest": [
+      "60f64b29eb0b89de5ab9eebff07f0d708244ff54fc9a4c28e74fe397fe8de4bd",
+      "1e814ced45b02775ed7ce14ce43a5e5c2644ddc82988a53c60f96c48181409f1"
+    ]
+  },
+  "VoteOnly": {
+    "size": [
+      4087,
+      3182
+    ],
+    "digest": [
+      "4fe415cbc3d22d97e8ae984cd046b4723c86fd49bdcad84209175ca00541f8a3",
+      "d8691056be5a6d270396045d04c81f2d0ca38d8dd02b3fc4bb6066f87a28de65"
+    ]
+  },
+  "Projection": {
+    "size": [
+      1114,
+      814
+    ],
+    "digest": [
+      "1ee2a3e5fd306dda5690ed7b282285a180f041391686f154aefcebb9e65c5c36",
+      "8e6466695db945971a8763bb71d193d903f631e25f77586a4df8e6b40bad31b0"
+    ]
+  }
+}

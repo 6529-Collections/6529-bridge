@@ -1,0 +1,102 @@
+{
+  "NativeBody": {
+    "size": [
+      6333,
+      6307
+    ],
+    "keccak": [
+      "b1a9c467ee23222aade674611aee749c1b6b7e0945a3c1153c77bab5fda50171",
+      "92a1f988b490a8aebd89fbd74d3d933166246c82906114759b6eea4070575f9d"
+    ]
+  },
+  "SigCheck": {
+    "size": [
+      2852,
+      2826
+    ],
+    "keccak": [
+      "76b61ed607b32abc6c30ae5d98354d72ba8be8149a4904efe020da50b6750995",
+      "26df49d5191ec69f9a8076feecdb9d676cac3b086e9e8eb79eeb6df37a2d8af6"
+    ]
+  },
+  "NativeEvidence": {
+    "size": [
+      8106,
+      8080
+    ],
+    "keccak": [
+      "760b122a857d8ae874651126daf65f82943d8285a61d6b6819cec971e762e39c",
+      "75e5ca0aa13d8cb3bb5fb71814b44ca5dd16e4e8aa9188f99f1930e9db9d913a"
+    ]
+  },
+  "PriorHistory": {
+    "size": [
+      4392,
+      4366
+    ],
+    "keccak": [
+      "360b131e92b578f83e3eef19fa734595cad60ee9070c43ee745817de0176cf0f",
+      "1b5a8e7cdac15bbac47a483c51a88cba9f7c06b8eac573caac245a92736b7b59"
+    ]
+  },
+  "ShortProofs": {
+    "size": [
+      9132,
+      9106
+    ],
+    "keccak": [
+      "e267735a943a291c197e34157c91d24fdd2000c4be2bcd6fea1b051722dc9527",
+      "9543292ba7deb73288d7b4e757d85328ceca9c52be8761fa5514fad44e6d7b67"
+    ]
+  },
+  "SignedFrames": {
+    "size": [
+      8364,
+      8338
+    ],
+    "keccak": [
+      "da041813a29d89723fbdfc9b9cbc07a69c118adfc84e2f205217ddbc87b87a96",
+      "8bbde0fe6af28123b73c2a4658d5332a2c79535c10c3ce6d895eda9152945fcd"
+    ]
+  },
+  "PrefixStage": {
+    "size": [
+      8494,
+      8468
+    ],
+    "keccak": [
+      "346adc4b72dcd2f91453e5bbf98eac85efed73582e85b8a28ec84a9fdf2785ba",
+      "eba6d93fcbdf094e35813f354b68682c1eacad9dd46d2a79f4d1be37d8650d11"
+    ]
+  },
+  "DutyView": {
+    "size": [
+      4856,
+      4830
+    ],
+    "keccak": [
+      "3a411bd1ed64c046634f1854c31691bffaa974a604e9e3d6504736188ae27438",
+      "c5411557e441a1af2715f97ed46562d51bc87a11d4df61fc43492b2fafc269fa"
+    ]
+  },
+  "SeatBook": {
+    "size": [
+      7993,
+      7954
+    ],
+    "keccak": [
+      "292905b4cab1b0961c6e8150a4a12d0a686c789f58a41ee2ffc9d69fe0396251",
+      "1bc87908908da101160f24c714190a17db8236537e7454458062dd09026d70c8"
+    ]
+  },
+  "BlsWindow": {
+    "size": [
+      11702,
+      8387
+    ],
+    "keccak": [
+      "41f77c8447eefe09763a244ceb562aeca45e4b2d5cb34b97e9d5e7d70b9fb4ff",
+      "c50f7c85003ad9af73976aa62e4172565a92e9fdf319e4f53abea5f6966ade27"
+    ]
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "bootstrap": "0x694d92781982514ab158299e93f2163fab58f8eb53fb66eae8bcb8467e76bb45",
+  "runs": [
+    {
+      "acceptedState": "0x4b76e7a08ee5eb44e4d56422b3ef98fb118cdd2ede72bee39c7626c7bb5efa3a",
+      "controls": [
+        "direct verify",
+        "no old list",
+        "extra origin path",
+        "no genesis path",
+        "no parent path",
+        "prepare terminal"
+      ],
+      "counts": [
+        [
+          5,
+          6,
+          6,
+          0
+        ]
+      ],
+      "days": 0,
+      "duplicates": {
+        "calls": 1,
+        "gas": 1014220,
+        "inputBytes": 35236,
+        "peakGas": 1014220
+      },
+      "historySha256": "0xb915abdac28115d938f6927d9685a2222f0e788d3cbb710dd7d278cc412d2b40",
+      "indexSha256": "6235c2c4d91ee08a30b4e7d44c283726c7118b56d8ad51905ae5fc31ce283990",
+      "inputHashesSha256": "0191b730bd26ef23a2d03ac89d626212a987e0b4a2611043cbcad22dd9c599f4",
+      "lateSteps": 0,
+      "peakFrames": 9,
+      "peakInputBytes": 35236,
+      "priorRefusalGas": [],
+      "publishGas": 6020282,
+      "receiptSha256": "f8396b80b071d670de0e750e1ce43cbf8f04fcdf95b7c3038c2a12ad5ec79f2b",
+      "receiptsSha256": "e36c57708742cc78b94168ede24a746070e0e35ef230816d28aa6e06ae726adb",
+      "runSha256": "123bbd392c7b6b1773cc1f572ff8349d224d7193e802f4216e0ea85aa43378d9",
+      "scanMs": 21.411,
+      "selectionMs": 12.432,
+      "setup": {
+        "calls": 2,
+        "gas": 11879138,
+        "inputBytes": 55951,
+        "peakGas": 9597077
+      },
+      "skippedInSuffixes": 0,
+      "skippedThroughEndpoint": 0,
+      "slot": 72,
+      "success": {
+        "calls": 1,
+        "gas": 6020282,
+        "inputBytes": 35236,
+        "peakGas": 6020282
+      },
+      "takeover": null,
+      "terminal": {
+        "afterDayStartMs": 480000,
+        "elapsedMs": 480000,
+        "epoch": 2,
+        "height": 16,
+        "participants": 55,
+        "root": "0x71880c559ff6e7e8e9371e6881560f86e504325761a8393d76ec0f14267af171",
+        "rule": 1,
+        "slot": 16,
+        "supportSlot": 40,
+        "weight": 5
+      },
+      "tipSha256": "d0848dec34dc7073b6b92ffd44107d8d532c05f132c4c9731ccf026b967abd57",
+      "wallMs": 1008.346
+    },
+    {
+      "acceptedState": "0xe321083ca0820f863ff5e9bb96dae76f96eff53ba553ba750bba8a06bfbb5e23",
+      "controls": [
+        "direct verify",
+        "no old list",
+        "extra origin path",
+        "no genesis path",
+        "no parent path",
+        "prepare terminal",
+        "no final day authority",
+        "skip first day",
+        "no prior authority path",
+        "wrong prior authority path"
+      ],
+      "counts": [
+        [
+          5,
+          6,
+          6,
+          0
+        ]
+      ],
+      "days": 5,
+      "duplicates": {
+        "calls": 6,
+        "gas": 8089470,
+        "inputBytes": 264120,
+        "peakGas": 1875890
+      },
+      "historySha256": "0x4334d8c8be39bd52184f0958125601e707c075daa68c56fc775c1437248e182c",
+      "indexSha256": "60e772c2aa006a2a45ff9f58ab9dea9cce39a473b6a143a60a697caf5ab2dc41",
+      "inputHashesSha256": "ea0d86087a4e74f01930817b51f87aa92d4755b9e22fc729b467d7f776e6cc98",
+      "lateSteps": 1,
+      "peakFrames": 17,
+      "peakInputBytes": 62276,
+      "priorRefusalGas": [
+        1875890,
+        1146180
+      ],
+      "publishGas": 10799313,
+      "receiptSha256": "096f9a5d880eb01618ed633c8027e21212c275517fb53dad430fafdee2f01d9d",
+      "receiptsSha256": "11521c2ab788821102a978bf8fc4124869524b0e90a85e3b4bc032f77e8a4d62",
+      "runSha256": "52f527e7ec0af87b8a5cbaa29455dd7e1e38406b7b92779146f9d1a9c351469e",
+      "scanMs": 803.663,
+      "selectionMs": 94.435,
+      "setup": {
+        "calls": 2,
+        "gas": 11879138,
+        "inputBytes": 55951,
+        "peakGas": 9597077
+      },
+      "skippedInSuffixes": 1,
+      "skippedThroughEndpoint": 0,
+      "slot": 14472,
+      "success": {
+        "calls": 6,
+        "gas": 42694837,
+        "inputBytes": 264120,
+        "peakGas": 10799313
+      },
+      "takeover": {
+        "after": 3,
+        "ms": 359.636,
+        "nextEpoch": 1410
+      },
+      "terminal": {
+        "afterDayStartMs": 0,
+        "elapsedMs": 432000000,
+        "epoch": 1800,
+        "height": 14400,
+        "participants": 31,
+        "root": "0xc40f86ffa643155cb5ee2ffb6b56e3ef409d59a593d1e2525585020073d81529",
+        "rule": 6,
+        "slot": 14400,
+        "supportSlot": 14441,
+        "weight": 5
+      },
+      "tipSha256": "962501cc78605d70bf970aa3bd6800abf259a2ad2708c3a48d9767183ab4389b",
+      "wallMs": 3205.405
+    },
+    {
+      "acceptedState": "0x82e3400b85411031e3f456d4a6b5f0adefee14f6d5d8abec27771824c8c90042",
+      "controls": [
+        "direct verify",
+        "no old list",
+        "extra origin path",
+        "no genesis path",
+        "no parent path",
+        "prepare terminal",
+        "no final day authority",
+        "skip first day",
+        "no prior authority path",
+        "wrong prior authority path"
+      ],
+      "counts": [
+        [
+          4,
+          5,
+          5,
+          0
+        ],
+        [
+          4,
+          6,
+          5,
+          0
+        ],
+        [
+          5,
+          6,
+          5,
+          0
+        ],
+        [
+          5,
+          6,
+          6,
+          0
+        ]
+      ],
+      "days": 13,
+      "duplicates": {
+        "calls": 14,
+        "gas": 19302710,
+        "inputBytes": 624536,
+        "peakGas": 1928330
+      },
+      "historySha256": "0x9527b4c313e05a64f09e77293739b5fa49864e4a92cf01a6d63cb3c1e35f3826",
+      "indexSha256": "820927be418d82093419f22c3e117c7a932a01bb4bd07b25263ccdab35263803",
+      "inputHashesSha256": "7edf66412d2bded5255ed4dbbd8b95916b5cd7bcf2633bd30bd8a8576040cd86",
+      "lateSteps": 2,
+      "peakFrames": 17,
+      "peakInputBytes": 62660,
+      "priorRefusalGas": [
+        1305900,
+        1146180
+      ],
+      "publishGas": 6248928,
+      "receiptSha256": "80fb6912419f54aea55ece7bf23bceb2c598b71b80f636b79cb141e9c49b028e",
+      "receiptsSha256": "a50ab4e9110d7467701ef87e9b141604f0d42a5c4d6e3f6ff8751f0b5dec6d97",
+      "runSha256": "0e36f6236f45ea939b3bc98b5892332ea145400067f0b3014a7bda8bc56165ae",
+      "scanMs": 2106.531,
+      "selectionMs": 372.242,
+      "setup": {
+        "calls": 2,
+        "gas": 11879138,
+        "inputBytes": 55951,
+        "peakGas": 9597077
+      },
+      "skippedInSuffixes": 0,
+      "skippedThroughEndpoint": 2,
+      "slot": 37512,
+      "success": {
+        "calls": 14,
+        "gas": 97510707,
+        "inputBytes": 624536,
+        "peakGas": 10836160
+      },
+      "takeover": {
+        "after": 7,
+        "ms": 1071.281,
+        "nextEpoch": 2850
+      },
+      "terminal": {
+        "afterDayStartMs": 0,
+        "elapsedMs": 1123200000,
+        "epoch": 4680,
+        "height": 37438,
+        "participants": 15,
+        "root": "0x9965ce3bbdba1b629bc950ca05a3d5710656b2a8a46a1f83408a96b42db1e5c8",
+        "rule": 14,
+        "slot": 37440,
+        "supportSlot": 37464,
+        "weight": 4
+      },
+      "tipSha256": "671481eba5dcf2446d439a1611e0320eb8e00cbd1d5d1d5da28ee6ba2f2de46a",
+      "wallMs": 7073.765
+    },
+    {
+      "acceptedState": "0x34f4cdb9c0cc6b859522747266b09327a55c126004dd524651e6831ea0e21ae4",
+      "controls": [
+        "direct verify",
+        "no old list",
+        "extra origin path",
+        "no genesis path",
+        "no parent path",
+        "prepare terminal",
+        "no final day authority",
+        "skip first day",
+        "no prior authority path",
+        "wrong prior authority path"
+      ],
+      "counts": [
+        [
+          4,
+          5,
+          5,
+          0
+        ],
+        [
+          4,
+          6,
+          5,
+          0
+        ],
+        [
+          5,
+          6,
+          5,
+          0
+        ],
+        [
+          5,
+          6,
+          6,
+          0
+        ]
+      ],
+      "days": 19,
+      "duplicates": {
+        "calls": 20,
+        "gas": 27312110,
+        "inputBytes": 877616,
+        "peakGas": 1928330
+      },
+      "historySha256": "0x8ffe244a7309b8a231c1871004fe8f59359cdbc6dc2d724bc98c64c8578b3c38",
+      "indexSha256": "b2bbd1e8cb7836a4882629564ec587eece52074e151218dc9f4739f1a12509f2",
+      "inputHashesSha256": "722e774ab86dd7c5d79ad836cb1bf42462833efe0f9c95fcddde148d0d250fea",
+      "lateSteps": 2,
+      "peakFrames": 17,
+      "peakInputBytes": 62660,
+      "priorRefusalGas": [
+        1312590,
+        1146180
+      ],
+      "publishGas": 6261934,
+      "receiptSha256": "b5978b06c19de3419484ac2fa88682d8ba6ed68e9155256fc96c3453d119be48",
+      "receiptsSha256": "077b3bce0af36eac04686ba061e317283dfef9ba3e37b69f47aec425227e63a5",
+      "runSha256": "d445c331baca6013f36821a62ea9d0d7ceae9211394597f6b3d1a7a736116be1",
+      "scanMs": 3128.285,
+      "selectionMs": 531.295,
+      "setup": {
+        "calls": 2,
+        "gas": 11879138,
+        "inputBytes": 55951,
+        "peakGas": 9597077
+      },
+      "skippedInSuffixes": 0,
+      "skippedThroughEndpoint": 2,
+      "slot": 54792,
+      "success": {
+        "calls": 20,
+        "gas": 135128325,
+        "inputBytes": 877616,
+        "peakGas": 10836160
+      },
+      "takeover": {
+        "after": 10,
+        "ms": 1532.621,
+        "nextEpoch": 3930
+      },
+      "terminal": {
+        "afterDayStartMs": 0,
+        "elapsedMs": 1641600000,
+        "epoch": 6840,
+        "height": 54718,
+        "participants": 29,
+        "root": "0x88e16d568d3aa3eff25b3f4280555747771635bb9e0e8006ec0d3110bd6e0620",
+        "rule": 18,
+        "slot": 54720,
+        "supportSlot": 54744,
+        "weight": 4
+      },
+      "tipSha256": "d15d5b90a941170a3f66225662b5fd8b0b750fdf2995dd0cf2dd05a67a44437c",
+      "wallMs": 9656.102
+    }
+  ],
+  "runtime": "0xf7eefae55fe2b0c8483ba2c3af75e40ad3cd6b89e09bedd4bfe6bfcfa0945ef9"
+}

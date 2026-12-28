@@ -1,0 +1,137 @@
+{
+  "365": {
+    "marker": {
+      "stats": {
+        "size": 14377528,
+        "gas": 3083854782,
+        "new": 36141,
+        "cleared": 0,
+        "changed": 36149,
+        "count": 366,
+        "publishes": 1,
+        "deployment": 11635446,
+        "duplicateGas": 447645880,
+        "maxGas": 8645124,
+        "finalRoot": "0x0544aa052405c4dbf9bc90dff9088e32e97c855d08b7c3f28b108100e8b9c797"
+      },
+      "callsSha256": "cf477a1cce23ffc147da758e54251484ea3e2febdd6d2744a996b708cc40190a",
+      "logsSha256": "f9b7fdb256d9130927fd4255ef48ea16a63b3770f3f51cd4e67d581e54754f5b",
+      "midwayRevertGas": 8223744,
+      "controlsSha256": "0f32fc12752497da58c46f0cb607626c868775bdd2df8e49c4e834eee24dfc22",
+      "updatesSha256": "3b0e066a9ab1f83c292ed60a564c83fe57a9ff04717c524d9036f670613d91cd",
+      "samples": [
+        [33, 37028, 8645124, 117, 117],
+        [69, 34436, 7405494, 64, 64],
+        [105, 39108, 8421297, 99, 99],
+        [609, 39172, 8429627, 99, 99],
+        [645, 39428, 8437848, 99, 99],
+        [1077, 39172, 8425145, 99, 99],
+        [13137, 39140, 8423926, 99, 99],
+        [13140, 36452, 6619150, 23, 31]
+      ],
+      "finalHeight": 105120
+    },
+    "slim": {
+      "stats": {
+        "size": 15428728,
+        "gas": 2477386770,
+        "new": 8763,
+        "cleared": 0,
+        "changed": 8771,
+        "count": 366,
+        "publishes": 1,
+        "deployment": 11557062,
+        "duplicateGas": 471594640,
+        "maxGas": 6793227,
+        "finalRoot": "0x0544aa052405c4dbf9bc90dff9088e32e97c855d08b7c3f28b108100e8b9c797"
+      },
+      "callsSha256": "767b5142f38a2f57e3f81d7962af3623b0e068809e389e207b65473b6cc71d72",
+      "logsSha256": "f9b7fdb256d9130927fd4255ef48ea16a63b3770f3f51cd4e67d581e54754f5b",
+      "midwayRevertGas": 6562735,
+      "controlsSha256": "bb3b26fe38b6f3b449e25e8fb03bcb5a5eeba465a839caf26af0d00277c5e216",
+      "updatesSha256": "1f369284736c66e261dc8270c4ebd8d624b1e8d89f86db0903d3374bf0fd17d8",
+      "samples": [
+        [33, 37028, 6578744, 27, 27],
+        [69, 37316, 6432248, 19, 19],
+        [105, 41988, 6759453, 24, 24],
+        [609, 42052, 6768775, 24, 24],
+        [645, 42308, 6776682, 24, 24],
+        [1077, 42052, 6763955, 24, 24],
+        [13137, 42020, 6762407, 24, 24],
+        [13140, 39332, 6258477, 5, 13]
+      ],
+      "finalHeight": 105120
+    }
+  },
+  "366": {
+    "marker": {
+      "stats": {
+        "size": 14416796,
+        "gas": 3092292977,
+        "new": 36240,
+        "cleared": 0,
+        "changed": 36248,
+        "count": 367,
+        "publishes": 1,
+        "deployment": 11635446,
+        "duplicateGas": 448871780,
+        "maxGas": 8645124,
+        "finalRoot": "0x0eed9ea3b2a0ace70617ee6b96ce4ffc719a1a54948c7462a2dca5a46a1afb4f"
+      },
+      "callsSha256": "77ce513a787790270f3453887961611b046c8c3254fb808e0014403f3ce225d3",
+      "logsSha256": "e9b60452a79cf922e59c492ad4e29e89ebf04ec802cabb1fd8e218288a8c4d1a",
+      "midwayRevertGas": 8223744,
+      "controlsSha256": "1cec61819167c5a774f35e617dcc5ece48bb647e011b5761ea1d77c71f291057",
+      "updatesSha256": "4eae68f0fac6c486daf697f42673420bb772311da6d9e74fb058449771f9b609",
+      "samples": [
+        [33, 37028, 8645124, 117, 117],
+        [69, 34436, 7405494, 64, 64],
+        [105, 39108, 8421297, 99, 99],
+        [609, 39172, 8429627, 99, 99],
+        [645, 39428, 8437848, 99, 99],
+        [1077, 39172, 8425145, 99, 99],
+        [13173, 39300, 8434955, 99, 99],
+        [13176, 36420, 6622390, 23, 31]
+      ],
+      "finalHeight": 105408
+    },
+    "slim": {
+      "stats": {
+        "size": 15470876,
+        "gas": 2484162575,
+        "new": 8787,
+        "cleared": 0,
+        "changed": 8795,
+        "count": 367,
+        "publishes": 1,
+        "deployment": 11557062,
+        "duplicateGas": 472886120,
+        "maxGas": 6793227,
+        "finalRoot": "0x0eed9ea3b2a0ace70617ee6b96ce4ffc719a1a54948c7462a2dca5a46a1afb4f"
+      },
+      "callsSha256": "46d9111fe4b9ce6e8d4c967719a9e0efb022d2cbfc4b7a0775e9ca57cb5837b6",
+      "logsSha256": "e9b60452a79cf922e59c492ad4e29e89ebf04ec802cabb1fd8e218288a8c4d1a",
+      "midwayRevertGas": 6562735,
+      "controlsSha256": "74f3e2b7dca47b688cbebb705defa8920b37a8a6bca0cf1c8982fb8689257c1c",
+      "updatesSha256": "eb247c372258ba406934c41cf2cf36a681f3822d799a2df2ef7c91d83af19be8",
+      "samples": [
+        [33, 37028, 6578744, 27, 27],
+        [69, 37316, 6432248, 19, 19],
+        [105, 41988, 6759453, 24, 24],
+        [609, 42052, 6768775, 24, 24],
+        [645, 42308, 6776682, 24, 24],
+        [1077, 42052, 6763955, 24, 24],
+        [13173, 42180, 6773340, 24, 24],
+        [13176, 39300, 6260942, 5, 13]
+      ],
+      "finalHeight": 105408
+    }
+  },
+  "archive": [
+    105432,
+    "92718c0cb60437cf7d1c00fcabc5c5d85e5cebee46caf5c51e7c8dd3c064b549",
+    "da0af5e779d59421b6956f9e94aca0705fd45159d88402ecc1f937788d770190",
+    "62f7108d7c2e5c9206aff9e6b67947461cfe819ee7e35bb97fff20ee0a80e66c",
+    "323cf6127a3fa732eb4bfa23a3e0d5c7486a614e208277aeccc33329b3789df0"
+  ]
+}

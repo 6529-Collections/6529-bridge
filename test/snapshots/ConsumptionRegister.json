@@ -1,0 +1,325 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "source",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "networkId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "contract IOutboxAdmissions",
+          "name": "closedLines",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "admissions",
+      "outputs": [
+        {
+          "internalType": "contract IOutboxAdmissions",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "checkpoints",
+      "outputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint64",
+              "name": "index",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint8",
+              "name": "issuerKind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "issuer",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "policyHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "line",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "seq",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint16",
+              "name": "kind",
+              "type": "uint16"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "dataHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "notBefore",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "noticeSec",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "origin",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "register",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct Outbox.Entry",
+          "name": "e",
+          "type": "tuple"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "count",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            }
+          ],
+          "internalType": "struct Outbox.Proof",
+          "name": "proof",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "payloadHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "relayer",
+          "type": "address"
+        }
+      ],
+      "name": "consume",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "id",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "line",
+          "type": "address"
+        },
+        {
+          "internalType": "uint64",
+          "name": "index",
+          "type": "uint64"
+        }
+      ],
+      "name": "consumed",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "network",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextBlock",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "line",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "index",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "entryId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "relayer",
+          "type": "address"
+        }
+      ],
+      "name": "Consumed",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyConsumed",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidConfiguration",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidCount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidEntry",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTime",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotAdmitted",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TooSoon",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongDestination",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongRegister",
+      "type": "error"
+    }
+  ],
+  "bytecode": {
+    "bytes": 3335,
+    "sha256": "d15f0b4f2d56140b378d9d194a4752ea2c799b39332c351e92e5851533930583"
+  },
+  "deployedBytecode": {
+    "bytes": 3024,
+    "sha256": "44109e4cc4b0caaef9ec69033ab6fd4f7228e83351bec80fbd70f53fa9b0fc50"
+  },
+  "storage": [
+    [
+      "consumed",
+      "0",
+      0,
+      "mapping(address => mapping(uint64 => bool))",
+      "32"
+    ],
+    [
+      "nextBlock",
+      "1",
+      0,
+      "uint256",
+      "32"
+    ]
+  ],
+  "structs": {}
+}

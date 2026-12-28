@@ -1,0 +1,102 @@
+{
+  "NativeBody": {
+    "size": [
+      6333,
+      6307
+    ],
+    "keccak": [
+      "b1a9c467ee23222aade674611aee749c1b6b7e0945a3c1153c77bab5fda50171",
+      "92a1f988b490a8aebd89fbd74d3d933166246c82906114759b6eea4070575f9d"
+    ]
+  },
+  "SigCheck": {
+    "size": [
+      2852,
+      2826
+    ],
+    "keccak": [
+      "76b61ed607b32abc6c30ae5d98354d72ba8be8149a4904efe020da50b6750995",
+      "26df49d5191ec69f9a8076feecdb9d676cac3b086e9e8eb79eeb6df37a2d8af6"
+    ]
+  },
+  "NativeEvidence": {
+    "size": [
+      8099,
+      8073
+    ],
+    "keccak": [
+      "2418a82f5b54c8ea4ab9dfe13522fbb04c11f18f95b749c3c19150f50d60a753",
+      "8293cf2c23873017a9892b101eac1761326060778860e9f79d8d4f82834568c2"
+    ]
+  },
+  "PriorHistory": {
+    "size": [
+      4392,
+      4366
+    ],
+    "keccak": [
+      "360b131e92b578f83e3eef19fa734595cad60ee9070c43ee745817de0176cf0f",
+      "1b5a8e7cdac15bbac47a483c51a88cba9f7c06b8eac573caac245a92736b7b59"
+    ]
+  },
+  "ShortProofs": {
+    "size": [
+      9128,
+      9102
+    ],
+    "keccak": [
+      "4e308788a51c36b49876304355099f16cdf171da762848da4120b947c3b88140",
+      "c82b6ddea18c875330cfc8ba7299cb93182d1307dee740f3037ba4f45780a146"
+    ]
+  },
+  "SignedFrames": {
+    "size": [
+      7431,
+      7405
+    ],
+    "keccak": [
+      "0884fc3617a6c5330ad8de6ae9232bd20e4ab7a095e0ec5950a993dc68a9e43d",
+      "aa38f8b483ea94c8a7f1ab4c1c94b154a8a26a32011162735d7aad83a68d68d9"
+    ]
+  },
+  "PrefixStage": {
+    "size": [
+      8494,
+      8468
+    ],
+    "keccak": [
+      "b6640e616f52a9a26b9a5cdd64fea9c034526cf056cac0b8969376273b540df8",
+      "0205c52a8e99c47d7536a9663d4e4eda35ba4a7ea7ce9557bd850818f67179a6"
+    ]
+  },
+  "DutyView": {
+    "size": [
+      4856,
+      4830
+    ],
+    "keccak": [
+      "25381d43296a603763637894f0eb78e8c6597aa358257961d9e688e55bb14e2c",
+      "4058f4df36fbf890dd82bfb3edb2fec5050e021b5a1a36a13d69f99d90f45dee"
+    ]
+  },
+  "SeatBook": {
+    "size": [
+      8052,
+      8013
+    ],
+    "keccak": [
+      "8c01b961edf93e3d80b55819955d9ea68760b9a766b332db112e26e7616cfb74",
+      "768139e9987eec065208237146195de88e3a76f70bcdea59b9b7a8d9aa28c3a9"
+    ]
+  },
+  "BlsWindow": {
+    "size": [
+      11514,
+      8199
+    ],
+    "keccak": [
+      "0880c87994f48419f398dc9389a36e63fc4f9f61a7455fc02adad805894ea84d",
+      "1f695b9b5d4e2106fa5093ba11500eee681d89befc813511a87f1dfcbd671d0a"
+    ]
+  }
+}

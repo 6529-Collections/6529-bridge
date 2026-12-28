@@ -1,0 +1,21 @@
+    function prepare(bytes calldata evidence) external {
+        _submit(true, evidence);
+    }
+
+    function advance(bytes calldata evidence) external returns (FinalizedState memory) {
+        return _submit(false, evidence);
+    }
+
+    // Evidence is abi.encode(Link). Add a verifier-controlled stage flag
+    // and move the tuple offset past the two static argument words.
+    function _submit(bool stage, bytes calldata evidence) private returns (FinalizedState memory) {
+        if (evidence.length < 32 || uint256(bytes32(evidence)) != 32) revert BadLink();
+        (bool ok, bytes memory reply) = address(this).call(
+            bytes.concat(this.verify.selector, abi.encode(stage, uint256(64)), evidence[32:])
+        );
+        if (!ok) assembly ("memory-safe") { revert(add(reply, 32), mload(reply)) }
+        return abi.decode(reply, (FinalizedState));
+    }
+
+    function verify(bool stage, Link calldata link) external returns (FinalizedState memory e) {
+        if (msg.sender != address(this) || block.chainid != 31337) revert BadLink();

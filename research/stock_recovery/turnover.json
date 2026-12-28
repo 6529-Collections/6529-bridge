@@ -1,0 +1,109 @@
+{
+  "attempts": [
+    {
+      "action": "premature removal",
+      "gas": 1333460,
+      "receiptSha256": "595c05cf8103ec08897ba4b9e9ac4ac7fce592fbb8f2c4d042983e9aabd446e0",
+      "revertSelector": "0x3519a3a6",
+      "size": 42116,
+      "storageBeforeAndAfter": "0x69ee8f585648e84e06bddeb7d5f0c419d34dc4d8dc2699efff2e2bd365b86af9"
+    },
+    {
+      "action": "retained retired key",
+      "gas": 1316790,
+      "receiptSha256": "fff50b3bd673b8ff88ef592f0008307223655dbd59c47fdd2a0261220a81d22c",
+      "revertSelector": "0x3519a3a6",
+      "size": 42564,
+      "storageBeforeAndAfter": "0x5beda5c3168d507f5ef68bc0d2a7e7adc47ce3f6292f4486c6435172dc4b0570"
+    }
+  ],
+  "bootstrap": "0x694d92781982514ab158299e93f2163fab58f8eb53fb66eae8bcb8467e76bb45",
+  "participantMask": 15,
+  "participation": {
+    "eligibleWeight": [
+      5,
+      5,
+      5
+    ],
+    "observations": [
+      {
+        "bits": 31,
+        "day": 20758,
+        "epoch": 4675,
+        "mapped": 31
+      },
+      {
+        "bits": 31,
+        "day": 20758,
+        "epoch": 4676,
+        "mapped": 31
+      },
+      {
+        "bits": 31,
+        "day": 20758,
+        "epoch": 4677,
+        "mapped": 31
+      },
+      {
+        "bits": 31,
+        "day": 20758,
+        "epoch": 4678,
+        "mapped": 31
+      },
+      {
+        "bits": 31,
+        "day": 20758,
+        "epoch": 4679,
+        "mapped": 31
+      },
+      {
+        "bits": 31,
+        "day": 20759,
+        "epoch": 4680,
+        "mapped": 31
+      }
+    ],
+    "parent": "0x5f4514e08f0228f19a0a48a728af27c0edddb9c3d440e68714a0fbe7db9cdcc7",
+    "windows": [
+      31,
+      31,
+      31
+    ]
+  },
+  "priorToCurrent": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    null
+  ],
+  "proofSha256": "8c07c294343fd009fe8655f507cd4f6c442cfb4a3e836121356c7651de79dfd2",
+  "receiptHashes": {
+    "count": 18,
+    "first": "9bca960cfd8f51b29bacbb31d634e1a363a873d61ddfd8659eebfc9632357418",
+    "last": "27b9be9f68bd21c53bbd0673c5db7d4359632dbe82d0fa0dfa93ba609f509a56",
+    "orderedSha256": "81946e2b6992c10473c4e83f7aaf9ba3dd6b38e54d2fd2005a0f1e36e86f0184"
+  },
+  "rejected": {
+    "calls": 2,
+    "gas": 2650250,
+    "inputBytes": 84680,
+    "peakGas": 1333460
+  },
+  "removed": "0xf86e044bb0123fa00a162447de06d0f1c3ef18401fbf1d41f78d02815e0fce84",
+  "root": "0x9965ce3bbdba1b629bc950ca05a3d5710656b2a8a46a1f83408a96b42db1e5c8",
+  "setup": {
+    "calls": 2,
+    "gas": 11879138,
+    "inputBytes": 55951,
+    "peakGas": 9597077
+  },
+  "success": {
+    "calls": 14,
+    "gas": 97510707,
+    "inputBytes": 624536,
+    "peakGas": 10836160
+  },
+  "tipSha256": "671481eba5dcf2446d439a1611e0320eb8e00cbd1d5d1d5da28ee6ba2f2de46a"
+}

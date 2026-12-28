@@ -1,0 +1,252 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.37;
+import {WindowState} from "./WindowState.sol";
+import {WindowDraw} from "./WindowLink.sol";
+import {NativeRoster as R} from "../native/NativeRoster.sol";
+import {LinkProofs} from "./LinkProofs.sol";
+import {NativeFfg as Ffg} from "../native/NativeFfg.sol";
+
+interface WindowVm {
+    function expectRevert(bytes4 reason) external;
+}
+
+/// Synthetic proposer inputs only. Signed installations exercised separately.
+contract WindowEdgesTest {
+    WindowVm private constant VM = WindowVm(address(uint160(uint256(keccak256("hevm cheat code")))));
+    mapping(uint32 => R.Day) private rosters;
+    mapping(uint64 => mapping(bytes32 => bool)) private seen;
+    uint256 private packed;
+
+    function populate(uint32 n, uint256[] memory keys, uint64[] memory weights) private {
+        R.Day storage d = rosters[n];
+        d.root = bytes32(uint256(n));
+        for (uint256 j; j < keys.length; ++j) {
+            d.ids.push(bytes32(keys[j]));
+            d.weights.push(weights[j]);
+            d.w += weights[j];
+            // The lowest two IDs share an account. Roster order is by account
+            // then key; these two always occupy the last two positions.
+            d.accounts.push(bytes32(j < 2 ? keys.length + 1 : keys.length - j));
+        }
+        // Sorted by account, then key ID for the shared account.
+        for (uint256 j; j < keys.length; ++j) {
+            uint256 index = j < keys.length - 2 ? keys.length - 1 - j : j + 2 - keys.length;
+            d.accountOrder |= index << (8 * j);
+        }
+    }
+
+    function setUp() external {
+        uint256[] memory keys = new uint256[](6);
+        uint64[] memory weights = new uint64[](6);
+        for (uint256 i; i < 6; ++i) {
+            keys[i] = i * 2 + 1;
+            weights[i] = 10;
+        }
+        populate(20747, keys, weights);
+        populate(20748, keys, weights);
+        keys = new uint256[](5);
+        keys[0] = 1;
+        keys[1] = 4;
+        keys[2] = 5;
+        keys[3] = 9;
+        keys[4] = 11;
+        weights = new uint64[](5);
+        weights[0] = 20;
+        weights[1] = 10;
+        weights[2] = 10;
+        weights[3] = 10;
+        weights[4] = 10;
+        populate(20749, keys, weights);
+    }
+
+    function entry(uint64 t, uint64 perDay, uint32[5] memory words) private {
+        LinkProofs.Base memory b;
+        b.prior = words;
+        for (uint64 i; i < 5; ++i) {
+            b.size[i] = 1;
+            uint64 v = t - 7 + i;
+            R.Day storage d = rosters[20746 + uint32(v / perDay)];
+            for (uint256 j; j < d.ids.length; ++j) {
+                if (((words[i] >> j) & 1) == 1) seen[v][d.ids[j]] = true;
+            }
+        }
+        packed = WindowState.update(rosters, perDay, packed, t, b);
+    }
+
+    function draw(bool baseline, uint64 perDay, uint64 slot, uint64 oldest, bytes32 id) external view returns (bool) {
+        uint32 version = uint32(1 + slot / 8 / perDay);
+        R.Day storage d = rosters[20745 + version];
+        bytes32 network = keccak256("window-comparison");
+        bytes32 seed = keccak256(abi.encode(slot));
+        if (baseline) return R.proposer(d, network, slot, seed, id, seen, version, oldest);
+        return WindowDraw.proposer(d, network, slot, seed, id, rosters, perDay, packed, version, oldest);
+    }
+
+    function compare(uint64 perDay, uint64 epoch, uint64 oldest) private view {
+        R.Day storage d = rosters[20746 + uint32(epoch / perDay)];
+        for (uint64 slot = epoch * 8; slot < epoch * 8 + 8; ++slot) {
+            uint256 primary;
+            uint256 backups;
+            bytes32 first;
+            bytes32 other;
+            for (uint256 i; i < d.ids.length; ++i) {
+                bytes32 id = d.ids[i];
+                (bool ok, bytes memory want) =
+                    address(this).staticcall(abi.encodeCall(this.draw, (true, perDay, slot, oldest, id)));
+                (bool got, bytes memory data) =
+                    address(this).staticcall(abi.encodeCall(this.draw, (false, perDay, slot, oldest, id)));
+                require(ok == got && keccak256(data) == keccak256(want), "decision");
+                if (!got) {
+                    require(bytes4(data) == R.WrongProposer.selector);
+                } else if (abi.decode(data, (bool))) {
+                    ++backups;
+                    other = d.accounts[i];
+                } else {
+                    ++primary;
+                    first = d.accounts[i];
+                }
+            }
+            require(primary == 1 && backups <= 1 && first != other, "draw");
+            if (slot % 8 == 0 || epoch / perDay < 3) require(backups == 0, "backup restriction");
+        }
+    }
+
+    function mask(uint64 perDay, uint64 epoch, uint256 expected, uint64 expectedWeight) private view {
+        R.Day storage d = rosters[20746 + uint32(epoch / perDay)];
+        (uint256 bits, uint64 weight) = WindowState.window(d, epoch, rosters, perDay, packed);
+        require(bits == expected && weight == expectedWeight, "projected mask");
+    }
+
+    function cross(uint64 perDay) private {
+        uint64 day = 3 * perDay;
+        // Head uses words 1..4, including two keys removed at midnight.
+        entry(day - 1, perDay, [uint32(1), 2, 8, 16, 32]);
+        mask(perDay, day - 1, 27, 40);
+        mask(perDay, day, 24, 20);
+        compare(perDay, day - 1, day - 8);
+        compare(perDay, day, day - 7);
+        // Mixed days, old index4 maps to 3. Current index 4 is a
+        // different surviving key. Index 1 has just entered.
+        entry(day + 4, perDay, [uint32(16), 2, 1, 2, 16]);
+        mask(perDay, day + 4, 11, 40);
+        mask(perDay, day + 5, 19, 40);
+        compare(perDay, day + 4, day - 3);
+        compare(perDay, day + 5, day - 2);
+        entry(day + 5, perDay, [uint32(2), 1, 2, 16, 2]);
+        mask(perDay, day + 6, 19, 40);
+        compare(perDay, day + 6, day - 1);
+        // Exactly half still uses all keys for the primary. Backups
+        // must use the seen keys outside the primary's account.
+        entry(day + 10, perDay, [uint32(3), 0, 0, 0, 0]);
+        mask(perDay, day + 10, 3, 30);
+        compare(perDay, day + 10, day + 3);
+        compare(perDay, day + 11, day + 4);
+        compare(perDay, day + 10, day + 4);
+    }
+
+    function testShortCalendar() external {
+        cross(36);
+    }
+
+    function testStockCalendar() external {
+        cross(360);
+    }
+
+    function early(uint64 perDay) private {
+        uint64 third = 2 * perDay;
+        Ffg.State memory state;
+        Ffg.retain(state, Ffg.retentionFloor(third - 1, 2, 0));
+        Ffg.retain(state, Ffg.retentionFloor(third, 2, 4));
+        require(state.oldestEpoch == third - 2);
+        // T on last epoch of rule two has no five-word opening. Its
+        // rule-three head cannot use a partially retained history.
+        compare(perDay, third, state.oldestEpoch);
+        entry(third + 2, perDay, [uint32(0), 0, 0, 1, 63]);
+        compare(perDay, third + 2, state.oldestEpoch);
+        compare(perDay, third + 3, state.oldestEpoch);
+        entry(third + 5, perDay, [uint32(1), 63, 0, 0, 1]);
+        compare(perDay, third + 5, state.oldestEpoch);
+        compare(perDay, third + 6, state.oldestEpoch);
+    }
+
+    function testShortRetention() external {
+        early(36);
+    }
+
+    function testStockRetention() external {
+        early(360);
+    }
+
+    function push(uint64 t, uint32[5] memory bits, uint8[5] memory lengths) external {
+        LinkProofs.Base memory b;
+        b.prior = bits;
+        b.size = lengths;
+        packed = WindowState.update(rosters, 36, packed, t, b);
+    }
+
+    function testEveryOverlapLaneAndAbsence() external {
+        uint8[5] memory sizes = [uint8(1), 1, 1, 1, 1];
+        this.push(120, [uint32(1), 2, 4, 8, 0], sizes);
+        uint256 initial = packed;
+        for (uint64 delta = 1; delta <= 4; ++delta) {
+            uint32[5] memory words;
+            for (uint64 i; i < 5 - delta; ++i) {
+                words[i] = uint32(initial >> ((delta + i) * 40));
+            }
+            for (uint64 i; i < 5 - delta; ++i) {
+                words[i] ^= 1;
+                VM.expectRevert(WindowState.BadRoster.selector);
+                this.push(120 + delta, words, sizes);
+                words[i] ^= 1;
+            }
+            sizes[4 - delta] = 0;
+            VM.expectRevert(WindowState.BadRoster.selector);
+            this.push(120 + delta, words, sizes);
+            sizes[4 - delta] = 1;
+            require(packed == initial);
+        }
+        this.push(124, [uint32(0), 0, 0, 0, 1], sizes);
+        VM.expectRevert(WindowState.BadRoster.selector);
+        this.push(124, [uint32(0), 0, 0, 0, 1], sizes);
+        VM.expectRevert(WindowState.BadRoster.selector);
+        this.push(123, [uint32(0), 0, 0, 0, 1], sizes);
+        uint8[5] memory absent;
+        this.push(129, [uint32(0), 0, 0, 0, 0], absent);
+        VM.expectRevert(WindowState.BadRoster.selector);
+        this.push(130, [uint32(0), 0, 0, 0, 0], sizes);
+    }
+
+    function testMalformedWidthsAndMissingList() external {
+        uint32[5] memory data = [uint32(32), 0, 0, 0, 0];
+        uint8[5] memory sizes = [uint8(1), 1, 1, 1, 1];
+        VM.expectRevert(WindowState.BadRoster.selector);
+        this.push(120, data, sizes);
+        data[0] = 0;
+        VM.expectRevert(WindowState.BadRoster.selector);
+        this.push(160, data, sizes);
+        sizes[4] = 2;
+        VM.expectRevert(WindowState.BadRoster.selector);
+        this.push(120, data, sizes);
+        sizes[4] = 0;
+        data[4] = 1;
+        VM.expectRevert(WindowState.BadRoster.selector);
+        this.push(120, data, sizes);
+        VM.expectRevert(WindowState.BadRoster.selector);
+        this.push(uint64(type(uint32).max) + 1, data, sizes);
+    }
+
+    function testThirtyTwoKeys() external {
+        uint256[] memory ids = new uint256[](32);
+        uint64[] memory weights = new uint64[](32);
+        for (uint256 i; i < 32; ++i) {
+            ids[i] = i + 1;
+            weights[i] = 1;
+        }
+        populate(20750, ids, weights);
+        this.push(151, [uint32(1) << 31, 1, 2, 4, type(uint32).max], [uint8(4), 4, 4, 4, 4]);
+        mask(36, 151, (1 << 31) | 7, 4);
+        mask(36, 152, type(uint32).max, 32);
+        this.push(152, [uint32(1), 2, 4, type(uint32).max, 1 << 31], [uint8(4), 4, 4, 4, 4]);
+        mask(36, 152, type(uint32).max, 32);
+    }
+}

@@ -1,0 +1,47 @@
+    // Only the exact pure helper compiled with this fixture is valid.
+    bytes32 private constant READER = 0xb7f7946c970a1eb86b8b6f7afd1633c35bcb873d05234ce94eddfc1c251bcf33;
+
+    event Reused(bytes32 indexed scope, bytes32 indexed oldScope, uint32 first, uint32 last, bytes32 endpoint);
+
+    /// Restore a contiguous suffix left by an earlier, shorter publication.
+    /// Only private progress changes. Publication still requires advance().
+    function reuse(
+        bytes32 tag,
+        bytes32 origin,
+        uint32 endDay,
+        StateFields calldata state,
+        bytes calldata ancestry,
+        ReuseHistory reader
+    ) external {
+        uint32 start = publishedThrough;
+        if (
+            block.chainid != _destination() || tag != scope() || tag == 0 || origin == 0 || tag == origin
+                || start != _day(accepted.slot) || endDay <= start || endDay > 21112
+                || committedThrough[origin] != start || steps[start].scope != origin
+                || steps[start].roster != accepted.rosterRoot || _direct[start] != accepted.rosterRoot
+        ) revert BadSequence();
+
+        Step storage tail = steps[endDay];
+        if (
+            tail.scope != origin || tail.roster != state.nextRosterRoot || address(reader).codehash != READER
+                || !reader.check(accepted, tail.prior, state, ancestry)
+        ) revert BadSequence();
+
+        // The old scope covered every predecessor. A live preparation
+        // covering even the first day prevents this operation.
+        bytes32 roster = accepted.rosterRoot;
+        uint64 height = accepted.height;
+        uint64 epoch = accepted.epoch;
+        for (uint32 d = start + 1; d <= endDay; ++d) {
+            Step storage part = steps[d];
+            if (
+                part.scope != origin || part.roster == 0 || part.prior.rosterRoot != roster
+                    || _day(part.prior.slot) + 1 != d || part.prior.height <= height || part.prior.epoch <= epoch
+            ) revert BadSequence();
+            roster = part.roster;
+            height = part.prior.height;
+            epoch = part.prior.epoch;
+            part.scope = tag;
+        }
+        emit Reused(tag, origin, start + 1, endDay, tail.prior.blockRoot);
+    }

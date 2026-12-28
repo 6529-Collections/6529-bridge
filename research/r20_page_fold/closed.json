@@ -1,0 +1,25 @@
+{
+  "observations": [
+    "480d59dd912b3bbf521b5f77e40b1ce76942d0011e6411e97f04c4917733da21",
+    "59fe57aa25bfe64bff760d5f26c81a2a28b6b6859b6b41b7318a33661849b0e9"
+  ],
+  "words": 172,
+  "stateSha256": "f6f00d37de7809974e636ffb8a1d18662ac7c1410140eb28f357e4cb719df6ad",
+  "latestSha256": "fed61621b972d4b9c0f8a38962145de4599b0b6228ef9756b458615ecad9b5e7",
+  "v38": {
+    "all": 104,
+    "accepted": 91,
+    "install20": 71752580,
+    "genesis": 3587227,
+    "other19": 68165353,
+    "publish": 9458940
+  },
+  "v39": {
+    "all": 104,
+    "accepted": 91,
+    "install20": 20543880,
+    "genesis": 1026792,
+    "other19": 19517088,
+    "publish": 9458354
+  }
+}

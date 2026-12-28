@@ -1,0 +1,227 @@
+{
+  "binding": "0.26.0",
+  "protocol": 13,
+  "histories": [
+    {
+      "history": "tdh",
+      "anchor": "31d48f790060949016887a7e254845a2d00d3a5c9872b158d56ea973f39b6b0c",
+      "single_bytes": [
+        196288,
+        195712,
+        196032,
+        197152,
+        195696,
+        196240,
+        196160,
+        195808
+      ],
+      "direct_bytes": 194504,
+      "recursive_bytes": 235304,
+      "direct_prove_ms": 523.354,
+      "direct_check_ms": 18.844,
+      "combine_ms": 5986.612,
+      "recursive_check_ms": 29.268
+    },
+    {
+      "history": "daily",
+      "anchor": "44a027499eafea3d8e5f8cbcf086f9a5260e6d980384ae1f20aedfad5470594f",
+      "single_bytes": [
+        196448,
+        196080,
+        196000,
+        196896,
+        195904,
+        195872,
+        196352,
+        196288
+      ],
+      "direct_bytes": 194472,
+      "recursive_bytes": 234888,
+      "direct_prove_ms": 474.598,
+      "direct_check_ms": 24.291,
+      "combine_ms": 5222.161,
+      "recursive_check_ms": 33.475
+    },
+    {
+      "history": "nic-native",
+      "anchor": "f264fef2dbfaf0c230acff89b680d1d0ae2470e4d77f9a77623a5ec80cf91c2c",
+      "single_bytes": [
+        196032,
+        194448,
+        195008,
+        195552,
+        196032,
+        196096,
+        195584,
+        196000
+      ],
+      "direct_bytes": 194632,
+      "recursive_bytes": 235720,
+      "direct_prove_ms": 585.13,
+      "direct_check_ms": 19.487,
+      "combine_ms": 6406.868,
+      "recursive_check_ms": 30.132
+    }
+  ],
+  "all_seats": [
+    {
+      "seats": 6,
+      "children": 0,
+      "proof_bytes": 195728,
+      "raw_bytes": 13584,
+      "claim_bytes": 480,
+      "prove_ms": 196.366,
+      "cpu_ms": 359.375,
+      "check_ms": 18.324,
+      "peak_working_set": 231284736
+    },
+    {
+      "seats": 64,
+      "children": 0,
+      "proof_bytes": 211640,
+      "raw_bytes": 144896,
+      "claim_bytes": 5120,
+      "prove_ms": 640.681,
+      "cpu_ms": 1125.0,
+      "check_ms": 21.397,
+      "peak_working_set": 449101824
+    },
+    {
+      "seats": 128,
+      "children": 0,
+      "proof_bytes": 214448,
+      "raw_bytes": 289792,
+      "claim_bytes": 10240,
+      "prove_ms": 1148.213,
+      "cpu_ms": 2109.375,
+      "check_ms": 20.785,
+      "peak_working_set": 673169408
+    },
+    {
+      "seats": 256,
+      "children": 0,
+      "proof_bytes": 230968,
+      "raw_bytes": 579584,
+      "claim_bytes": 20480,
+      "prove_ms": 2079.954,
+      "cpu_ms": 3796.875,
+      "check_ms": 22.771,
+      "peak_working_set": 1143640064
+    },
+    {
+      "seats": 512,
+      "children": 0,
+      "proof_bytes": 238976,
+      "raw_bytes": 1159168,
+      "claim_bytes": 40960,
+      "prove_ms": 3640.946,
+      "cpu_ms": 6781.25,
+      "check_ms": 21.362,
+      "peak_working_set": 1966587904
+    },
+    {
+      "seats": 1024,
+      "children": 0,
+      "proof_bytes": 248056,
+      "raw_bytes": 2318336,
+      "claim_bytes": 81920,
+      "prove_ms": 7201.799,
+      "cpu_ms": 13625.0,
+      "check_ms": 23.018,
+      "peak_working_set": 2143068160
+    },
+    {
+      "seats": 4096,
+      "children": 0,
+      "proof_bytes": 275096,
+      "raw_bytes": 9273344,
+      "claim_bytes": 327680,
+      "prove_ms": 30468.448,
+      "cpu_ms": 57812.5,
+      "check_ms": 26.278,
+      "peak_working_set": 7996895232
+    },
+    {
+      "seats": 13796,
+      "children": 4,
+      "proof_bytes": 238264,
+      "raw_bytes": 31234144,
+      "claim_bytes": 1103680,
+      "prove_ms": 106547.445,
+      "cpu_ms": 203593.75,
+      "check_ms": 42.672,
+      "peak_working_set": 8023445504
+    }
+  ],
+  "weighted": [
+    {
+      "seats": 6,
+      "votes": 4,
+      "weight": 7,
+      "total": 9,
+      "roster_bytes": 480,
+      "raw_bytes": 9056,
+      "bitmap_bytes": 1,
+      "proof_bytes": 195584,
+      "packet_bytes": 195657,
+      "prague_floor": 7636590,
+      "children": 0,
+      "individuals_ms": 0.233,
+      "primary_setup_ms": 2182.711,
+      "primary_ms": 202.765,
+      "standby_setup_ms": 2244.141,
+      "standby_ms": 196.657,
+      "cold_ms": 2660.585,
+      "repeat_ms": 21.041
+    },
+    {
+      "seats": 13796,
+      "votes": 6899,
+      "weight": 13797,
+      "total": 20694,
+      "roster_bytes": 1103680,
+      "raw_bytes": 15619336,
+      "bitmap_bytes": 1725,
+      "proof_bytes": 230112,
+      "packet_bytes": 231909,
+      "prague_floor": 9241950,
+      "children": 2,
+      "individuals_ms": 212.57,
+      "primary_setup_ms": 2800.943,
+      "primary_ms": 64146.225,
+      "standby_setup_ms": 2760.198,
+      "standby_ms": 61799.905,
+      "cold_ms": 2796.327,
+      "repeat_ms": 67.026
+    }
+  ],
+  "partition": [
+    {
+      "votes": 4096,
+      "batch": 4096,
+      "children": 0,
+      "proof_bytes": 275832,
+      "prove_ms": 30962.012,
+      "check_ms": 24.731,
+      "amsterdam_proof_floor": 17668248
+    },
+    {
+      "votes": 4096,
+      "batch": 2048,
+      "children": 2,
+      "proof_bytes": 229504,
+      "prove_ms": 29956.905,
+      "check_ms": 30.92,
+      "amsterdam_proof_floor": 14703256
+    },
+    {
+      "votes": 4096,
+      "batch": 1024,
+      "children": 4,
+      "proof_bytes": 246136,
+      "prove_ms": 30743.975,
+      "check_ms": 31.751,
+      "amsterdam_proof_floor": 15767704
+    }
+  ]
+}

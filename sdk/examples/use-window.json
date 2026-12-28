@@ -1,0 +1,12 @@
+{
+  "policy": {
+    "nativeTimeMs": "1794273600000",
+    "maxBlockAgeMs": "7200000",
+    "exportCycle": "20766",
+    "maxExportAgeMs": "98100000"
+  },
+  "clock": {
+    "inclusionSeconds": "1794280261",
+    "readAtMs": "1794281310743"
+  }
+}

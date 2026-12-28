@@ -1,0 +1,14 @@
+{
+  "r20_large_roster/transform.py": "086b14bee92246035a3a15d5a8f470e24c530ca76adeb1eafe67cc79e3666008",
+  "r20_large_roster/payload.py": "7042889bb20ca173e386eee3f740eff7ade1a5d2143bb71dddb070c17dbfa220",
+  "r20_large_roster/Identity.sol.inc": "88afcec2bf31f0ee626d357a4168f885c31d1305b5b116c55280827a498c8bdf",
+  "r20_large_roster/Daily.sol.inc": "9df2dbb8348e2ecbcbecd1da048be4da4b675b005ece79f148cd56671dc3ddc2",
+  "r20_large_input/source.py": "1ad84dbaee41c75439869c088918117b2a2dbed001aba66d413713c3b4501554",
+  "r20_large_input/frames.py": "53ac85a2bf520cbf3d878b3578bf58f8892944173497c3ad963399336d089875",
+  "r20_wide/build.py": "5b4d8900fdde8d63a74975c021dd142c9a44a05e53973293245131ac02de6f0f",
+  "r20_wide/compiled.json": "7ba470a7749562c6cdc165f47b0e173667b77d47f10ee11697befe4a24774334",
+  "r20_turn64/replay.py": "e290ef782df1b46a50c6d4f4cb4a4520031c5874470229b0fd280b18a20a8d76",
+  "r20_medium/replay.py": "b9da02ef514586b194290a9f5e9c4292967d8bc5cd294b67337e5e4232943eb9",
+  "r20_wide/transform.py": "0984e262b938eddb36c0844e59237ca8f3448756429acfd0482bd5595596b686",
+  "r20_small64/run.py": "4e679fb7d6b53c56064ccf64eee0cb56d5c59172100497f8ad277cbce88cad59"
+}

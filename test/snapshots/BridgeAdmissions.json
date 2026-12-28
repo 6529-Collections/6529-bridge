@@ -1,0 +1,267 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "source",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "networkId",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "register",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "lineId",
+          "type": "bytes32"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint16",
+              "name": "lineNumber",
+              "type": "uint16"
+            },
+            {
+              "internalType": "bytes",
+              "name": "contractProof",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "lineProof",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "ethLineProof",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "registerProof",
+              "type": "bytes"
+            }
+          ],
+          "internalType": "struct BridgeAdmissions.Proof",
+          "name": "p",
+          "type": "tuple"
+        }
+      ],
+      "name": "admit",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint8",
+              "name": "kind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "uint8",
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "internalType": "address",
+              "name": "remoteToken",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "seen",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint16",
+              "name": "registerLine",
+              "type": "uint16"
+            },
+            {
+              "internalType": "uint128",
+              "name": "cap",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "minAmount",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "out",
+              "type": "uint128"
+            },
+            {
+              "internalType": "uint128",
+              "name": "refunded",
+              "type": "uint128"
+            }
+          ],
+          "internalType": "struct BridgeRecords.Line",
+          "name": "l",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "register",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "line",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "issuer",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint16",
+          "name": "kind",
+          "type": "uint16"
+        }
+      ],
+      "name": "admitted",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "checkpoints",
+      "outputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "network",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "line",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "lineId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "register",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "blockRoot",
+          "type": "bytes32"
+        }
+      ],
+      "name": "Admitted",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidAdmission",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidRecord",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongBlock",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongKey",
+      "type": "error"
+    }
+  ],
+  "bytecode": {
+    "bytes": 9781,
+    "sha256": "7a13bd1e8673f8a99a42155eff1c54450fb42fa799b79a19c30c191d5ef0c853"
+  },
+  "deployedBytecode": {
+    "bytes": 9552,
+    "sha256": "b5cf4ee17577d2548c3ab7c635cc9840f8e71953f6ae2b50eb52cbade0b0edd9"
+  },
+  "storage": [
+    [
+      "binding",
+      "0",
+      0,
+      "mapping(address => bytes32)",
+      "32"
+    ]
+  ],
+  "structs": {}
+}

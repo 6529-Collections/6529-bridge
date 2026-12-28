@@ -1,0 +1,15 @@
+{
+  "research/r20/day_one.py": "cadd830a231b230bf66af9b14b659d8d58db9334c79a123b4972997a84dd4641",
+  "research/r20_bindings/codec.py": "2a4219b1f8f168df1a98c4790195f4a71c6bed23d2cf297b262b6138855453ff",
+  "research/r20_bindings/opening.py": "051df270889709a21eac481c54fb87a1e35af48c53dd67b5b991431c8db4ad51",
+  "research/r20_list/codec.py": "6ccedeedb90e66d026c2c3c5215e4f426597f954e67195cc636cf9cba8ab9138",
+  "research/r20_medium/build.py": "d39252f245fa3ecf67bafaf9bd7615fcc3eaaee80647d2aa566f79929ffdaaaa",
+  "research/r20_medium/replay.py": "b9da02ef514586b194290a9f5e9c4292967d8bc5cd294b67337e5e4232943eb9",
+  "research/r20_medium/source.py": "0cd86efb45f38bafb88d9f70a8b00b3d71e1a7a3c0470ba96dc9932edfed99fb",
+  "research/r20_medium/sources.json": "e6f0327452fe9f7f0bb693f8d62a60c064eee304cda8bf95bf4a952be94d2e51",
+  "research/r20_native/replay.py": "542f8d16227ceb08070632a7767fe2fdc48c7bcae884597037c9919ee2e69dfe",
+  "research/r20_native/signed.py": "7867b3f9b1ede772da1ad5f5f8ff2710440f7bb165f9bfaa6a4699a30b27f7a2",
+  "research/r20_native/source.py": "2c909da42b721ca178ff78329c4ea95fe7bb8cd4978ba8f71c9770ef27ed421c",
+  "research/r20_reuse/replay.py": "cc24ff4f52aee9eb882da68481419d12709784ad3095d734e39ef941cbd7dfc0",
+  "research/r20_reuse/tables.py": "3a677043339b2c742bc14dc7cc0123e30517e0f098e5b8b76680868f5e6a2bdc"
+}

@@ -1,0 +1,75 @@
+{
+  "domain": "603e33c64ac7ea3738e1a430db0e876beb092afaa46e1016b0e1938b4d0f6236",
+  "targetCodeHash": "29a515aae296e22030c632e612c912aca1de10a557f928047da0ddae79b63241",
+  "bridge": "569a2a10ee05c4867c3cddc3d8998ccbe93ca8f6",
+  "checkpoints": [
+    {
+      "height": 1,
+      "checkpoint": "de550c3384e2179235a011d038c101c4a88faa02c83a310a86458a5891fc76f1",
+      "app": "64c33828abc0d2611e196717f2eb75409ac130dab8fffa97315782402ed97e2d",
+      "state": "8df499502f20b278cf6781a94f6517747ce1349f5741c5b8caaf2b77580874dc",
+      "count": 0,
+      "outbox": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "height": 2,
+      "checkpoint": "8dd302eac35e0fe8c29a3aa50394eeb4983c9a04bb9cba1e705827df8d5011e4",
+      "app": "77a05eacd0bea10735a3522d51be4525b599371eae1619fa92b613243e32c880",
+      "state": "b7b3ae7e839d8490a6d9d888b6369ea3e2247a7e332d6961d650249bc3af9a49",
+      "count": 0,
+      "outbox": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "height": 3,
+      "checkpoint": "0fdf2a8493bb7945cd75f314c6f34b1eb87789a114e10ce73a3af64c122f5420",
+      "app": "d314db9e7328f8f11a0ad62396c9368cf8691c72de5290f86b57bf51a8721c5e",
+      "state": "3816b22e1081c5893c024a9f19a75cf75746750169620e5147f5831e1a28ebe9",
+      "count": 10,
+      "outbox": "8c3e9ca681bd8bc4a1f68a1415d6f8781cab5dd951c1eb26cc9f8f6e33bb7c40"
+    },
+    {
+      "height": 4,
+      "checkpoint": "87bb2516fcbe0addd76b5ef4cf5b26f70b23b49fd61bd78d364013a6014f98e6",
+      "app": "9015d9103ee28ad4ea55d18c0ba3d11ba9ccb55cae7b23eaac5475a713d4ce65",
+      "state": "bb86e36b1739a8360404f3d43a0a152501e21029f7c68cd79a24357a75753c9f",
+      "count": 10,
+      "outbox": "8c3e9ca681bd8bc4a1f68a1415d6f8781cab5dd951c1eb26cc9f8f6e33bb7c40"
+    },
+    {
+      "height": 5,
+      "checkpoint": "8e9697eb9feab004fc671eb5368bc310e49f11ddb75b3a7537059d22f06f17e0",
+      "app": "8775392137c4fa9b441bf56c527257f117583940a5237febf2362399d1614667",
+      "state": "86efa2763f51ce33f6fba10ce7fe00ff78ec20836668d8108054e6bcda90f75e",
+      "count": 10,
+      "outbox": "8c3e9ca681bd8bc4a1f68a1415d6f8781cab5dd951c1eb26cc9f8f6e33bb7c40"
+    },
+    {
+      "height": 6,
+      "checkpoint": "b1e5cec209a86f8030c4d511b2a2ff25c384c2252be4122684fe6563d571841b",
+      "app": "a507ea9bd45238b93a2e7dfa7ddc619dbf4c214c29c297ca2851ca0ca01d89ec",
+      "state": "874c45434ad242f6cbdf21b963aff934822adcfd2cc81c105a26c4873abef1eb",
+      "count": 10,
+      "outbox": "8c3e9ca681bd8bc4a1f68a1415d6f8781cab5dd951c1eb26cc9f8f6e33bb7c40"
+    }
+  ],
+  "files": {
+    "cert1.abi": "eb25a592219b02c853f442d9b907e009b0d03c0fab94a8c1223946d2bc12fcb7",
+    "cert2.abi": "c531df83daf05259f56282eb152ba63015d95e311d859873090a27f0c4ba9e70",
+    "cert3.abi": "f6efa1518f1e325407e3c8f3c954042aa9af416504f05d7da2822a280481b33f",
+    "cert4.abi": "6e3419b09e1f3c43364044488d74e7081272312a48278a1ecbf29e937f5f4f49",
+    "cert5.abi": "ed8004bb8ac0a2b0f136020ff4137fba1e97b53ea4e39cf146ff60f890e2afbf",
+    "cert6.abi": "82184331c1b09c68ab8ba1708767bbe7cd9a9299b86ef7fdae4a59b60e9e9ac9",
+    "claim0.abi": "ba8f4620774560b2bd7a91e8fb710cad0056e931c49915706715feb5fec420e8",
+    "claim1.abi": "84adf12141cf58420e6085974d721f1e8d656003e0a1dca2bc038c8cdeea6f8c",
+    "claim2.abi": "2cc9a4477d1d7c46018d1578b84ed39b62433991704adfc6e232ede8df52ec72",
+    "claim3.abi": "7629592bf3807bbd3c639bd4cc26e96b85613a7d4395ca16ab66dddd071ef09a",
+    "claim4.abi": "b44d3350a667cdf7b78ee0ec7955519c5f68e04bf28faf376c21f0ac9fe8ce6f",
+    "claim5.abi": "55185a78720c068b66e873baadeb73071abe5a090c140ebebb10286742a338b0",
+    "claim6.abi": "38558fca8903309e9a205c5a2b1700b14565d1089e9f9e64a1a8bacc19730f12",
+    "claim7.abi": "79dae1ed5708168042113097e69bda4ec7d908aa4e4621de77ee2586b7e788bd",
+    "claim8.abi": "0c63ada222fe3048b9ad8ff7cfe344bd03fc459043573643b9e10e92eeb58347",
+    "claim9.abi": "1269a546469dff88df7dd710794471668e0e6600943890a1ff78ca3b1cd122d5",
+    "events.abi": "70159cfef494b023631653cbf127fb9339aac192ca7e6544a60b6557bcd5d16b",
+    "sig.bin": "2f234be308c905d97f685898e49e31db4296789913f84a2f2c6f5fd4aac89aff"
+  }
+}

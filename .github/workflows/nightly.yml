@@ -1,0 +1,30 @@
+name: Extended tests
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  histories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [models, remainder]
+    env:
+      FOUNDRY_PROFILE: nightly
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+      # Complementary filters keep future suites in the campaign.
+      - if: matrix.suite == 'models'
+        run: forge test -j 2 -vv --match-path 'test/**/*Model.t.sol'
+      - if: matrix.suite == 'remainder'
+        run: forge test -j 2 -vv --no-match-path 'test/**/*Model.t.sol'

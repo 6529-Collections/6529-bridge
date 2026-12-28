@@ -1,0 +1,24 @@
+{
+  "trial": 7,
+  "anchor": "0x7c440ff242a8127bd7a8dfe96693c3a0bb23f1a4708da769eb0d14aef1bebb1b",
+  "config": "0x3f16cd7c348358a6e0e2bcb2ae83497787d039a44334a1aa19ff0e12098ac36b",
+  "plan": "0x599668a8e3de4b047f8687f2857fcf03e0aca3c89962a1d05b331f0e1ff9cf8f",
+  "head": "0xc2e0f4d2f3598c1cbbec211fdc14eac4f2a025229678d0cbd8d534eee2ec7b34",
+  "sha256": {
+    "entries-20746.bin": "eec78dc808e9e29c23fe61c549ce8d3955e07e3bad39f89f0d6298137da9588c",
+    "states.json": "d3e263c66479ee89bf1c0326bf2a1777fb6aae207bf91b6be336a8ef9c68db6a",
+    "handover.json": "1ca1411a151300216db2b26c78e3e869364bcf4c075eb5f783ca6633f1f8cd35",
+    "blocks.bin": "334f0cafe64a2821e72dd848629752be39da804a5eed22ec8fa20216ba9ced20",
+    "rosters.json": "bea775d424787624263494ba5bf8ac2fe30f1caf137e86a7f30aace085bcc774",
+    "roster-20746.ce": "3e73016d627c04a168e3ef3c923f11ae4c6b84b347dd25a355d003d56be55d2f",
+    "profile.json": "24ebcf0a5c17fb879b731b81a48ae269e7f78812de5bbb01a84a0c581d667682",
+    "roster-20747.ce": "d03d057e95de3c423677a5e2d525325f5cd11c5c8f9a3c0f92fe2e5ae2f49791",
+    "old-participation.json": "5093ef563a3c556f0bca37caf3a44150983315e372c09ef6fd1aac7efebcf16a",
+    "entries-20747.bin": "fed572c06a4bd5ebaae3cb839c90697565296e353c4228f4c63e99f7da02f542",
+    "manifest.json": "ad521843f35e359dba220f2b77ce2856b34a5ba3f3bd63077f8df89eac372d1e"
+  },
+  "checkpoint": "0xb6a8deac2bf365d224ead5bf2d9ff321409365808b855aa9b34ec9e059769769",
+  "support": 3727487500,
+  "active": 4260864000,
+  "incoming": 4030384128
+}

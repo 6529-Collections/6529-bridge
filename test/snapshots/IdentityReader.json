@@ -1,0 +1,342 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "checkpoints_",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "network_",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "checkpoints",
+      "outputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "blockRoot",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "height",
+          "type": "uint64"
+        },
+        {
+          "internalType": "address",
+          "name": "wallet",
+          "type": "address"
+        },
+        {
+          "internalType": "uint8",
+          "name": "matter",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "category",
+          "type": "bytes32"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes",
+              "name": "binding",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "principal",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "rating",
+              "type": "bytes"
+            }
+          ],
+          "internalType": "struct IdentityReader.Proofs",
+          "name": "proofs",
+          "type": "tuple"
+        },
+        {
+          "internalType": "uint64",
+          "name": "maxAge",
+          "type": "uint64"
+        }
+      ],
+      "name": "current",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "height",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "sourceTime",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "principal",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bool",
+              "name": "bound",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "present",
+              "type": "bool"
+            },
+            {
+              "internalType": "int128",
+              "name": "total",
+              "type": "int128"
+            },
+            {
+              "internalType": "uint64",
+              "name": "count",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "ruleVersion",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "boundCycle",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "kind",
+              "type": "uint8"
+            }
+          ],
+          "internalType": "struct IdentityReader.Result",
+          "name": "result",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "blockRoot",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "height",
+          "type": "uint64"
+        },
+        {
+          "internalType": "address",
+          "name": "wallet",
+          "type": "address"
+        },
+        {
+          "internalType": "uint8",
+          "name": "matter",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "category",
+          "type": "bytes32"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes",
+              "name": "binding",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "principal",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "rating",
+              "type": "bytes"
+            }
+          ],
+          "internalType": "struct IdentityReader.Proofs",
+          "name": "proofs",
+          "type": "tuple"
+        }
+      ],
+      "name": "historical",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "height",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint64",
+              "name": "sourceTime",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "principal",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bool",
+              "name": "bound",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "present",
+              "type": "bool"
+            },
+            {
+              "internalType": "int128",
+              "name": "total",
+              "type": "int128"
+            },
+            {
+              "internalType": "uint64",
+              "name": "count",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "ruleVersion",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "boundCycle",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint8",
+              "name": "kind",
+              "type": "uint8"
+            }
+          ],
+          "internalType": "struct IdentityReader.Result",
+          "name": "result",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "network",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidRecord",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidScope",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "StaleSnapshot",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongBlock",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongKey",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongSnapshot",
+      "type": "error"
+    }
+  ],
+  "bytecode": {
+    "bytes": 5321,
+    "sha256": "b4ec818fe11311b52d262ed2a5846fecc414fe5eba761bfcccad18255b03cee9"
+  },
+  "deployedBytecode": {
+    "bytes": 5144,
+    "sha256": "49a7cacc74901da403cdb1496f82c7dc39863737fc704acd08f5aeb978df7701"
+  },
+  "storage": [],
+  "structs": {}
+}

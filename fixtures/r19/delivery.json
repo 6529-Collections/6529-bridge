@@ -1,0 +1,292 @@
+{
+  "tdh": [
+    {
+      "number": 94,
+      "gas": 758860,
+      "bytes": 19684,
+      "elapsed_us": 88483774,
+      "after_signing_us": 137761
+    },
+    {
+      "number": 102,
+      "gas": 758949,
+      "bytes": 19684,
+      "elapsed_us": 43565413,
+      "after_signing_us": 110490
+    },
+    {
+      "number": 110,
+      "gas": 759558,
+      "bytes": 19684,
+      "elapsed_us": 46821616,
+      "after_signing_us": 144127
+    },
+    {
+      "number": 118,
+      "gas": 762521,
+      "bytes": 19812,
+      "elapsed_us": 101332428,
+      "after_signing_us": 107363
+    },
+    {
+      "number": 126,
+      "gas": 762498,
+      "bytes": 19812,
+      "elapsed_us": 130483224,
+      "after_signing_us": 113806
+    },
+    {
+      "number": 134,
+      "gas": 762180,
+      "bytes": 19812,
+      "elapsed_us": 119495633,
+      "after_signing_us": 135748
+    },
+    {
+      "number": 142,
+      "gas": 762950,
+      "bytes": 19812,
+      "elapsed_us": 40040815,
+      "after_signing_us": 110500
+    },
+    {
+      "number": 150,
+      "gas": 762031,
+      "bytes": 19812,
+      "elapsed_us": 63193749,
+      "after_signing_us": 79862
+    }
+  ],
+  "tdh-native": [
+    {
+      "number": 168,
+      "gas": 761988,
+      "bytes": 19812,
+      "elapsed_us": 427992,
+      "after_signing_us": 96387
+    },
+    {
+      "number": 176,
+      "gas": 762317,
+      "bytes": 19812,
+      "elapsed_us": 370212,
+      "after_signing_us": 87903
+    },
+    {
+      "number": 184,
+      "gas": 762547,
+      "bytes": 19812,
+      "elapsed_us": 423079,
+      "after_signing_us": 90691
+    },
+    {
+      "number": 192,
+      "gas": 762181,
+      "bytes": 19812,
+      "elapsed_us": 381353,
+      "after_signing_us": 89142
+    },
+    {
+      "number": 200,
+      "gas": 762049,
+      "bytes": 19812,
+      "elapsed_us": 325953,
+      "after_signing_us": 90758
+    },
+    {
+      "number": 208,
+      "gas": 762241,
+      "bytes": 19812,
+      "elapsed_us": 352799,
+      "after_signing_us": 75648
+    },
+    {
+      "number": 216,
+      "gas": 762772,
+      "bytes": 19812,
+      "elapsed_us": 432621,
+      "after_signing_us": 88809
+    },
+    {
+      "number": 224,
+      "gas": 761886,
+      "bytes": 19812,
+      "elapsed_us": 340227,
+      "after_signing_us": 122725
+    }
+  ],
+  "daily": [
+    {
+      "number": 20749,
+      "gas": 806092,
+      "bytes": 15812,
+      "elapsed_us": 55707376,
+      "after_signing_us": 127508
+    },
+    {
+      "number": 20750,
+      "gas": 788982,
+      "bytes": 15812,
+      "elapsed_us": 56888694,
+      "after_signing_us": 143072
+    },
+    {
+      "number": 20751,
+      "gas": 789261,
+      "bytes": 15812,
+      "elapsed_us": 61784658,
+      "after_signing_us": 218970
+    },
+    {
+      "number": 20752,
+      "gas": 788896,
+      "bytes": 15812,
+      "elapsed_us": 46124141,
+      "after_signing_us": 89278
+    },
+    {
+      "number": 20753,
+      "gas": 789102,
+      "bytes": 15812,
+      "elapsed_us": 85596955,
+      "after_signing_us": 118817
+    },
+    {
+      "number": 20754,
+      "gas": 788989,
+      "bytes": 15812,
+      "elapsed_us": 59543144,
+      "after_signing_us": 114965
+    },
+    {
+      "number": 20755,
+      "gas": 789188,
+      "bytes": 15812,
+      "elapsed_us": 76662401,
+      "after_signing_us": 188042
+    },
+    {
+      "number": 20756,
+      "gas": 788924,
+      "bytes": 15812,
+      "elapsed_us": 132036457,
+      "after_signing_us": 89598
+    }
+  ],
+  "nic": [
+    {
+      "number": 194,
+      "gas": 765356,
+      "bytes": 19940,
+      "elapsed_us": 44268883,
+      "after_signing_us": 115912
+    },
+    {
+      "number": 202,
+      "gas": 765298,
+      "bytes": 19940,
+      "elapsed_us": 49590017,
+      "after_signing_us": 122239
+    },
+    {
+      "number": 210,
+      "gas": 765703,
+      "bytes": 19940,
+      "elapsed_us": 38174981,
+      "after_signing_us": 102397
+    },
+    {
+      "number": 218,
+      "gas": 765890,
+      "bytes": 19940,
+      "elapsed_us": 44234122,
+      "after_signing_us": 114089
+    },
+    {
+      "number": 226,
+      "gas": 765428,
+      "bytes": 19940,
+      "elapsed_us": 168005046,
+      "after_signing_us": 96122
+    },
+    {
+      "number": 234,
+      "gas": 765551,
+      "bytes": 19940,
+      "elapsed_us": 61850496,
+      "after_signing_us": 111085
+    },
+    {
+      "number": 242,
+      "gas": 765515,
+      "bytes": 19940,
+      "elapsed_us": 69329740,
+      "after_signing_us": 115673
+    },
+    {
+      "number": 250,
+      "gas": 766242,
+      "bytes": 19940,
+      "elapsed_us": 120473771,
+      "after_signing_us": 89087
+    }
+  ],
+  "nic-native": [
+    {
+      "number": 194,
+      "gas": 765291,
+      "bytes": 19940,
+      "elapsed_us": 450655,
+      "after_signing_us": 106071
+    },
+    {
+      "number": 202,
+      "gas": 765076,
+      "bytes": 19940,
+      "elapsed_us": 543569,
+      "after_signing_us": 126599
+    },
+    {
+      "number": 210,
+      "gas": 765284,
+      "bytes": 19940,
+      "elapsed_us": 429435,
+      "after_signing_us": 101703
+    },
+    {
+      "number": 218,
+      "gas": 765827,
+      "bytes": 19940,
+      "elapsed_us": 508995,
+      "after_signing_us": 111517
+    },
+    {
+      "number": 226,
+      "gas": 765470,
+      "bytes": 19940,
+      "elapsed_us": 628178,
+      "after_signing_us": 124478
+    },
+    {
+      "number": 234,
+      "gas": 765339,
+      "bytes": 19940,
+      "elapsed_us": 515563,
+      "after_signing_us": 111732
+    },
+    {
+      "number": 242,
+      "gas": 765429,
+      "bytes": 19940,
+      "elapsed_us": 466514,
+      "after_signing_us": 100973
+    },
+    {
+      "number": 250,
+      "gas": 765981,
+      "bytes": 19940,
+      "elapsed_us": 284213,
+      "after_signing_us": 120324
+    }
+  ]
+}

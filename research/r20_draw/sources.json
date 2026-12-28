@@ -1,0 +1,21 @@
+{
+  "foundry.toml": "e1d04366f729619f2617a0a503f8cac707f96a6843238e7fb749efae9b970161",
+  "research/r20_account_cost/AccountBinding.sol": "5707b41f0e9ba20f3156c82bd36d56c854da641e8d8bc8cc9c0d7d06a8d01fe1",
+  "research/r20_account_cost/PairProjection.sol": "202c79b980f01041019a60cdc55b6b98bb57caae9af64b4fbb6f039c9235cd03",
+  "research/r20_account_cost/__main__.py": "55c91fc7da248a25338dc015a0df664b2fece687398e3ef0b3f488ebd2b195ea",
+  "research/r20_account_cost/build.json": "d1995d78eb84b96eb805fe992aea2c2fa05391babe44f3ea0ed9bf676d4b09aa",
+  "research/r20_bindings/codec.py": "2a4219b1f8f168df1a98c4790195f4a71c6bed23d2cf297b262b6138855453ff",
+  "research/r20_list/archives.json": "d2aa332a77e99addcb8dacd240e8d022775e75196378dd87cf555e06b02869bb",
+  "research/r20_list/codec.py": "6ccedeedb90e66d026c2c3c5215e4f426597f954e67195cc636cf9cba8ab9138",
+  "research/r20_list/fixtures.py": "b93c63f0a32a29f5fd7c14fe1d181f5a4d981f45b53f7fd7fb13dce4c9de3791",
+  "research/r20_vote_only/__main__.py": "ccdd936b7fbb73afa81690877db3e34d9c6485517b588d281b90bd34c6bca467",
+  "research/r20_weights/IR20Roots.sol": "18d8ae100d20b5fcaf39e529e5c5fd43fcdd82156e9c73306b85fe82cd20e4a2",
+  "research/r20_weights/Projection.sol": "bb4e82718dab22e8a7e8196500d7de36cbe38a53fbee6ffa4ea5f00fd6dc49cc",
+  "research/r20_weights/R20LegacyWeights.sol": "9e97f7bdb3c9935eacd04ed97936546cb42f80c6658fdfc595a0ebeac008f01a",
+  "research/r20_weights/R20Weights.sol": "6066c66f3f50e9f5eb342aa186a8f87b31f28476829c1b42edc781486841b355",
+  "research/r20_weights/reference.json": "5aa5f062a74309fbb3dae3982db0b5db9d164fd12f955d45769c7a7a35047807",
+  "research/r20_weights/replay.py": "e9dd38de84398dfe2c47a79ddf07f1708bbc22b31b4484af913be8379e0b7925",
+  "test/r19/native/NativeRoster.sol": "6271ce2cfcbc45ba070cbcedec57bc270a8812cd16f1167f5c23986ae016cc37",
+  "tools/r19/daily_cost.py": "41b912ee176a679bcd495a0fbec72150a7c8882e78ddfe3357cd03eb69828201",
+  "tools/r19/shs_cost.py": "42906c29805697c61fbf090dab65c25d29b06ca5d96f9b398c5402c7a9dd4ef1"
+}

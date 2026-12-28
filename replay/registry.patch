@@ -1,0 +1,113 @@
+diff --git a/crates/chain-pq/authority/src/lib.rs b/crates/chain-pq/authority/src/lib.rs
+index cb90172..1c92650 100644
+--- a/crates/chain-pq/authority/src/lib.rs
++++ b/crates/chain-pq/authority/src/lib.rs
+@@ -334,4 +334,41 @@ impl Registry {
+         }
+         h.finalize().into()
+     }
++
++    /// Export the public bytes used by the local replay. Check the encoding
++    /// against the unmodified commitment before handing the bytes to a reader.
++    pub fn replay_preimage(&self) -> Vec<u8> {
++        fn keys(out: &mut Vec<u8>, k: &Keys) {
++            out.extend(k.root);
++            out.extend(k.control.unwrap_or_default());
++            out.extend(k.previous);
++            out.extend(k.sequence.to_be_bytes());
++            out.extend((k.validators.len() as u64).to_be_bytes());
++            for (id, pk) in &k.validators {
++                out.extend(id);
++                out.extend(pk);
++            }
++        }
++        let mut out = b"6529.PQAuthorityState.SLH-DSA-SHA2-128s.v1".to_vec();
++        out.extend(self.network);
++        out.extend(self.activation_day.to_be_bytes());
++        out.extend(self.day.to_be_bytes());
++        out.extend((self.accounts.len() as u64).to_be_bytes());
++        for (id, account) in &self.accounts {
++            out.extend(id);
++            out.extend(account.control_nonce.to_be_bytes());
++            keys(&mut out, &account.active);
++            out.push(u8::from(account.pending.is_some()));
++            if let Some(pending) = &account.pending {
++                keys(&mut out, pending);
++            }
++        }
++        out.extend((self.used.len() as u64).to_be_bytes());
++        for key in &self.used {
++            out.extend(key);
++        }
++        let check: B32 = Sha256::digest(&out).into();
++        assert_eq!(check, self.commitment());
++        out
++    }
+ }
+diff --git a/crates/chain-pq/examples/validator_replay.rs b/crates/chain-pq/examples/validator_replay.rs
+index 0234a24..1cec765 100644
+--- a/crates/chain-pq/examples/validator_replay.rs
++++ b/crates/chain-pq/examples/validator_replay.rs
+@@ -1,6 +1,7 @@
+ //! Run the same deterministic replay as the integration test.
+ //! With no arguments, open a local message at the final certified tip.
+ //! Pass one file of local call data to export every signed epoch.
++//! Optionally pass a directory for the public registry bytes.
+ 
+ #[path = "../tests/common/mod.rs"]
+ mod scenario;
+@@ -8,14 +9,15 @@ mod scenario;
+ fn main() {
+     let mut args = std::env::args_os().skip(1);
+     let output = if let Some(path) = args.next() {
+-        assert!(args.next().is_none(), "expected one fixture file");
++        let output = args.next().map(std::path::PathBuf::from);
++        assert!(args.next().is_none(), "expected a fixture and optional output directory");
+         let input = std::fs::read(path).unwrap();
+         let value: serde_json::Value = serde_json::from_slice(&input).unwrap();
+         let domain = chain_tx::hash::unhex32(value["domain"].as_str().unwrap()).unwrap();
+         let payloads = value["payloads"].as_array().unwrap();
+         assert_eq!(payloads.len(), 2);
+         let calls = payloads.iter().map(|x| chain_tx::hash::unhex(x.as_str().unwrap()).unwrap()).collect();
+-        scenario::replay(domain, calls, true)
++        scenario::replay(domain, calls, true, output.as_deref())
+     } else {
+         scenario::run()
+     };
+diff --git a/crates/chain-pq/tests/common/mod.rs b/crates/chain-pq/tests/common/mod.rs
+index 17be396..7cf11f1 100644
+--- a/crates/chain-pq/tests/common/mod.rs
++++ b/crates/chain-pq/tests/common/mod.rs
+@@ -53,7 +53,7 @@ fn grant(change: Change, root: &PrivateKey, key: &PrivateKey) -> SignedChange {
+ }
+ 
+ pub fn run() -> Value {
+-    replay([4; 32], vec![b"local decision".to_vec()], false)
++    replay([4; 32], vec![b"local decision".to_vec()], false, None)
+ }
+ 
+ fn roster_json(roster: &Roster) -> Vec<Value> {
+@@ -73,7 +73,7 @@ fn encoded(change: &SignedChange) -> String {
+     hex(&change.encode().unwrap())
+ }
+ 
+-pub fn replay(domain: B32, payloads: Vec<Vec<u8>>, export: bool) -> Value {
++pub fn replay(domain: B32, payloads: Vec<Vec<u8>>, export: bool, output: Option<&std::path::Path>) -> Value {
+     let locks = Locks::create();
+     let mut pins = BTreeMap::new();
+     let mut r = rules();
+@@ -337,6 +337,14 @@ pub fn replay(domain: B32, payloads: Vec<Vec<u8>>, export: bool) -> Value {
+                 })
+                 .collect();
+             let t = &proof.transition;
++            if let Some(dir) = output {
++                use std::io::Write;
++                let public = fork.registry().replay_preimage();
++                assert_eq!(fork.registry().commitment(), t.registry);
++                assert_eq!(public, replay.registry().replay_preimage());
++                let mut file = fs::File::create_new(dir.join(format!("registry-{i}.bin"))).unwrap();
++                file.write_all(&public).unwrap();
++            }
+             let tomorrow = match other.fixes.as_slice() {
+                 [fixed] => {
+                     let mut reg = fork.registry().clone();

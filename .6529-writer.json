@@ -1,0 +1,18 @@
+{
+  "writer": "0.10.2",
+  "default_voice": "technical",
+  "voices": {
+    "AGENTS.md": "developer",
+    "CONTRIBUTING.md": "developer",
+    "REVIEWING.md": "developer",
+    "SECURITY.md": "solidity",
+    "docs/**": "solidity",
+    "formal/**": "developer",
+    "tools/**": "developer"
+  },
+  "include": ["**/*.md"],
+  "false_claims": [
+    {"claim":"\\b(the bridge|6529-?bridge) (is|has been) (audited|formally verified|deployed|approved|live)\\b","why":"Tests cover selected properties of an experimental protocol."}
+  ],
+  "raise": ["false-claim"]
+}

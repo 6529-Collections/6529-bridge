@@ -1,0 +1,492 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract ConsumptionRegister",
+          "name": "closed",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "issuer",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint128",
+          "name": "supplyCap",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint16",
+              "name": "lineNumber",
+              "type": "uint16"
+            },
+            {
+              "internalType": "bytes",
+              "name": "contractProof",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "lineProof",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "ethLineProof",
+              "type": "bytes"
+            },
+            {
+              "internalType": "bytes",
+              "name": "registerProof",
+              "type": "bytes"
+            }
+          ],
+          "internalType": "struct BridgeAdmissions.Proof",
+          "name": "proof",
+          "type": "tuple"
+        }
+      ],
+      "name": "activate",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        }
+      ],
+      "name": "burnToReturn",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "cap",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        }
+      ],
+      "name": "destroy",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint64",
+              "name": "index",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint8",
+              "name": "issuerKind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "issuer",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "policyHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "line",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "seq",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint16",
+              "name": "kind",
+              "type": "uint16"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "dataHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "notBefore",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "noticeSec",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "origin",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "register",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct Outbox.Entry",
+          "name": "entry",
+          "type": "tuple"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "count",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            }
+          ],
+          "internalType": "struct Outbox.Proof",
+          "name": "proof",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes",
+          "name": "lineProof",
+          "type": "bytes"
+        },
+        {
+          "internalType": "uint64",
+          "name": "transferNumber",
+          "type": "uint64"
+        },
+        {
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        }
+      ],
+      "name": "execute",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "lineId",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "minimum",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextBurnBlock",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "register",
+      "outputs": [
+        {
+          "internalType": "contract ConsumptionRegister",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "sequence",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "token",
+      "outputs": [
+        {
+          "internalType": "contract GatewayToken",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalMinted",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint64",
+          "name": "seq",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "burnClass",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "recipientKind",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "recipient",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "Burned",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint8",
+          "name": "limit",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "value",
+          "type": "uint128"
+        }
+      ],
+      "name": "LimitSet",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "BelowMinimum",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "CapExceeded",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidLine",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidMint",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidRecord",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidSender",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "TooSoon",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unbacked",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongBlock",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongKey",
+      "type": "error"
+    }
+  ],
+  "bytecode": {
+    "bytes": 10772,
+    "sha256": "2323bcae7a257fee60ab5d1e4c75280d527373fd06b444c454edfbc7347f5717"
+  },
+  "deployedBytecode": {
+    "bytes": 9836,
+    "sha256": "38867bfae3ab5a7516d0a767c92f7a304b9b49aad9933a44b5219809f8968543"
+  },
+  "storage": [
+    [
+      "token",
+      "0",
+      0,
+      "contract GatewayToken",
+      "20"
+    ],
+    [
+      "totalMinted",
+      "1",
+      0,
+      "uint128",
+      "16"
+    ],
+    [
+      "sequence",
+      "1",
+      16,
+      "uint64",
+      "8"
+    ],
+    [
+      "nextBurnBlock",
+      "2",
+      0,
+      "uint256",
+      "32"
+    ],
+    [
+      "available",
+      "3",
+      0,
+      "uint256",
+      "32"
+    ],
+    [
+      "lastMint",
+      "4",
+      0,
+      "uint256",
+      "32"
+    ]
+  ],
+  "structs": {}
+}

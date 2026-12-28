@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.37;
+
+import {CacheBase} from "./CacheLink.t.sol";
+import {CompactLink as Link} from "./CompactLink.sol";
+import {CacheRoster as R} from "./CacheRoster.sol";
+import {CacheState} from "./CacheState.sol";
+import {NativeRoster as V} from "../native/NativeRoster.sol";
+
+/// Synthetic roster changes only. Base entries and points from authenticated
+/// trial lists. The production-free test chooses each expected day root.
+contract CacheRowsTest is CacheBase {
+    R.Day[2] internal slots;
+    mapping(uint32 => V.Day) private standard;
+    mapping(uint32 => bytes32) private authenticated;
+
+    function checkRows(uint32 day, V.Entry[] calldata q) private view {
+        R.Day storage c = R.get(slots, authenticated, day);
+        V.Day storage v = standard[day];
+        require(
+            c.day == day && c.root == v.root && c.w == v.w && c.x == v.x && c.f == v.f
+                && c.accountOrder == v.accountOrder
+        );
+        uint256 n = q.length;
+        require(
+            c.weights.length == n && c.ids.length == n && c.accounts.length == n && c.active.length == n
+                && c.first.length == n
+        );
+        for (uint256 i; i < n; ++i) {
+            bytes32 id = q[i].keyId;
+            require(c.ids[i] == v.ids[i] && c.ids[i] == id);
+            require(c.accounts[i] == v.accounts[i] && c.active[i] == v.active[i] && c.first[i] == v.first[i]);
+            require(c.weights[i] == v.weights[i] && keccak256(R.key(c, id)) == keccak256(v.keys[id]));
+            require(keccak256(R.pointAt(c, i)) == keccak256(v.keys[id]));
+        }
+        // Every four-word key outside the current list has been cleared.
+        for (uint256 i = n; i < 32; ++i) {
+            for (uint256 j; j < 4; ++j) {
+                require(c.keys[i][j] == 0);
+            }
+        }
+        for (uint64 i = 8; i < 16; ++i) {
+            bytes32 network = keccak256("test");
+            bytes32 mix = keccak256(abi.encode(day, i));
+            require(
+                keccak256(abi.encode(R.committee(c, network, i, mix)))
+                    == keccak256(abi.encode(V.committee(v, network, i, mix)))
+            );
+        }
+    }
+
+    function put(uint32 day, bytes32 root, V.Entry[] calldata baseline, R.Entry[] calldata current) external {
+        authenticated[day] = root;
+        V.install(standard[day], day, root, baseline);
+        R.install(slots[day % 2], day, root, current);
+        checkRows(day, baseline);
+    }
+
+    function read(uint32 day, bytes32 id) external view returns (bytes memory) {
+        return R.key(R.get(slots, authenticated, day), id);
+    }
+
+    function outOfRange(uint32 day, uint256 index) external view returns (bytes memory) {
+        return R.pointAt(R.get(slots, authenticated, day), index);
+    }
+
+    function proofList(V.Entry[] memory rows) private pure returns (R.Entry[] memory) {
+        return abi.decode(abi.encode(rows), (R.Entry[]));
+    }
+
+    function testReplacementByUnrelatedKeys() external {
+        (,, Link.Link[] memory t) =
+            load("r19/compact/turn", 0x6e853082af7d8e1173c471b37a891923e7c022a8601a0cee9d0a52a5e37c6639);
+        (,, Link.Link[] memory s) = load("shift", 0x162d33d0f4acc343cfb734bee57c02b200744770a32b0c505a8bf3b1ff1b8de8);
+        (,, Link.Link[] memory p) = load("proofnic", NIC);
+        // Lists from different profiles are compared as isolated install
+        // inputs only. No finality or link is inferred between profiles.
+        this.put(20753, t[0].selected.state.rosterRoot, t[0].current, proofList(t[0].current));
+        this.put(20754, t[0].selected.state.nextRosterRoot, t[0].successor, proofList(t[0].successor));
+        this.put(20755, s[0].selected.state.rosterRoot, s[0].current, proofList(s[0].current));
+        this.put(20756, s[0].selected.state.nextRosterRoot, s[0].successor, proofList(s[0].successor));
+        bytes32 retired = t[0].current[0].keyId;
+        rejectRead(20753, retired, R.BadRoster.selector);
+        rejectRead(20755, retired, R.WrongProposer.selector);
+        this.put(20757, p[10].selected.state.nextRosterRoot, p[10].successor, proofList(p[10].successor));
+        this.put(20758, p[11].selected.state.nextRosterRoot, p[11].successor, proofList(p[11].successor));
+        rejectRead(20756, s[0].successor[1].keyId, R.BadRoster.selector);
+        rejectRead(20758, s[0].successor[1].keyId, R.WrongProposer.selector);
+        authenticated[20758] ^= bytes32(uint256(1));
+        rejectRead(20758, p[11].successor[1].keyId, R.BadRoster.selector);
+    }
+
+    function rejectRead(uint32 day, bytes32 key, bytes4 selector) private view {
+        (bool success, bytes memory reason) = address(this).staticcall(abi.encodeCall(this.read, (day, key)));
+        require(!success && bytes4(reason) == selector);
+    }
+
+    // Independent recomputation for the synthetic reindexed list.
+    function syntheticRoot(uint32 day, V.Entry[] memory rows) private pure returns (bytes32) {
+        uint256 n = rows.length;
+        bytes32[] memory leaves = new bytes32[](n);
+        uint64[] memory weights = new uint64[](n);
+        uint64 active;
+        uint64 first;
+        for (uint256 i; i < n; ++i) {
+            V.Entry memory r = rows[i];
+            leaves[i] =
+                keccak256(
+                abi.encode(keccak256("6529.ChainRosterLeaf.v1"), r.keyId, r.account, r.weight, r.first, r.active)
+            );
+            weights[i] = r.weight;
+            if (r.active) active += r.weight;
+            if (r.first) first += r.weight;
+        }
+        for (uint256 stride = 1; stride < n; stride *= 2) {
+            for (uint256 j = 0; j + stride < n; j += stride * 2) {
+                leaves[j] = keccak256(
+                    abi.encode(
+                        keccak256("6529.MerkleSumNode.v1"),
+                        leaves[j],
+                        weights[j],
+                        leaves[j + stride],
+                        weights[j + stride]
+                    )
+                );
+                weights[j] += weights[j + stride];
+            }
+        }
+        return keccak256(abi.encode(keccak256("6529.ChainRosterRoot.v1"), day, n, leaves[0], weights[0], active, first));
+    }
+
+    function testMiddleRetirementReweightAndRegrowth() external {
+        (,, Link.Link[] memory p) = load("proofnic", NIC);
+        V.Entry[] memory old = p[0].current;
+        V.Entry[] memory keep = p[0].successor;
+        this.put(20746, p[0].selected.state.rosterRoot, old, proofList(old));
+        this.put(20747, p[0].selected.state.nextRosterRoot, keep, proofList(keep));
+        V.Entry[] memory fewer = new V.Entry[](5);
+        for (uint256 i; i < 5; ++i) {
+            fewer[i] = old[i < 2 ? i : i + 1];
+        }
+        fewer[3].weight += 10;
+        fewer[1].active = false;
+        fewer[1].first = true;
+        this.put(20748, syntheticRoot(20748, fewer), fewer, proofList(fewer));
+        require(CacheState.project(slots[1], slots[0], (1 << 2) | (1 << 3) | (1 << 5)) == ((1 << 2) | (1 << 4)));
+        rejectRead(20748, old[2].keyId, R.WrongProposer.selector);
+        (bool ok, bytes memory reason) = address(this).staticcall(abi.encodeCall(this.outOfRange, (20748, 5)));
+        require(!ok && bytes4(reason) == R.WrongRoster.selector);
+        this.put(20749, syntheticRoot(20749, fewer), fewer, proofList(fewer));
+        this.put(20750, syntheticRoot(20750, keep), keep, proofList(keep));
+        require(CacheState.project(slots[1], slots[0], (1 << 2) | (1 << 4)) == ((1 << 3) | (1 << 5)));
+        require(this.read(20750, old[2].keyId).length == 128);
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "research/r20_medium/__main__.py": "76b0fb56aa54b932eccd57ad1ba04456d9a6d8b1e1e8f03aad82b66be5342f5c",
+  "research/r20_reuse/membership.py": "0496e851b55b5a12e75f2e27dc5cf8da6d70be887af854015820886038cb762d",
+  "research/r20_turn64/__main__.py": "f0720e2bf38c7274b9c2dce09c129ba56d06c71de141ffd7c40b33f6fee18325",
+  "research/r20_turn64/build.py": "2929f43a8b420d5a4e45ec17e56410eb3d7e0c95d5ecd763f5dc7b4c2ee25ad0",
+  "research/r20_turn64/pins.json": "106dee03b39b7c8ceeffb45be8ec0a5e06a601671b58053b25b8247184007d22",
+  "research/r20_turn64/replay.py": "e290ef782df1b46a50c6d4f4cb4a4520031c5874470229b0fd280b18a20a8d76",
+  "research/r20_turn64/source.py": "063590ad266cfe9a277c3e261f8a87aaf43f3a879aa1afab24bf01bb6e6ee948",
+  "research/r20_turn64/sources.json": "e4bf27b8e1067f404fc23a7d80d022bf905b1f899229a3025cf89790e0fc0fe0"
+}

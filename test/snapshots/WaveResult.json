@@ -1,0 +1,302 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "source",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "networkId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "waveId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "line",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "register",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "checkpoints",
+      "outputs": [
+        {
+          "internalType": "contract ICheckpoints",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "exportLine",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "network",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "openRegister",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "decisionId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "dMs",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "outcomeHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes",
+          "name": "winnersCE",
+          "type": "bytes"
+        },
+        {
+          "components": [
+            {
+              "internalType": "uint64",
+              "name": "index",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint8",
+              "name": "issuerKind",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "issuer",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "policyHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "line",
+              "type": "address"
+            },
+            {
+              "internalType": "uint64",
+              "name": "seq",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint16",
+              "name": "kind",
+              "type": "uint16"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "dataHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "notBefore",
+              "type": "uint64"
+            },
+            {
+              "internalType": "uint32",
+              "name": "noticeSec",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "origin",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "register",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct Outbox.Entry",
+          "name": "e",
+          "type": "tuple"
+        },
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "count",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32[]",
+              "name": "siblings",
+              "type": "bytes32[]"
+            }
+          ],
+          "internalType": "struct Outbox.Proof",
+          "name": "proof",
+          "type": "tuple"
+        }
+      ],
+      "name": "read",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "blockRoot",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint64",
+              "name": "height",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "resultId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "outcomeHash",
+              "type": "bytes32"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "bytes32",
+                  "name": "entryId",
+                  "type": "bytes32"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "rank",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int128",
+                  "name": "score",
+                  "type": "int128"
+                }
+              ],
+              "internalType": "struct WaveResult.Winner[]",
+              "name": "winners",
+              "type": "tuple[]"
+            }
+          ],
+          "internalType": "struct WaveResult.Observation",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "wave",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidCount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProof",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidScope",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidWinners",
+      "type": "error"
+    }
+  ],
+  "bytecode": {
+    "bytes": 4097,
+    "sha256": "a1a27e098f0c6b6a24c74f53b58793e22f86a5b89b8f67b28be35bd7320df70f"
+  },
+  "deployedBytecode": {
+    "bytes": 3691,
+    "sha256": "383725d760a657f94c952d1302cc8424214910c46a38424ebcb4b2969f924d32"
+  },
+  "storage": [],
+  "structs": {}
+}

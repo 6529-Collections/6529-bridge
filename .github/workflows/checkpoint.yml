@@ -1,0 +1,110 @@
+name: Checkpoint checks
+on:
+  pull_request:
+    paths:
+      - 'research/indexed/**'
+      - 'research/paid_relay/**'
+      - 'ethproof/**'
+      - 'tools/bridge_demo.py'
+      - 'tools/test_bridge_demo.py'
+      - 'test/r19/**'
+      - 'src/**'
+      - 'requirements-ci.lock'
+      - '.github/workflows/checkpoint.yml'
+  push:
+    branches: [main]
+  schedule:
+    - cron: '22 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: checkpoint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Checkpoint state and publication / ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [choice, cached]
+    env:
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf
+        with:
+          version: v1.7.1
+      - run: 'python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.lock'
+      - name: Install pinned compilers
+        run: |
+          mkdir -p work/compilers/src
+          cp research/indexed/P128Field.sol work/compilers/src/
+          for version in 0.8.30 0.8.37; do
+            forge build --root work/compilers --use "$version"
+          done
+      - run: python -B -m unittest research.indexed.test_publication_mutation
+      - name: Test replay, observation and mapping
+        run: >-
+          python -B -m unittest research.indexed.test_read_paths research.indexed.test_plan
+          research.indexed.test_trace_runtime research.indexed.test_source_coverage
+          research.indexed.test_replay_local research.indexed.test_conformance
+          research.indexed.test_archive
+          research.paid_relay.test_proving_cost
+          research.paid_relay.test_native_market research.paid_relay.test_emissions
+          research.paid_relay.test_latency research.paid_relay.test_budget
+          research.paid_relay.test_settled research.paid_relay.test_bonded
+          research.paid_relay.test_pack20 research.paid_relay.test_timing20
+          research.paid_relay.test_earlier21 research.paid_relay.test_repeat21
+      - name: Check scheduled and accelerated publication against the Keccak verifier
+        run: |
+          python -B -m research.paid_relay.cycle "$PROFILE" > "$RUNNER_TEMP/cycle-$PROFILE.json"
+          python -B -m research.paid_relay.budget > "$RUNNER_TEMP/budget-$PROFILE.json"
+      - name: Verify native payout evidence and integrated gas
+        run: |
+          if [ "$PROFILE" = cached ]; then
+            python -B -m research.paid_relay.native_pair "$RUNNER_TEMP/separate.json"
+            python -B -m research.paid_relay.native_pair "$RUNNER_TEMP/integrated.json" --integrated
+            python -B -m research.paid_relay.payout_check "$RUNNER_TEMP/separate.json" "$RUNNER_TEMP/integrated.json"
+          else
+            python -B -m research.paid_relay.combined "$PROFILE"
+          fi
+      - name: Settle five isolated checkpoints against simulated finality
+        if: matrix.profile == 'cached'
+        run: |
+          python -B -m research.paid_relay.native_pair "$RUNNER_TEMP/grid.json" --integrated --grid
+          python -B -m research.paid_relay.settled "$RUNNER_TEMP/grid.json"
+          python -B -m research.paid_relay.combined cached --tuned
+          python -B -m research.paid_relay.time19
+          python -B -m research.paid_relay.wire19
+          python -B -m research.paid_relay.bond_run --compact
+      - name: Restore and pay for the timed checkpoint on local Prague
+        if: matrix.profile == 'cached'
+        run: |
+          python -B -m research.paid_relay.timing20
+          python -B -m research.paid_relay.pack20
+          python -B -m research.paid_relay.clock20
+          python -B -m research.paid_relay.timing21
+          python -B -m research.paid_relay.atomic21
+      - name: Enforce per-module Keccak coverage on actual proof replays
+        run: python -B -m research.indexed.source_coverage "$PROFILE" --output "work/coverage-$PROFILE.json"
+      - run: python -B -m unittest tools.test_bridge_demo
+      - run: python -B tools/bridge_demo.py --profile "$PROFILE" --json
+      - name: Check application answers across both archives
+        run: python -B -m research.indexed.archive "$PROFILE"
+      - name: Exercise competing relays, expiry boundaries and rollback
+        run: python -B -m research.indexed.state_machine "$PROFILE" --seed 0x6529
+      - name: Vary transaction order with a replayable nightly seed
+        if: github.event_name == 'schedule'
+        run: python -B -m research.indexed.state_machine "$PROFILE" --seed "$GITHUB_RUN_ID" --runs 8
+      - name: Check mutations to published state and events
+        run: python -B -m research.indexed.publication_mutation "$PROFILE"

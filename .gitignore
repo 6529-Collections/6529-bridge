@@ -1,0 +1,15 @@
+work/
+out/
+cache/
+!research/cache/
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+broadcast/
+*.pem
+*.key
+*.pfx
+*.log
+node_modules/
+target/

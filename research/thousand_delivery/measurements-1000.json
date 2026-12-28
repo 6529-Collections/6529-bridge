@@ -1,0 +1,713 @@
+[
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0xad720a5cd5c97d2559cbbe210b1da2eb18c62c31b08b45cb58b2ce9865caa3f7",
+    "companionSha256": null,
+    "duplicateGas": 3987530,
+    "handoff": {
+      "after": 19,
+      "calls": 18,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "2f012cf7dc717c0ce452af17f2599ba12dfb9a5c9f5ad8e460509e0e638a7107",
+      "offset": 42,
+      "replacement": 2,
+      "size": 42,
+      "stopped": 1,
+      "tailSha256": "ab426742457ae4ad0556696469f25bdf01f7b4eb0b7353cfa11ae671f861817d"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923389,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23083894,
+        "inputBytes": 137544
+      },
+      "maxBytes": 106372,
+      "maxGas": 4056070,
+      "prefix": {
+        "calls": 92,
+        "gas": 736372506,
+        "inputBytes": 1263895
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 10822707,
+        "inputBytes": 48690
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 55014324,
+        "inputBytes": 1383540
+      },
+      "update": {
+        "calls": 37,
+        "gas": 131684414,
+        "inputBytes": 2986996
+      },
+      "voting": {
+        "calls": 27,
+        "gas": 108600520,
+        "inputBytes": 2849452
+      }
+    },
+    "omitted": 0,
+    "profile": 8,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 42,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "f3e0aa0c30f4dbd12790566b7e3d3c22f0302bf0208bb6febaa40570b7c20e30",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 112921030,
+    "voteCallsAtFloor": 27,
+    "voteFloor": 108600520,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  },
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0xad720a5cd5c97d2559cbbe210b1da2eb18c62c31b08b45cb58b2ce9865caa3f7",
+    "companionSha256": null,
+    "duplicateGas": 2894030,
+    "handoff": {
+      "after": 23,
+      "calls": 19,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "55c39ed845aec2f9427ae1d9e5f429268e1fd348fdab0bb9910e26f0047221f5",
+      "offset": 32,
+      "replacement": 2,
+      "size": 48,
+      "stopped": 1,
+      "tailSha256": "d40d4b39edb2852344af4f6736693e40f1595c2beffba63b29c24d044dafbd28"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923389,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23083894,
+        "inputBytes": 137544
+      },
+      "maxBytes": 120388,
+      "maxGas": 4601140,
+      "prefix": {
+        "calls": 92,
+        "gas": 736372506,
+        "inputBytes": 1263895
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 10822707,
+        "inputBytes": 48690
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 42982734,
+        "inputBytes": 1075188
+      },
+      "update": {
+        "calls": 42,
+        "gas": 132881069,
+        "inputBytes": 3028232
+      },
+      "voting": {
+        "calls": 32,
+        "gas": 109797175,
+        "inputBytes": 2890688
+      }
+    },
+    "omitted": 0,
+    "profile": 8,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 32,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "46f0f55408621fde5f20afb795bf5ba3801cd762a4ad8d7d72cd9900f065edeb",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 114045290,
+    "voteCallsAtFloor": 31,
+    "voteFloor": 109724780,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  },
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0xad720a5cd5c97d2559cbbe210b1da2eb18c62c31b08b45cb58b2ce9865caa3f7",
+    "companionSha256": null,
+    "duplicateGas": 2894030,
+    "handoff": {
+      "after": 19,
+      "calls": 23,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "cc786116ed2d549d3c0bd32988eee8feeea6ed0c9b5d6b8b29c1acae1f2d307e",
+      "offset": 48,
+      "replacement": 1,
+      "size": 32,
+      "stopped": 2,
+      "tailSha256": "c5320c9d09f428aad26ac79955fb63e5cb6d67d137f7503c59de8221a1cad9f6"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923389,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23083894,
+        "inputBytes": 137544
+      },
+      "maxBytes": 120388,
+      "maxGas": 4601440,
+      "prefix": {
+        "calls": 92,
+        "gas": 736372506,
+        "inputBytes": 1263895
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 10822707,
+        "inputBytes": 48690
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 51724554,
+        "inputBytes": 1299444
+      },
+      "update": {
+        "calls": 42,
+        "gas": 132882831,
+        "inputBytes": 3028296
+      },
+      "voting": {
+        "calls": 32,
+        "gas": 109798937,
+        "inputBytes": 2890752
+      }
+    },
+    "omitted": 0,
+    "profile": 8,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 48,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "6bc6a8f7e76b45cfc1a20a600207ab39480bcd43d2a7b551b188c8069b9e1313",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 114046560,
+    "voteCallsAtFloor": 31,
+    "voteFloor": 109726050,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  },
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0xad720a5cd5c97d2559cbbe210b1da2eb18c62c31b08b45cb58b2ce9865caa3f7",
+    "companionSha256": null,
+    "duplicateGas": 2894030,
+    "handoff": {
+      "after": 23,
+      "calls": 23,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "5100c138f54d596105fbd9950324788cc1538602e68da480ce9a5d24c9d9bedd",
+      "offset": 32,
+      "replacement": 2,
+      "size": 32,
+      "stopped": 1,
+      "tailSha256": "dc0366cc67d4522a57e03fd848e1fa86644475e2a380b7c42d01018cd3c2c1ef"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923389,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23083894,
+        "inputBytes": 137544
+      },
+      "maxBytes": 83012,
+      "maxGas": 3144320,
+      "prefix": {
+        "calls": 92,
+        "gas": 736372506,
+        "inputBytes": 1263895
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 10822707,
+        "inputBytes": 48690
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 42982734,
+        "inputBytes": 1075188
+      },
+      "update": {
+        "calls": 46,
+        "gas": 133728454,
+        "inputBytes": 3061272
+      },
+      "voting": {
+        "calls": 36,
+        "gas": 110644560,
+        "inputBytes": 2923728
+      }
+    },
+    "omitted": 0,
+    "profile": 8,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 32,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "7a86170bf513c820bfc2900836f5dc247756cae0d31d72663c93c8d8bb3745e1",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 114965070,
+    "voteCallsAtFloor": 36,
+    "voteFloor": 110644560,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  },
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0x06a838fba016ae61a4969fd945aad650d39807a86f6bc6ce645e85affe95b75a",
+    "companionSha256": "c44917e885ff357e38e73b4258f92436c5660d5ff9b9d0a928d120a4d84920f8",
+    "duplicateGas": 3987530,
+    "handoff": {
+      "after": 19,
+      "calls": 18,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "2f012cf7dc717c0ce452af17f2599ba12dfb9a5c9f5ad8e460509e0e638a7107",
+      "offset": 42,
+      "replacement": 2,
+      "size": 42,
+      "stopped": 1,
+      "tailSha256": "ab426742457ae4ad0556696469f25bdf01f7b4eb0b7353cfa11ae671f861817d"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923423,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23082833,
+        "inputBytes": 137544
+      },
+      "maxBytes": 106372,
+      "maxGas": 4056070,
+      "prefix": {
+        "calls": 21,
+        "gas": 149811862,
+        "inputBytes": 542817
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 10822499,
+        "inputBytes": 48690
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 55014043,
+        "inputBytes": 1383540
+      },
+      "update": {
+        "calls": 37,
+        "gas": 131683353,
+        "inputBytes": 2986996
+      },
+      "voting": {
+        "calls": 27,
+        "gas": 108600520,
+        "inputBytes": 2849452
+      }
+    },
+    "omitted": 0,
+    "profile": 8,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 42,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "f3e0aa0c30f4dbd12790566b7e3d3c22f0302bf0208bb6febaa40570b7c20e30",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 112921030,
+    "voteCallsAtFloor": 27,
+    "voteFloor": 108600520,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  },
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0xaddb540166bdebbe37bb4632982007e1030188eeec330f6e4f496d3ffa10a3b3",
+    "companionSha256": null,
+    "duplicateGas": 2670490,
+    "handoff": {
+      "after": 23,
+      "calls": 23,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "860df651636d698d126f5c2570d6b6b13afa71677e72bd8c652c893740a70955",
+      "offset": 32,
+      "replacement": 2,
+      "size": 32,
+      "stopped": 1,
+      "tailSha256": "c01290510dca1e18514b93c99542d80b252741f88e19232887a0801dfacd9198"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923389,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23149867,
+        "inputBytes": 137544
+      },
+      "maxBytes": 72836,
+      "maxGas": 2919350,
+      "prefix": {
+        "calls": 92,
+        "gas": 736372506,
+        "inputBytes": 1263895
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 11033670,
+        "inputBytes": 49664
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 40608809,
+        "inputBytes": 957140
+      },
+      "update": {
+        "calls": 46,
+        "gas": 125781847,
+        "inputBytes": 2697272
+      },
+      "voting": {
+        "calls": 36,
+        "gas": 102631980,
+        "inputBytes": 2559728
+      }
+    },
+    "omitted": 0,
+    "profile": 12,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 32,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "c730d9eecf9f2484aaa9df346dc11dd3fd0b5f30b8a068d0a0b5e2c5006599f8",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 106875200,
+    "voteCallsAtFloor": 35,
+    "voteFloor": 102554690,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  },
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0xaddb540166bdebbe37bb4632982007e1030188eeec330f6e4f496d3ffa10a3b3",
+    "companionSha256": null,
+    "duplicateGas": 2670490,
+    "handoff": {
+      "after": 23,
+      "calls": 23,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "860df651636d698d126f5c2570d6b6b13afa71677e72bd8c652c893740a70955",
+      "offset": 32,
+      "replacement": 1,
+      "size": 32,
+      "stopped": 2,
+      "tailSha256": "c01290510dca1e18514b93c99542d80b252741f88e19232887a0801dfacd9198"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923389,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23149867,
+        "inputBytes": 137544
+      },
+      "maxBytes": 72836,
+      "maxGas": 2919350,
+      "prefix": {
+        "calls": 92,
+        "gas": 736372506,
+        "inputBytes": 1263895
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 11033670,
+        "inputBytes": 49664
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 40608809,
+        "inputBytes": 957140
+      },
+      "update": {
+        "calls": 46,
+        "gas": 125781847,
+        "inputBytes": 2697272
+      },
+      "voting": {
+        "calls": 36,
+        "gas": 102631980,
+        "inputBytes": 2559728
+      }
+    },
+    "omitted": 0,
+    "profile": 12,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 32,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "c730d9eecf9f2484aaa9df346dc11dd3fd0b5f30b8a068d0a0b5e2c5006599f8",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 106875200,
+    "voteCallsAtFloor": 35,
+    "voteFloor": 102554690,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  },
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0xe09bdc88acfa43630a908486791ee8a85da38835503d3cc81f42475f376bb916",
+    "companionSha256": "c44917e885ff357e38e73b4258f92436c5660d5ff9b9d0a928d120a4d84920f8",
+    "duplicateGas": 2670490,
+    "handoff": {
+      "after": 23,
+      "calls": 23,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "860df651636d698d126f5c2570d6b6b13afa71677e72bd8c652c893740a70955",
+      "offset": 32,
+      "replacement": 2,
+      "size": 32,
+      "stopped": 1,
+      "tailSha256": "c01290510dca1e18514b93c99542d80b252741f88e19232887a0801dfacd9198"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923423,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23148806,
+        "inputBytes": 137544
+      },
+      "maxBytes": 72836,
+      "maxGas": 2919350,
+      "prefix": {
+        "calls": 21,
+        "gas": 149811862,
+        "inputBytes": 542817
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 11033462,
+        "inputBytes": 49664
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 40608267,
+        "inputBytes": 957140
+      },
+      "update": {
+        "calls": 46,
+        "gas": 125780699,
+        "inputBytes": 2697272
+      },
+      "voting": {
+        "calls": 36,
+        "gas": 102631893,
+        "inputBytes": 2559728
+      }
+    },
+    "omitted": 0,
+    "profile": 12,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 32,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "c730d9eecf9f2484aaa9df346dc11dd3fd0b5f30b8a068d0a0b5e2c5006599f8",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 106875200,
+    "voteCallsAtFloor": 35,
+    "voteFloor": 102554690,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  },
+  {
+    "absentWeight": 200001,
+    "bootstrap": "0xe09bdc88acfa43630a908486791ee8a85da38835503d3cc81f42475f376bb916",
+    "companionSha256": "c44917e885ff357e38e73b4258f92436c5660d5ff9b9d0a928d120a4d84920f8",
+    "duplicateGas": 2670490,
+    "handoff": {
+      "after": 23,
+      "calls": 23,
+      "head": "0xf706368698a8d1d91742dd1bbd4198fdbdc06d6875c8f7a84f36385f799218f8",
+      "nextSha256": "860df651636d698d126f5c2570d6b6b13afa71677e72bd8c652c893740a70955",
+      "offset": 32,
+      "replacement": 1,
+      "size": 32,
+      "stopped": 2,
+      "tailSha256": "c01290510dca1e18514b93c99542d80b252741f88e19232887a0801dfacd9198"
+    },
+    "late": {
+      "312": 31332894,
+      "320": 30720420
+    },
+    "linkSha256": "d408f00935d91fec3a678d1a0881a1ce18c80e58f985c65fe42573f8491a8e28",
+    "manifest": "0x5f7d37a8b1812e1a5aaaaed06733f189bf01bffbd42c05ecfaff73f882eb246e",
+    "metrics": {
+      "enrollment": {
+        "calls": 12,
+        "gas": 117923423,
+        "inputBytes": 266952
+      },
+      "frames": {
+        "calls": 10,
+        "gas": 23148806,
+        "inputBytes": 137544
+      },
+      "maxBytes": 72836,
+      "maxGas": 2919350,
+      "prefix": {
+        "calls": 21,
+        "gas": 149811862,
+        "inputBytes": 542817
+      },
+      "reader": {
+        "calls": 3,
+        "gas": 11033462,
+        "inputBytes": 49664
+      },
+      "refusals": {
+        "calls": 21,
+        "gas": 40608267,
+        "inputBytes": 957140
+      },
+      "update": {
+        "calls": 46,
+        "gas": 125780699,
+        "inputBytes": 2697272
+      },
+      "voting": {
+        "calls": 36,
+        "gas": 102631893,
+        "inputBytes": 2559728
+      }
+    },
+    "omitted": 0,
+    "profile": 12,
+    "seats": 1000,
+    "selected": "0xfa8f76a42fa23f518321455b595e1b15275cdb9189180052ac123be977ad77ef",
+    "signatures": 1142,
+    "size": 32,
+    "state": "0xf9bcd9965fda4f8c354de8db9ed926d9c8e7ffc8a87aec50762738e381b1a6ef",
+    "successfulInputSha256": "c730d9eecf9f2484aaa9df346dc11dd3fd0b5f30b8a068d0a0b5e2c5006599f8",
+    "target": "0x0f98f441c7e68c20e4c8ffb9dd3d2dc0602a356b5a7732c538c7fa5547560c67",
+    "updateFloor": 106875200,
+    "voteCallsAtFloor": 35,
+    "voteFloor": 102554690,
+    "weights": {
+      "37": 254872500,
+      "38": 223339605,
+      "39": 224152080
+    }
+  }
+]
