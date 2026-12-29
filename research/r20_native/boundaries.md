@@ -41,6 +41,8 @@ node --test test/set-record.test.mjs
 cd ..
 ```
 
+The [summary test](test_boundaries.py) restores the recorded rows for both switches at each cut. It requires the fixing checkpoint, the old roster's finality observation and the last pre-activation tally. It drops each row separately and checks that the first successor block cannot supply the missing evidence. A slot with a different height falls outside this gapless fixture. The test assumes the recorded roster and checks timing only.
+
 The additional checks require the original sealed synthetic histories. These archives are absent from the checkout. Set `ACTION_ARCHIVE` and `TURN_ARCHIVE` to the directories matching the respective receipts. The commands use existing frames and generate no new signatures.
 
 ```sh

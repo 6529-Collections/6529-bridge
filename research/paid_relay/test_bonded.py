@@ -105,6 +105,25 @@ class BondTests(unittest.TestCase):
             self.assertNotIn(PENALTY, a.ledger.balances)
             self.assertRaises(ValueError, a.missed_selection)
 
+    def test_missed_selection_refunds_only_the_selected_pool(self):
+        for with_bid in (False, True):
+            ledger = BondedLedger(TARGET.route, {WIN: BOND, OTHER: 1, **USERS})
+            ledger.at(SOURCE + 7200)
+            for owner, deposit in USERS.items():
+                ledger.request(owner, 0, TARGET.height, SOURCE + 9600, deposit)
+            ledger.request(OTHER, 0, TARGET.height + 1, SOURCE + 9600, 1)
+            sale = Auction(ledger, TARGET, SOURCE + 9599, ledger.now + 60, False)
+            if with_bid:
+                sale.bid(Offer(WIN, 2, 2, sale.deadline))
+            ledger.at(sale.choice + 1)
+            sale.missed_selection()
+            self.assertRaises(ValueError, sale.missed_selection)
+            self.assertEqual({k: ledger.balances[k] for k in USERS}, USERS)
+            self.assertEqual((ledger.balances[WIN], ledger.balances[OTHER]), (BOND, 0))
+            self.assertEqual(list(ledger.requests), [(OTHER, 0)])
+            self.assertIsNone(ledger.job)
+            ledger.audit()
+
     def test_no_bound_output_returns_every_deposit(self):
         for window in (True, False):
             a = start("accelerated", WIN, windowed=window)

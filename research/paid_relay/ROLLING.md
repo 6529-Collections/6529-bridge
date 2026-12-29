@@ -55,11 +55,35 @@ Fresh day-zero issuance at 0.10% covers six returning updates through 7.906 gwei
 
 The last column carries the unused midnight balance into subsequent days. These are separate simulations of the original daily policy, each starting empty. Under Prague rules the [cached route](NETWORK.md) costs 5,535,452 gas and 8,072 billed seconds. Its column measures funding alone.
 
+## Competition for one reward
+
+The [sensitivity model](sensitivity.py) uses the returning proof, 16 pages, a 4,617-second compute bill at $5.542 per hour, ETH at $3,000 and $6529 at $0.10. It adds a 20% markup to compute, Ethereum gas and one native storage submission costing 0.8749376 $6529. The 03:20 opening has 40 prior slots and 1,246.582777777777777777 $6529 available at 10 basis points with an empty reserve.
+
+The successful submission and the duplicate each consumed 4,956,290 gas in this receipt. Only one relayer earns a reward. If entrants have equal chances of winning, a bid that covers the expected cost of competing includes all mined attempts. Transactions that never reach a block cost no gas.
+
+| Mined attempts per checkpoint | Total bid at 1 gwei, in $6529 | Maximum gas price at the first opening, in wei |
+| ---: | ---: | ---: |
+| 1 | 264.77 | 6,502,631,967 |
+| 2 | 443.19 | 3,251,315,983 |
+| 3 | 621.62 | 2,167,543,989 |
+| 5 | 978.47 | 1,300,526,393 |
+
+At 1 gwei, four successful submissions cost the winner 0.019825160 ETH. A second relayer that lands one duplicate spends 0.004956290 ETH and earns zero. The [two-day test](test_rolling.py) accounts for four native payouts, one missed deadline, two cleanup payments and reuse of the returned reserve. Three storage submissions and one receipt submission leave the successful relayer 716.43776 $6529 before Ethereum costs. The prover earns 797 $6529 after one forfeited bond. Two people who submit the [cleanup proofs](BONDED.md) separately earn 0.3840352 $6529 between them after fees. One wallet that submits both earns 0.4029152 $6529.
+
+The initial allowance shrinks as issuance decays. At 5 gwei with one mined attempt, the minimum share for the first opening rises from 8 basis points on day zero to 16 on day 1,461 and 2,010 on day 11,688. These estimates assume full blocks, constant token prices and zero carry. They exclude installation and say nothing about how often duplicates land.
+
+## Work before the auction
+
+The returning run measured 4,616.276 seconds through packing. Its [job graph](proving_jobs.json) contains 280 jobs for slots 321 through 327 that depend only on jobs within the same slot. The model releases each group on arrival, assigns ready jobs to two four-thread workers and runs the final seven jobs on eight threads. It uses measured job durations through local checks. It charges the recorded input and packing time after slot 328 and omits launch delays between jobs.
+
+The model estimates 2,848.364 seconds after slot 328. A bidder incurs 3,509.005 worker-seconds before that slot and risks losing the auction. The estimate assumes the bidder has the required inputs when each slot arrives. At $5.542 per hour, renting the whole machine continuously costs $3.23 before slot 328 and $7.62 in total. The measured run started with all inputs available and cost an estimated $7.11 at the same rate. A bidder can wait until selection and avoid the advance cost.
+
 ## Reproduce
 
 Run these commands from the repository root with the [bridge dependencies](../../docs/testing.md).
 
 ```sh
 python -B -m research.paid_relay.lifetime
+python -B -m research.paid_relay.sensitivity
 python -B -m unittest research.paid_relay.test_lifetime research.paid_relay.test_rolling
 ```

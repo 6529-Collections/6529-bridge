@@ -29,9 +29,23 @@ class Admission:
 
 class BondedLedger(Ledger):
     def price_hold(self, limit, price):
+        self._check_price(limit, price)
         release = limit - price
         self.locked -= release
         self.reserve += release
+        self._apply_price(price)
+
+    def _check_price(self, limit, price):
+        require(self.job and not self.job[3] and self.job[4] == limit and self.ready is None,
+                "scheduled job")
+        require(type(price) is int and 0 <= price <= limit and
+                (price == 0 or (self.best and price == sum(self.best[1:]))), "price")
+
+    def _apply_price(self, price):
+        if price:
+            self.job = (*self.job[:4], price)
+        else:
+            self.job = self.best = None
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -111,7 +125,6 @@ class Auction:
         if self.scheduled:
             # Keep the winning price locked. The allowance is only an upper bound.
             ledger.price_hold(self.limit, self.leader.total)
-            ledger.job = (*ledger.job[:4], self.leader.total)
         self.phase = "selected"
         ledger.audit()
         return self.leader.worker
@@ -119,11 +132,14 @@ class Auction:
     def missed_selection(self):
         ledger = self.ledger
         require(self.phase == "open" and ledger.now > self.choice, "selection still possible")
-        if self.leader:
-            self._transfer(self.escrow, self.leader.worker, BOND)
         if self.scheduled:
             ledger.price_hold(self.limit, 0)
-        ledger.job = None
+        else:
+            # No worker was selected. Return only this pool, even if it received a bid.
+            ledger.best = None
+            ledger.resolve()
+        if self.leader:
+            self._transfer(self.escrow, self.leader.worker, BOND)
         self.phase = "closed"
         ledger.audit()
 

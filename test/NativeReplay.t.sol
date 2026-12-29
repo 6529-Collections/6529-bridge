@@ -209,6 +209,15 @@ contract NativeReplayTest {
         require(inbox.tip() == LAST);
     }
 
+    function testWrongChainRejectsStageAndAdvance() external {
+        (NativeFinality.Frame memory f, bytes memory rows, bytes memory votes, bytes memory proposal,) = frame(1);
+        vm.chainId(inbox.destination() + 1);
+        vm.expectRevert(NativeFinality.WrongChain.selector);
+        inbox.stage(f, rows, votes);
+        vm.expectRevert(NativeFinality.WrongChain.selector);
+        inbox.advance(f, rows, votes, proposal);
+    }
+
     function testRejectsWrongDestinationChainAndWrongProofOrder() external {
         advance(1);
         (ActionProof memory p, bytes memory payload) = action(2);

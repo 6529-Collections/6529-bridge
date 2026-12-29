@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = "docs/spec/README.md"
 # Preserve published rule numbers when a prototype retires.
-SERIES = {"KCK": 40, "SHS": 9, "FFG": 7, "PAY": (30, *range(33, 97)), "APP": 8, "OLD": 6, "SYM": 12,
+SERIES = {"KCK": 40, "SHS": 9, "FFG": 9, "PAY": (30, *range(33, 103)), "APP": 8, "OLD": 6, "SYM": 12,
           "GAP": 3, "UI": 7, "MSG": 7, "GW": 8, "ESC": 8, "NET": 9, "ID": 7, "VAULT": 8}
 OPEN = {"GAP-1", "GAP-2", "GAP-3"}
 # The runners are Python functions exercised directly by the workflow, not unittests.
