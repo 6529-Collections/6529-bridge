@@ -72,12 +72,26 @@ class RollingLedger(ServiceLedger):
         cash = min(self.reserve, limit)
         self.reserve -= cash
         self.locked += cash
-        self.hold = (day, cash, limit)
+        self.hold = (day, cash, limit, slot)
         return limit
 
+    def bid(self, worker, proving, delivery):
+        require(self.hold is None, "unpriced hold")
+        super().bid(worker, proving, delivery)
+
+    def commit(self, worker, output):
+        require(self.hold is None, "unpriced hold")
+        super().commit(worker, output)
+
+    def resolve(self, fact=None):
+        require(self.hold is None, "unpriced hold")
+        return super().resolve(fact)
+
     def price_hold(self, limit, price):
-        day, cash, frozen = self.hold
-        require(0 <= price <= limit == frozen, "price")
+        require(self.hold is not None, "no reservation")
+        self.audit()
+        self._check_price(limit, price)
+        day, cash, _, _ = self.hold
         if price:
             require(day == self._day() and day in self.days, "award day closed")
             d = self.days[day]
@@ -89,6 +103,7 @@ class RollingLedger(ServiceLedger):
             self.issued += issue
         self.locked += price - cash
         self.reserve += max(0, cash - price)
+        self._apply_price(price)
         self.hold = None
 
     def settle_day(self, day, *, proposer_paid=None, voter_paid=None):
@@ -110,6 +125,16 @@ class RollingLedger(ServiceLedger):
 
     def audit(self):
         super().audit()
+        expected = sum(job[4] for job, _, _ in self.pending.values() if not job[3])
+        if self.hold is not None:
+            day, cash, frozen, slot = self.hold
+            require(day in self.days and self.job and not self.job[3] and self.ready is None
+                    and self.job[4] == frozen and service(self.job[0]) // PERIOD == slot
+                    and 0 <= cash <= frozen <= cash + self.days[day].reserved, "unmatched hold")
+            expected += cash
+        elif self.job and not self.job[3]:
+            expected += self.job[4]
+        require(self.locked == expected, "unmatched lock")
         require(self.issued + sum(d.gross - d.minted for d in self.days.values())
                 <= SUPPLY_CAP, "unpaid supply")
         if self._day() in self.days:

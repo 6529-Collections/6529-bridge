@@ -75,7 +75,8 @@ class Scheduled(Auction):
         require(self.opened >= earliest and occupied(self.opened, self.skipped) == self.opened,
                 "no opening block")
         deadline = target.source + PERIOD
-        require(self.opened + 2 * SLOT < deadline - DELIVERY, "too late to open")
+        first_award = occupied(self.opened + self.bid_seconds, ())
+        require(first_award + SLOT < deadline - DELIVERY, "too late to open")
         super().__init__(ledger, target, deadline, self.opened + self.bid_seconds, True,
                          bind_before=deadline - DELIVERY)
 

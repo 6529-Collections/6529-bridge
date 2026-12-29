@@ -10,7 +10,7 @@ For proof verification, [measure Keccak coverage](testing/keccak.md) and [check 
 
 ## Run the contracts
 
-Use Foundry 1.7.1 with Solidity 0.8.37 installed. Run from the repository root.
+Use Foundry 1.7.1 with Solidity 0.8.37. The offline commands below look for that compiler in Foundry's local cache. If you installed the compiler elsewhere, check its version and pass its path explicitly, for example `forge test --offline --use /path/to/solc-0.8.37 -j 2 --fuzz-seed 0x6529`. Run from the repository root.
 
 ```sh
 forge fmt --check
@@ -47,7 +47,7 @@ python -B -m unittest discover -v
 
 ## Check an actual paid update
 
-The [local demo](quickstart.md) executes the Ethereum verification and checks the resulting delivery record against the [$6529 payment model](../research/paid_relay/native_market.py). Run the payment tests from the repository root.
+The [local demo](quickstart.md) executes the Ethereum verification and checks the resulting delivery record against the [$6529 payment model](../research/paid_relay/native_market.py). The demo sends two transactions for preparation and confirmation. The [single-call continuation](results/continuation.md) uses a different installation that retains state from the previous update. Run the payment tests from the repository root.
 
 ~~~sh
 python -B -m unittest discover -s research/paid_relay -t .

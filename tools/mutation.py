@@ -14,8 +14,8 @@ CASES = [
     ("NativeInbox", "if (!SLH.verify(key, digest, proof.signature))",
      "if (proof.signature.length == 0)", "testUnfinalizedOrAlteredDecisionCannotSpend"),
     ("EthereumAccount", "to.codehash != code", "code == 0", "testChangedTargetAndFailureAreRetryable"),
-    ("NativeFinality", "if (block.chainid != destination)", "if (block.chainid == destination)",
-     "testRealReplayMovesEtherAndToken"),
+    ("NativeFinality", "if (block.chainid != destination) revert WrongChain();", "",
+     "testWrongChainRejectsStageAndAdvance"),
 ]
 
 

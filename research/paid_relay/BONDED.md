@@ -8,7 +8,7 @@ The network pays for scheduled checkpoints out of settled issuance. Requesters f
 
 1. Quote two prices for one job. The quote covers the destination, funding, deadlines and bond. It contains no proof or proof hash.
 2. The leading bidder locks 3 from its own balance. A cheaper bid releases those coins immediately. Selection uses total price, then worker address, then the signed message digest. When no signing domain is available, the local replay refuses a tie between two quotes from the same worker.
-3. At selection the [worker service](bond_run.py) dispatches one job. The 380 bid beats 430. Only the winner can bind an output hash. A worker can still choose to compute early at its own expense.
+3. At selection the [worker service](bond_run.py) dispatches one job. The 380 bid beats 430. Only the winner can bind an output hash. A worker can still choose to compute early at its own expense. If the selection block passes without an award, the auction returns the leading bond and releases the scheduled allowance or refunds each selected deposit in full. Other requests stay open. A new auction requires a new deposit from each refunded user.
 4. Anyone can deliver. A matching first delivery after binding and strictly before the cutoff pays the worker 200 and the actual courier 180. The worker also gets its 3 back. The accelerated buyers put up 300, 200 and 500 and get back 186, 124 and 310.
 
 If selection never happens, release the leading bond. If the selected worker misses the output window, return the entire job budget and forfeit all 3. No one needs Ethereum evidence in that case. A job cannot be sold again. A later auction needs a fresh eligible statement.

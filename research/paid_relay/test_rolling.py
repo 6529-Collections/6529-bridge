@@ -63,6 +63,47 @@ def award(a, amount=380 * UNIT):
 
 
 class RollingTests(unittest.TestCase):
+    def test_opening_requires_room_for_bidding_and_binding(self):
+        for cls, last in ((Reactive, 12900), (Scheduled, 13200)):
+            for i in range(1, 6):
+                t = target(i)
+                l = rolling()
+                blocks(l, t.source + last)
+                sale = cls(l, t, l.now)
+                award(sale)
+                self.assertLess(l.now + SLOT, sale.bind_at)
+                l = rolling()
+                blocks(l, t.source + last + SLOT)
+                before = deepcopy(vars(l))
+                with self.assertRaisesRegex(ValueError, "too late to open"):
+                    cls(l, t, l.now)
+                self.assertEqual(vars(l), before)
+
+    def test_unpriced_hold_and_price_transition(self):
+        l = rolling()
+        sale = open_sale(l, 1)
+        before = deepcopy(vars(l))
+        self.assertRaises(ValueError, l.bid, WORKER, 1, 1)
+        self.assertEqual(vars(l), before)
+        sale.bid(offer(sale.target))
+        blocks(l, sale.awarded_at)
+        before = deepcopy(vars(l))
+        for action, args in ((l.commit, (WORKER, b"x"*32)), (l.resolve, ()),
+                             (l.price_hold, (sale.limit, 1))):
+            self.assertRaises(ValueError, action, *args)
+            self.assertEqual(vars(l), before)
+        broken = deepcopy(l)
+        broken.job = None
+        self.assertRaises(ValueError, broken.audit)
+        l.price_hold(sale.limit, sale.leader.total)
+        self.assertIsNone(l.hold)
+        self.assertEqual(l.job[4], l.locked)
+        self.assertEqual(l.locked, sale.leader.total)
+        self.assertRaises(ValueError, l.price_hold, sale.limit, sale.leader.total)
+        l.at(sale.deadline).resolve()
+        self.assertEqual((l.locked, l.reserve), (0, sale.leader.total))
+        l.audit()
+
     def test_every_window_and_bid_clock(self):
         _, times = measured()
         self.assertEqual(times, dict(cold=4770136046, returning=4616276240))
