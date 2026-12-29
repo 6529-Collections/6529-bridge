@@ -17,7 +17,17 @@ Look for `matched all eight creation hashes` on the first line. The remaining li
 
 Next, [read two records and prove absence](READ-PATHS.md), or [measure the eight verifier modules](../../docs/testing/keccak.md).
 
+## Supported publications
+
+The gate accepts a first checkpoint at 288 or 296. It requires an accepted predecessor for 304. Both implementations use the initial program at 296 even when a relayer has already published 288. The initial program requires a recorded opening before a relayer can call `advanceOnce`. The 304 program supports a self-contained proof as long as the call fits the input limit.
+
+The [routing check](routing.py) compares `advanceOnce` and `confirm` at 296, then publishes 304. It extracts the 296 ancestry proof from the signed 304 packet and reads the earlier NIC record. The choice profile publishes 288 with its recorded proof. The cached profile has no saved 288 proof. Its additional dispatch check starts with a reconstructed local 288 head. Its recorded two-step replay starts at 296 on a separate empty chain.
+
+The current [build and gas pins](routing.json) reuse the original calldata and expected states. Installation costs 32,068,079 gas for choice and 58,059,383 for cached. The last update on the 296 to 304 route costs 5,475,425 and 5,451,436 gas respectively.
+
 ## Read the result
+
+**Original measurements.** Append `--original` to either replay command to reproduce the table below. The [archived sources](archive/) preserve the exact inputs to the published gas, coverage and paid relay experiments. The original manifests remain pinned to those files. Use the current sources for new integrations.
 
 | Profile and route | Installation gas | Accepted heights in order | Gas for the last update |
 | --- | ---: | --- | ---: |

@@ -144,8 +144,13 @@ def replay(rpc, profile, spec, code, route):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=("choice", "cached"))
-    profile = parser.parse_args().profile
-    spec, contracts = build(profile)
+    parser.add_argument("--original", action="store_true", help="reproduce the original published measurements")
+    args = parser.parse_args()
+    profile = args.profile
+    spec, contracts = build(profile, current=not args.original)
+    if not args.original:
+        from .routing import verify
+        verify(profile, spec, contracts)
     for name in spec["tests"]:
         with local() as rpc:
             replay(rpc, profile, spec, contracts, name)

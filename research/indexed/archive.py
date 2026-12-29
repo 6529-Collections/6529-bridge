@@ -173,7 +173,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=("choice", "cached"))
     profile = parser.parse_args().profile
-    spec, code = build(profile)
+    spec, code = build(profile, current=True)
     with local() as rpc, TemporaryDirectory() as first, TemporaryDirectory() as second:
         exercise(rpc, profile, spec, code, (Path(first), Path(second)))
     print(profile, "verified both archives at 296 and 304, fallback and policy checks passed")
