@@ -19,6 +19,30 @@ class LifetimeTests(unittest.TestCase):
                     self.assertLess(total, row["setupGas"] + row["initialGas"]
                                     + n * row["runs"]["returning"]["paidGas"])
 
+    def test_arrival_schedule(self):
+        from .sensitivity import schedule
+        data = schedule()
+        self.assertEqual((data["proofBytes"], data["zeroBytes"], data["rawDataGas"]),
+                         (124596, 677, 4963530))
+        self.assertEqual(data["measuredReadyUs"], 4616276240)
+        self.assertEqual(data["modeledReadyUs"], 2848364145)
+        self.assertEqual(len(data["frameLatencyUs"]), 7)
+        self.assertLess(max(data["frameLatencyUs"]), 300000000)
+
+    def test_mined_attempts_and_issuance(self):
+        from .sensitivity import economics
+        data = economics()
+        self.assertEqual({n: row["maxWei"] for n, row in data["mined"].items()},
+                         {1: 6502631967, 2: 3251315983, 3: 2167543989, 5: 1300526393})
+        self.assertEqual(data["cleanup"]["separate"], 3840352 * 10**11)
+        self.assertEqual(data["cleanup"]["combined"], 4029152 * 10**11)
+        self.assertLess(data["costs"][20 * 10**9]["bondPpm"], 1000)
+        self.assertEqual(data["costs"][10**9]["oneRelay"], 1495636376 * 10**11)
+        self.assertEqual(data["minimumBps"], {
+            0: [3, 8], 365: [3, 10], 1461: [5, 16], 2922: [9, 32],
+            4383: [17, 63], 5844: [34, 126], 8766: [136, 503], 11688: [544, 2010],
+        })
+
     def test_ceiling_and_service(self):
         result = report()
         limit = result["dayZeroMaxGasPriceWei"]

@@ -125,6 +125,7 @@ These [epoch tests](../../test/r19/native/NativeFfg.t.sol) cover the native fina
 | FFG-6 | An announced roster and valid opening alone cannot authorize the next roster. | `TurnRefusalTest.testAnnouncedAndOpenedRosterStillRequiresFinality` |
 | FFG-7 | Compare all 21 recorded authorizations with activation and account for late votes separately. | `research/r20_native/test_boundaries.py::BoundaryTests.test_all_old_observations` |
 | FFG-8 | Require more than two thirds of the weight for the old roster. | `research/r20_native/test_boundaries.py::BoundaryTests.test_strict_threshold` |
+| FFG-9 | Require all three old-side observations after restoring a gapless summary. | `research/r20_native/test_boundaries.py::BoundaryTests.test_recovery_uses_only_pre_activation_evidence` |
 
 ## Native checkpoint rewards
 
@@ -200,6 +201,9 @@ PAY-30 checks the [cost of proving](../../research/paid_relay/proving_cost.py). 
 | PAY-97 | Refund the selected pool on a missed award and leave other requests open. | `research/paid_relay/test_bonded.py::BondTests.test_missed_selection_refunds_only_the_selected_pool` |
 | PAY-98 | Allow enough time to bid, select and bind before reserving an opening. | `research/paid_relay/test_rolling.py::RollingTests.test_opening_requires_room_for_bidding_and_binding` |
 | PAY-99 | Require a priced job before commitment or settlement. Match cash locks to active and pending jobs. | `research/paid_relay/test_rolling.py::RollingTests.test_unpriced_hold_and_price_transition` |
+| PAY-100 | Schedule the seven early frames with two workers and respect dependency completion. | `research/paid_relay/test_lifetime.py::LifetimeTests.test_arrival_schedule` |
+| PAY-101 | Price mined attempts separately and check first-opening budgets across the issuance schedule. | `research/paid_relay/test_lifetime.py::LifetimeTests.test_mined_attempts_and_issuance` |
+| PAY-102 | Reconcile native credits, refunds, fees, cleanup and a missed award across settlement. | `research/paid_relay/test_rolling.py::RollingTests.test_two_day_worker_balances` |
 
 ## Applications and transactions
 

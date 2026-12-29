@@ -1,4 +1,5 @@
 """Always-on checks for the published summaries. Raw signed histories are separate."""
+import json
 import unittest
 
 from .boundaries import receipt
@@ -8,7 +9,44 @@ def quorum(support, total):
     return support * 3 > total * 2
 
 
+def supports_switch(rows, activation, weight):
+    """Check the recorded gapless timing profile, given an authenticated roster."""
+    fix = activation - 24
+    for slot in (fix, activation - 8, activation - 1):
+        row = rows.get(str(slot))
+        if row is None or row["height"] != slot:
+            return False
+    return (rows[str(fix)]["finalized"] * 8 < fix
+            and rows[str(activation - 8)]["finalized"] * 8 == fix
+            and quorum(rows[str(activation - 1)]["currentWeight"], weight))
+
+
 class BoundaryTests(unittest.TestCase):
+    def test_recovery_uses_only_pre_activation_evidence(self):
+        data = receipt("turn")
+        for activation, day in ((5760, 20766), (6048, 20767)):
+            weight = data["rosterCountWxf"][str(day - 1)][1]
+            slots = [str(activation - i) for i in (24, 8, 1)]
+            rows = {slot: data["switches"][slot] for slot in slots}
+            self.assertTrue(supports_switch(rows, activation, weight))
+            for cut in range(4):
+                saved = {k: rows[k] for k in slots[:cut]}
+                restored = json.loads(json.dumps(saved))
+                self.assertEqual(supports_switch(restored, activation, weight), cut == 3)
+                restored.update({k: rows[k] for k in slots[cut:]})
+                self.assertTrue(supports_switch(restored, activation, weight))
+            for missing in slots:
+                partial = dict(rows)
+                del partial[missing]
+                partial[str(activation)] = data["switches"][str(activation)]
+                self.assertFalse(supports_switch(partial, activation, weight))
+            earlier = slots[1]
+            gap = dict(rows[earlier], height=activation - 9)
+            self.assertFalse(supports_switch({**rows, earlier: gap}, activation, weight))
+            # Weight included at activation cannot repair an exact tie in the parent.
+            tie = dict(rows[slots[2]], currentWeight=80)
+            self.assertFalse(supports_switch({**data["switches"], slots[2]: tie}, activation, 120))
+
     def test_strict_threshold(self):
         self.assertFalse(quorum(2, 3))
         self.assertTrue(quorum(3, 4))

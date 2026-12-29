@@ -63,6 +63,88 @@ def award(a, amount=380 * UNIT):
 
 
 class RollingTests(unittest.TestCase):
+    def test_two_day_worker_balances(self):
+        from .bonded import Auction, PENALTY, FEES
+        from .sensitivity import ABSENCE, ACCOUNT, STORAGE, RECEIPT
+        from .lifetime import profiles
+
+        # Use the same two-slot bidding period for the pooled request.
+        class Pooled(Auction):
+            bid_seconds = 2 * SLOT
+
+        relay, cleaner, helper = ("0x" + x * 20 for x in ("22", "33", "44"))
+        users = {"u1": 300 * UNIT, "u2": 200 * UNIT, "u3": 500 * UNIT}
+        seed = {WORKER: BOND, relay: 10 * UNIT, cleaner: UNIT, helper: UNIT, **users}
+        ledger = RollingLedger(TARGET.route, seed, start=START)
+        ledger.at(START).begin(0)
+        account, result = ACCOUNT, ABSENCE
+        out = b"x" * 32
+
+        def select(sale):
+            sale.bid(Offer(WORKER, 200 * UNIT, 180 * UNIT, sale.deadline))
+            blocks(ledger, sale.awarded_at)
+            sale.select()
+            if sale.awarded_at < START + DAY <= sale.awarded_at + 4800:
+                blocks(ledger, START + DAY)
+                ledger.begin(1)
+                self.assertEqual(ledger.settle_day(0)["bridge"], 1140 * UNIT)
+                self.assertEqual(ledger.locked, 380 * UNIT)
+            blocks(ledger, sale.awarded_at + 4800)
+            sale.submit(WORKER, out)
+
+        def deliver(sale, route, cost):
+            select(sale)
+            at = ledger.now + SLOT
+            blocks(ledger, at + 3 * SLOT)
+            head = sale.target.statement
+            sale.observe(Admission(head, "account", relay, account))
+            sale.observe(Admission(head, route, relay, cost - account),
+                         Fact(TARGET.route, head, at, out, bytes.fromhex(relay[2:]), at))
+            self.assertEqual(sale.settle(), 380 * UNIT)
+            self.assertRaises(ValueError, sale.settle)
+
+        deliver(open_sale(ledger, 1), "storage", STORAGE)
+        deliver(open_sale(ledger, 2), "receipt", RECEIPT)
+        blocks(ledger, START + 3 * PERIOD)
+        request = replace(target(3), source=ledger.now - SUPPORT)
+        for owner, deposit in users.items():
+            ledger.request(owner, 0, request.height, ledger.now + 6900, deposit)
+        deliver(Pooled(ledger, request, ledger.now + 6900, ledger.now + 600, False,
+                       bind_before=ledger.now + 6300), "storage", STORAGE)
+        self.assertEqual([ledger.balances[k] for k in users], [n * UNIT for n in (186, 124, 310)])
+
+        miss = open_sale(ledger, 6)
+        select(miss)
+        blocks(ledger, miss.deadline + 3 * SLOT)
+        miss.park()
+        miss = deepcopy(miss)
+        ledger = miss.ledger
+        head = miss.target.statement
+        miss.observe(Admission(head, "account", cleaner, account))
+        miss.observe(Admission(head, "storage", helper, result),
+                     Fact(TARGET.route, head, miss.deadline))
+        self.assertEqual(miss.settle(), 0)
+        self.assertEqual((ledger.reserve, ledger.locked), (380 * UNIT, 0))
+        deliver(open_sale(ledger, 7), "storage", STORAGE)
+        self.assertEqual((ledger.days[1].minted, ledger.reserve, ledger.locked), (0, 0, 0))
+        balances = ledger.balances
+        self.assertEqual(balances[WORKER] - seed[WORKER], 797 * UNIT)
+        credit = balances["evm:" + relay[2:]]
+        self.assertEqual(credit + balances[relay] - seed[relay], 7164377600 * 10**11)
+        self.assertEqual(balances[cleaner] - UNIT, 1655264 * 10**11)
+        self.assertEqual(balances[helper] - UNIT, 2185088 * 10**11)
+        self.assertEqual(balances[PENALTY], 175 * UNIT // 100)
+        self.assertEqual(balances[FEES], 3 * STORAGE + RECEIPT + account + result)
+        ledger.audit()
+
+        # Four deliveries and a mined duplicate. Unmined bids have no Ethereum charge.
+        data, _ = measured()
+        gas = profiles(data)[16][1]
+        duplicate = data[16]["runs"]["returning"]["duplicateGas"]
+        fee_wei = 10**9
+        self.assertEqual(4 * gas * fee_wei, 19825160000000000)
+        self.assertEqual(duplicate * fee_wei, 4956290000000000)
+
     def test_opening_requires_room_for_bidding_and_binding(self):
         for cls, last in ((Reactive, 12900), (Scheduled, 13200)):
             for i in range(1, 6):
