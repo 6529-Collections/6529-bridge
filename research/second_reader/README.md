@@ -2,7 +2,7 @@
 
 This reader rebuilds the statement behind the checkpoints at 288, 296 and 304 from the saved calldata. It is written in Python and shares no code with the contracts or the test tools. All nine saved updates give the same claim as the one the verifier accepted.
 
-It answers one part of the first question in the [inference guide](../../docs/inference.md#1-independent-checkpoint-reconstruction). It replays the public inputs of saved proofs. It does not verify a proof or a signature and it does not generate a new proof.
+The reader replays the public inputs of saved proofs as part of [independent checkpoint reconstruction](../../docs/inference.md#1-independent-checkpoint-reconstruction). It does not verify a proof or a signature and it does not generate a new proof.
 
 ## Run it
 
