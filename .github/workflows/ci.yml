@@ -154,6 +154,7 @@ jobs:
           research.paid_relay.test_rolling
           research.paid_relay.test_lifetime
           research.r20_native.test_boundaries
+          research.second_reader.test_reader
           tools.r19.prover_economics_test
 
   witnesses:
