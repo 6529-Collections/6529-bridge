@@ -286,7 +286,7 @@ def main():
     args = parser.parse_args()
     if args.runs < 1:
         parser.error("positive --runs required")
-    spec, code = build(args.profile)
+    spec, code = build(args.profile, current=True)
     expected = {"two": [296, 304]}
     if args.profile == "choice":
         expected.update(both=[288, 296, 304], jump=[288, 304])

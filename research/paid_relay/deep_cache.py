@@ -12,7 +12,7 @@ import sys
 from eth_abi import decode, encode
 from eth_hash.auto import keccak
 
-from research.indexed.compile_lab import HERE, ROOT, MODULES, build, check, compile_units, digest, verified
+from research.indexed.compile_lab import HERE, ROOT, MODULES, build, check, compile_units, digest, gate_sources, verified
 from research.indexed.replay import local, selector
 from research.indexed.state_machine import Step, raw, word
 from .combined import PINS, floor
@@ -33,15 +33,7 @@ MANIFEST = "20c4067168e2f2900aadb405dbb69406f9a5cdb1c9803dd968fef65df9a8ec68"
 def build_deep(spec):
     original, code = build("cached")
     check(original == spec, "cached manifest")
-    sources = {}
-    for name, expected in spec["sources"].items():
-        path = HERE / "cached/Burst.sol" if name == "research/indexed/Burst.sol" else ROOT / name
-        data = path.read_bytes()
-        if name == "research/indexed/P128WhirModule.sol":
-            data = data.replace(b"PAGE_BITS = 9;", b"PAGE_BITS = 12;")
-        check(digest(data) == expected, name)
-        sources[name] = data
-
+    sources = gate_sources("cached", spec)
     modules = {}
     for name, expected in spec["modules"].items():
         filename = Path(name).name

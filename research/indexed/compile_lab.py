@@ -58,19 +58,40 @@ def compile_units(version, sources, names, *, metadata=None, gate_runs=1, module
     return {n: bytes.fromhex(out["contracts"][p][n]["evm"]["bytecode"]["object"]) for n, p in names.items()}
 
 
-def build(profile, *, metadata=None):
-    check(profile in ("choice", "cached"), "profile")
-    spec = json.loads((HERE / (profile + ".json")).read_bytes())
+def gate_sources(profile, spec, *, current=False):
+    """Preserve the original source bytes for the published cost and relay experiments."""
     gate = {}
     for name, expected in spec["sources"].items():
         file = ROOT / name
         if profile == "cached" and file == HERE / "Burst.sol":
             file = HERE / "cached/Burst.sol"
+        if not current and file.name in ("Burst.sol", "Historical.sol"):
+            file = HERE / "archive" / file.relative_to(HERE)
         raw = file.read_bytes()
         if profile == "cached" and file == HERE / "P128WhirModule.sol":
             raw = raw.replace(b"PAGE_BITS = 9;", b"PAGE_BITS = 12;")
         check(digest(raw) == expected, name)
         gate[name] = raw
+    return gate
+
+
+def manifest(profile, *, current=False):
+    check(profile in ("choice", "cached"), "profile")
+    spec = json.loads((HERE / (profile + ".json")).read_bytes())
+    if current:
+        pins = json.loads((HERE / "routing.json").read_bytes())[profile]
+        spec["sources"].update(pins["sources"])
+        spec["creation"]["Burst"] = pins["creation"]
+        for route, test in spec["tests"].items():
+            test["setup"] = pins["setup"]
+            for step, gas in zip(test["steps"], pins["gas"][route], strict=True):
+                step["gas"] = gas
+    return spec
+
+
+def build(profile, *, metadata=None, current=False):
+    spec = manifest(profile, current=current)
+    gate = gate_sources(profile, spec, current=current)
     modules = {}
     for path, expected in spec["modules"].items():
         name = Path(path).name
