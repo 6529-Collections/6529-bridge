@@ -177,7 +177,8 @@ contract Burst {
         // 9 header words, 24 words for rEval, dynamic part length and bytes.
         // Solidity has already zeroed the allocated ABI padding.
         bytes memory request=new bytes(4+34*32+((part.length+31)&~uint256(31)));
-        uint256 selector=uint32(msg.sig==this.advanceOnce.selector ?
+        // Initial has only the recorded-opening entry point, including at 288 -> 296.
+        uint256 selector=uint32(fixedRoot!=FIRST_ROOT && msg.sig==this.advanceOnce.selector ?
             P128WhirModule.verifyUnstaged.selector : P128WhirModule.verifyWhir3Stage3.selector);
         assembly ("memory-safe") {
             mstore(add(request,32),shl(224,selector))
@@ -399,7 +400,8 @@ contract Burst {
         x.contextHash=keccak256(abi.encode(ctx,keccak256(pages)));
         x.track=_window(packets[0],ctx,pages);
         _consistent(x.track,r.roster,hints[1]);
-        if(x.track.boundaries[2]!=0) revert Mismatch();
+        // The 304 proof covers a continuation. It cannot enroll the roster.
+        if(x.track.states[0].height==304 || x.track.boundaries[2]!=0) revert Mismatch();
         x.joint=_unary(keccak256(abi.encode(_unary(r.nodeRoot),x.track.statements[0])));
     }
 

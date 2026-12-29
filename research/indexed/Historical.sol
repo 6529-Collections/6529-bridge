@@ -35,7 +35,7 @@ library Historical {
            f.nextRosterHeight!=0 || f.nextRosterRoot!=0) revert WrongHistoricalState();
         return FinalizedState(f.networkId,Wire.blockRoot(f,row.fieldsHash),StateV2.hash(f),f.epoch,f.height,
             f.height,f.nativeTime,f.ruleVersion,f.ruleScheduleRoot,f.rosterRoot,f.txHistoryAcc,
-            uint32(bytes4(keccak256("6529.Pilot.AzLinked.Direct.R5.v1"))));
+            uint32(bytes4(keccak256("6529.Pilot.KeccakSparseGap.v1"))));
     }
 
     // Caller binds end to an accepted 304, prior to authenticated P319.F37.

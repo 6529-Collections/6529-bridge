@@ -6,7 +6,7 @@ import sys
 
 from eth_hash.auto import keccak
 
-from research.indexed.compile_lab import HERE, ROOT, build, compile_units, digest
+from research.indexed.compile_lab import HERE, ROOT, build, compile_units, digest, gate_sources as indexed_sources
 from research.indexed.replay import install, local, selector
 from research.indexed.state_machine import Step, check, raw
 from .cycle import compare, verify_storage
@@ -39,15 +39,7 @@ MODULE_TUNE = (60_077_919, 6_460_522, 1_526_441, 5_396_231,
 def gate_sources(profile, spec):
     name = "research/paid_relay/NativeGate.sol"
     sources = {name: (ROOT / name).read_bytes()}
-    for path, expected in spec["sources"].items():
-        source = (ROOT / path).read_bytes()
-        if profile == "cached":
-            if path == "research/indexed/Burst.sol":
-                source = (HERE / "cached/Burst.sol").read_bytes()
-            if path == "research/indexed/P128WhirModule.sol":
-                source = source.replace(b"PAGE_BITS = 9;", b"PAGE_BITS = 12;")
-        check(digest(source) == expected, path)
-        sources[path] = source
+    sources.update(indexed_sources(profile, spec))
     return sources
 
 

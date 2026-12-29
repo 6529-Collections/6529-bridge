@@ -311,7 +311,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=("choice", "cached"))
     profile = parser.parse_args().profile
-    spec, code = build(profile)
+    spec, code = build(profile, current=True)
     with local() as rpc:
         print(profile, dict(run(rpc, profile, spec, code)))
 

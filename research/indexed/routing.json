@@ -1,0 +1,48 @@
+{
+  "choice": {
+    "sources": {
+      "research/indexed/Burst.sol": "f2e8e818f81e0a433ed54fd0e19a0c1f7ae98da0f46046e38e0db7f378e448ae",
+      "research/indexed/Historical.sol": "421c701b094beee970e02072fb6a5dee3323da193c0913ef54ff2c473ed88985"
+    },
+    "creation": "8d64e13c0848d5502afdd7c770b8181d406f48514d1c41386bb8b407bee5abb1",
+    "setup": 32068079,
+    "gas": {
+      "both": [
+        6656618,
+        6334640,
+        5476675
+      ],
+      "jump": [
+        6656618,
+        5488734
+      ],
+      "two": [
+        6703337,
+        5475425
+      ]
+    }
+  },
+  "cached": {
+    "sources": {
+      "research/indexed/Burst.sol": "6d4adff8fce6aa41a9900772437a5d0f7ccb071c5cb473e5df6a631ff21bccc6",
+      "research/indexed/Historical.sol": "421c701b094beee970e02072fb6a5dee3323da193c0913ef54ff2c473ed88985"
+    },
+    "creation": "f38a9666c139d270e1866d0e102fce15c43620de9359bb4f236da6057deb4830",
+    "setup": 58059383,
+    "gas": {
+      "two": [
+        6631947,
+        5451436
+      ],
+      "both": [
+        6656630,
+        6334640,
+        5476635
+      ],
+      "jump": [
+        6656630,
+        5488694
+      ]
+    }
+  }
+}

@@ -28,7 +28,6 @@ contract Burst {
     bytes32 constant FIRST_HASH = 0x5eea3a89994856ea15af697caf3efa364d6155bcf346c69c1156d14c5184242a;
     bytes32 constant FIRST_ROOT = 0x5e8e3dc104e061c9945918ef7a0edebed7519d96cebf292aa2bc2004a217f9f6;
     bytes32 constant FIRST_DOMAIN = keccak256("6529-keccak-s3-t256-v1");
-    function _stageRoot() private view returns(bytes32) { return depth==0 ? FIRST_ROOT : s3; }
     function _modulePins() private view {
         if (FIRST.codehash != FIRST_HASH || block.chainid != 31337 || address(uint160(0x005fbdb2315678afecb367f032d93f642f64180aa3)).codehash!=0x76b7e1cd8bb84405c949ad7d02be3e81629a640da3845c8e40ff049802c1580e ||
            address(uint160(0x00e7f1725e7734ce288f8367e1bb143e90bb3f0512)).codehash!=0x2b383e1af8c50f7094af46d5aab6c7f56428aea44fd23a5818457e8a84fbce33 ||
@@ -42,7 +41,7 @@ contract Burst {
         external view returns (bool)
     {
         _modulePins();
-        if(r3!=_stageRoot() || r2!=s2 || r1!=openRoot) revert InvalidPins();
+        if((r3!=FIRST_ROOT && r3!=s3) || r2!=s2 || r1!=openRoot) revert InvalidPins();
         return _verifyStage3(r3,r2,r1,p0,p1,data);
     }
 
@@ -62,7 +61,7 @@ contract Burst {
 
     /// The two reserved fields must be empty. The fused program checks the
     /// evaluation claim internally and binds the fixed program commitment.
-    function _verifyBatch(bytes32 nodeRoot, bytes32 H, bytes calldata appProof, bytes memory openProof)
+    function _verifyBatch(uint64 height,bytes32 nodeRoot, bytes32 H, bytes calldata appProof, bytes memory openProof)
         private
         view
         returns (bool)
@@ -70,7 +69,7 @@ contract Burst {
         _modulePins();
         if (H != 0 || openProof.length != 0 || appProof.length == 0) revert RejectedBatch();
         bytes32 digest = keccak256(abi.encodePacked(IV, nodeRoot));
-        if (!_verifyStage3(_stageRoot(), s2, openRoot, _half(digest, 0), _half(digest, 16), appProof)) {
+        if (!_verifyStage3(height==304 ? s3 : FIRST_ROOT, s2, openRoot, _half(digest, 0), _half(digest, 16), appProof)) {
             revert RejectedBatch();
         }
         return true;
@@ -107,7 +106,7 @@ contract Burst {
             rootAux := calldataload(add(proof.offset, OFF_ROOT_AUX))
         }
 
-        bytes32 state = depth==0 ? FIRST_DOMAIN : DOMAIN_SEP;
+        bytes32 state = expectedS3RootFixed==FIRST_ROOT ? FIRST_DOMAIN : DOMAIN_SEP;
         state = P128Field.absorbBytes32(state, expectedS3RootFixed);
         state = P128Field.absorbBytes32(state, expectedS2RootFixed);
         state = P128Field.absorbBytes32(state, expectedS1VkDigest);
@@ -178,7 +177,8 @@ contract Burst {
         // 9 header words, 24 words for rEval, dynamic part length and bytes.
         // Solidity has already zeroed the allocated ABI padding.
         bytes memory request=new bytes(4+34*32+((part.length+31)&~uint256(31)));
-        uint256 selector=uint32(msg.sig==this.advanceOnce.selector ?
+        // Initial has only the recorded-opening entry point, including at 288 -> 296.
+        uint256 selector=uint32(fixedRoot!=FIRST_ROOT && msg.sig==this.advanceOnce.selector ?
             P128WhirModule.verifyUnstaged.selector : P128WhirModule.verifyWhir3Stage3.selector);
         assembly ("memory-safe") {
             mstore(add(request,32),shl(224,selector))
@@ -195,7 +195,7 @@ contract Burst {
             mstore(add(p,1056),part.length)
             calldatacopy(add(p,1088),part.offset,part.length)
         }
-        bytes memory result=_fixedReply(depth==0 ? FIRST : address(paths),request,32);
+        bytes memory result=_fixedReply(fixedRoot==FIRST_ROOT ? FIRST : address(paths),request,32);
         if(abi.decode(result,(uint256))!=part.length) revert P128Field.InvalidProof();
     }
 
@@ -400,7 +400,8 @@ contract Burst {
         x.contextHash=keccak256(abi.encode(ctx,keccak256(pages)));
         x.track=_window(packets[0],ctx,pages);
         _consistent(x.track,r.roster,hints[1]);
-        if(x.track.boundaries[2]!=0) revert Mismatch();
+        // The 304 proof covers a continuation. It cannot enroll the roster.
+        if(x.track.states[0].height==304 || x.track.boundaries[2]!=0) revert Mismatch();
         x.joint=_unary(keccak256(abi.encode(_unary(r.nodeRoot),x.track.statements[0])));
     }
 
@@ -505,7 +506,7 @@ contract Burst {
         bytes32 id=keccak256(abi.encode(domain,accepted,x));
         if(pending[id]) revert Duplicate();
         if(frame.length!=0) {
-            if((depth==0 ? IPaths(FIRST) : paths).record(frame,evidence)!=keccak256(frame)) revert InvalidProof();
+            if((x.track.states[0].height==304 ? paths : IPaths(FIRST)).record(frame,evidence)!=keccak256(frame)) revert InvalidProof();
         } else if(evidence.length!=0) revert Mismatch();
         pending[id]=true;
         emit Prepared(id,x.joint,msg.sender);
@@ -539,7 +540,7 @@ contract Burst {
         FinalizedState memory s=x.track.states[0];
         if(depth!=0 && s.height!=304 && !(depth==1 && atSlot==288 && s.height==296)) revert Mismatch();
         if(block.timestamp*1000<s.nativeTimeMs+24*300000) revert Early();
-        if(!_verifyBatch(x.joint,bytes32(0),proof,"")) revert InvalidProof();
+        if(!_verifyBatch(uint64(s.height),x.joint,bytes32(0),proof,"")) revert InvalidProof();
         delete pending[id];
         table=x.seatTable;
         weightHash=x.weightCommitment;

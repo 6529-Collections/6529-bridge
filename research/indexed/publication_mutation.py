@@ -9,7 +9,7 @@ import time
 
 from eth_hash.auto import keccak
 
-from .compile_lab import HERE, ROOT, build, check, compile_units, digest, verified
+from .compile_lab import HERE, build, check, compile_units, digest, gate_sources, verified
 from .replay import install, local, replay, selector
 
 UNIT = "research/indexed/Burst.sol"
@@ -38,20 +38,6 @@ FINALIZED = keccak(b"Finalized(bytes32,bytes32,bytes32,uint64,bytes32,bytes32,ad
 def replace_once(data, original, changed):
     check(original != changed and data.count(original) == 1, "missing or ambiguous edit")
     return data.replace(original, changed)
-
-
-def inputs(profile, spec):
-    files = {}
-    for key, expected in spec["sources"].items():
-        path = ROOT / key
-        if profile == "cached" and key == UNIT:
-            path = HERE / "cached/Burst.sol"
-        data = path.read_bytes()
-        if profile == "cached" and key == "research/indexed/P128WhirModule.sol":
-            data = replace_once(data, b"PAGE_BITS = 9;", b"PAGE_BITS = 12;")
-        check(digest(data) == expected, key)
-        files[key] = data
-    return files
 
 
 def words(value, count):
@@ -139,11 +125,11 @@ def grade(profile, outcomes):
 
 
 def run(profile):
-    spec, contracts = build(profile)
+    spec, contracts = build(profile, current=True)
     with local() as rpc:
         replay(rpc, profile, spec, contracts, "two")
     check(not observe(profile, spec, contracts), "unhealthy baseline")
-    sources = inputs(profile, spec)
+    sources = gate_sources(profile, spec, current=True)
     outcomes = {}
     for name, edit in CASES.items():
         variant = {**sources, UNIT: replace_once(sources[UNIT], *edit)}

@@ -1,11 +1,11 @@
 """Self-tests for the terminal checkpoint mutation runner. No external node."""
-import json
 import subprocess
 import unittest
 from contextlib import nullcontext
 from unittest.mock import patch
 
 from . import publication_mutation as m
+from .compile_lab import manifest
 
 
 class PublicationScoreTest(unittest.TestCase):
@@ -30,12 +30,12 @@ class PublicationScoreTest(unittest.TestCase):
 
     def test_edits_apply_to_both_pinned_sources(self):
         for profile in ("choice", "cached"):
-            spec = json.loads((m.HERE / (profile+".json")).read_bytes())
-            src = m.inputs(profile, spec)[m.UNIT]
+            spec = manifest(profile, current=True)
+            src = m.gate_sources(profile, spec, current=True)[m.UNIT]
             self.assertEqual(len({m.replace_once(src, *edit) for edit in m.CASES.values()}), 10)
 
     def test_unhealthy_baseline_and_build_failures_abort(self):
-        spec = json.loads((m.HERE / "choice.json").read_bytes())
+        spec = manifest("choice", current=True)
         with (patch.object(m, "build", return_value=(spec, {"Burst": b"original"})),
               patch.object(m, "local", return_value=nullcontext()),
               patch.object(m, "replay"),
