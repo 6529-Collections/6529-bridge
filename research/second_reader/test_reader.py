@@ -10,7 +10,7 @@ from . import compare, reader as r
 class SecondReaderTests(unittest.TestCase):
     def test_every_saved_update(self):
         recorded = json.loads(compare.RECORDED.read_bytes())["terminal"]["publicInput"]
-        seen = []
+        seen = {}
         for profile, route, steps in compare.routes():
             reader = r.Reader(compare.table())
             for step in steps:
@@ -22,8 +22,31 @@ class SecondReaderTests(unittest.TestCase):
                     self.assertEqual(window.root.hex(), step["root"].removeprefix("0x"))
                     if window.e == 304:
                         self.assertEqual([f"0x{p:032x}" for p in pins], recorded)
-                seen.append(window.e)
-        self.assertEqual(sorted(seen), [288] * 2 + [296] * 3 + [304] * 4)
+                seen.setdefault((profile, route), []).append(window.e)
+        self.assertEqual(seen, {("choice", "both"): [288, 296, 304], ("choice", "jump"): [288, 304],
+                                ("choice", "two"): [296, 304], ("cached", "two"): [296, 304]})
+
+    def test_missing_and_substituted_routes(self):
+        saved = list(compare.routes())
+        for rows in ([], [row if row[:2] != ("cached", "two") else ("choice", "two", row[2]) for row in saved]):
+            with patch.object(compare, "routes", return_value=rows), self.assertRaisesRegex(ValueError, "routes"):
+                compare.main()
+
+    def test_report_length(self):
+        for length in (583, 585):
+            with self.assertRaisesRegex(ValueError, "584"):
+                compare.accepted(bytes(length))
+
+    def test_retry_first_update(self):
+        reader = r.Reader(compare.table())
+        step = next(s for _, name, s in compare.routes() if name == "both")[0]
+        first, last = compare.calls(step)
+        with patch.object(r, "Window", side_effect=InterruptedError), self.assertRaises(InterruptedError):
+            reader.update(first)
+        self.assertIsNone(reader.registration)
+        _, claim, _ = reader.update(first)
+        report, _ = r.abi(("b", "b"), last[4:])
+        self.assertEqual(compare.differences(claim, report), [])
 
     def test_changed_bytes_never_give_the_same_claim(self):
         rng, steps = random.Random(6529), next(s for _, name, s in compare.routes() if name == "both")

@@ -609,14 +609,17 @@ class Reader:
 
     def update(self, calldata):
         """Takes the first call of an update. Returns the 56-word claim and the two public inputs."""
-        self.log = {}
+        log = {}
         if self.registration is None:
             row, packets, _, _, _ = strict((INPUT, ["b"], ["w"], "b", "b"), calldata[4:])
-            self.ctx, self.pages, self.table, node_root = enrollment(row, self.seats)
-            self.registration, packet = unary(node_root), packets[0]
+            ctx, pages, table, node_root = enrollment(row, self.seats)
+            registration, packet = unary(node_root), packets[0]
         else:
             packet = strict(("b", ("w",) * 4, "b", "b", "w", "b", "b"), calldata[4:])[3]
-        w = Window(packet, self.ctx, self.pages, self.seats, self.log)
-        joint = unary(pair(self.registration, w.statement) if w.e < 304 else unary(w.statement))
-        context = K(words(self.ctx["roster"], self.ctx["grant"], self.ctx["heads"], self.ctx["top"], K(self.pages)))
-        return w, words(joint, self.table, self.seats.commitment, context, *w.track()), public_inputs(joint)
+            ctx, pages, table, registration = self.ctx, self.pages, self.table, self.registration
+        w = Window(packet, ctx, pages, self.seats, log)
+        joint = unary(pair(registration, w.statement) if w.e < 304 else unary(w.statement))
+        context = K(words(ctx["roster"], ctx["grant"], ctx["heads"], ctx["top"], K(pages)))
+        result = w, words(joint, table, self.seats.commitment, context, *w.track()), public_inputs(joint)
+        self.ctx, self.pages, self.table, self.registration, self.log = ctx, pages, table, registration, log
+        return result

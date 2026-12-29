@@ -32,6 +32,8 @@ def routes():
 
 def accepted(report):
     """The 584-byte report of the confirmation, by position in the 56-word claim."""
+    if len(report) != 584:
+        raise ValueError("expected a 584-byte confirmation")
     order = (0, 1, 2, 3, 4, 7, 8, 9, 20, 21, 28, 29, 32, 33, 41, 55)
     out = {i: report[32 * k:32 * k + 32] for k, i in enumerate(order)}
 
@@ -52,7 +54,14 @@ def differences(claim, report):
 
 def main():
     bad, recorded = 0, json.loads(RECORDED.read_bytes())["terminal"]["publicInput"]
-    for profile, route, steps in routes():
+    saved = list(routes())
+    expected = {("choice", "both"): [288, 296, 304], ("choice", "jump"): [288, 304],
+                ("choice", "two"): [296, 304], ("cached", "two"): [296, 304]}
+    if len(saved) != len(expected) or {
+        (p, name): [step["height"] for step in steps] for p, name, steps in saved
+    } != expected:
+        raise ValueError("unexpected saved routes")
+    for profile, route, steps in saved:
         reader = Reader(table())
         for step in steps:
             first, last = calls(step)
