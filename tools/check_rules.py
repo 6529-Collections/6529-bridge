@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = "docs/spec/README.md"
 # Preserve published rule numbers when a prototype retires.
-SERIES = {"KCK": 40, "SHS": 9, "FFG": 6, "PAY": (30, *range(33, 88)), "APP": 7, "OLD": 6, "SYM": 12,
+SERIES = {"KCK": 40, "SHS": 9, "FFG": 7, "PAY": (30, *range(33, 97)), "APP": 8, "OLD": 6, "SYM": 12,
           "GAP": 3, "UI": 7, "MSG": 7, "GW": 8, "ESC": 8, "NET": 9, "ID": 7, "VAULT": 8}
 OPEN = {"GAP-1", "GAP-2", "GAP-3"}
 # The runners are Python functions exercised directly by the workflow, not unittests.
@@ -34,6 +34,9 @@ RUNNERS = {
     "research/paid_relay/test_timing20.py": set(),
     "research/paid_relay/test_earlier21.py": set(),
     "research/paid_relay/test_repeat21.py": set(),
+    "research/paid_relay/test_rolling.py": set(),
+    "research/paid_relay/test_lifetime.py": set(),
+    "research/r20_native/test_boundaries.py": set(),
     "research/paid_relay/native_pair.py": {"header_rlp", "receipt_packet", "collect"},
     "research/paid_relay/payout_check.py": {"read_fact", "settle", "compare_files", "controls"},
     "research/paid_relay/budget.py": {"simulate", "study"},

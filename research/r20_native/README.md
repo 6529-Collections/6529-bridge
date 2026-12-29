@@ -4,6 +4,8 @@ This experiment accepts one branch on a fresh local Prague chain with ID 31337. 
 
 ## Evidence
 
+The [delivery and restart checks](boundaries.md) compare application deadlines with the first usable signed evidence and test reader recovery across two changes of authority.
+
 The relay starts at a Rule 1 genesis and checks each raw signed block in order. It verifies the parent, slot, rule, activated schedule root, StateV2 hash, proposer draw, BLS proposal and RANDAO, body sections and included votes. A duty uses its own day's roster and seed even when included on a later day. The first occurrence of a key in a vote epoch consumes participation. Weight requires activity and the matching target and source. Signature multiplicity never multiplies weight.
 
 At each epoch start the relay applies all four native finality rules in order before counting this block's votes. A skipped boundary uses the latest real parent. The archive remembers only the final pair realized after processing all crossed boundaries and checking the entire signed block. A repeated physical root retains its first observation. The observation stores the checkpoint's actual state, slot, time and roster. Its continuation is the signed realization block root. Both support and realization slots refer to that frame. The voting roster identifies the most recent target needed by the winning rule. Rules 1 and 2 use the previous target. Rules 3 and 4 use the current target. The relay checks each earlier tally against its own day. A caller with a native 0c1a proof can use `verifyRealization` to compare the entire recorded finality state against the replay digest.

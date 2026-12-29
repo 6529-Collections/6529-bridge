@@ -27,7 +27,17 @@ The [receipts](../../research/paid_relay/updates21.json) come from Anvil on chai
 | 32 | 151,537,901 | 4,954,540 | 4,974,360 | 4,934,560 |
 | 128 | 505,546,873 | 4,911,110 | 4,931,140 | 4,891,130 |
 
-Add 7,015,680 gas for 296 to each installation. With 16 pages the total through the returning prover's update was **104,531,619 gas**. The 128-page installation saved 65,160 gas on that update at an extra 412,987,224 gas up front. It would take 6,339 updates with those savings to recover the difference. This comparison assumes the verifier and fixed data last that long.
+Add 7,015,680 gas for 296 to each installation. With 16 pages the total through the returning prover's update was **104,531,619 gas**. The 128-page installation saved 65,160 gas on that update at an extra 412,987,224 gas up front. At update 6,339 the 128-page installation overtakes the 16-page installation. At that point **32 pages still save 78,706,202 gas over 128 pages**.
+
+For each installation that accepted both measured proofs, the [lifetime calculation](../../research/paid_relay/lifetime.py) adds installation, initial publication and the returning receipt multiplied by the number of subsequent updates.
+
+| Subsequent updates | Lowest cumulative gas |
+| ---: | ---: |
+| 1 to 2,714 | 16 pages |
+| 2,715 to 8,151 | 32 pages |
+| 8,152 or more | 128 pages |
+
+Each row assumes one installation lasts for the entire period and every update costs the same as the returning receipt. Switching installations incurs a new setup cost. These thresholds compare initial choices.
 
 The cold proof with eight pages required 125,420 bytes. The runner skipped it because it exceeds the trial's 125,000-byte input limit. Its calculated gas floor was 5,017,820. It has no receipt.
 
